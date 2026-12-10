@@ -10,6 +10,8 @@ import type { ThemeConfig } from './themes';
 export interface AuthorConfig {
   /** Display name shown in the sidebar header */
   name: string;
+  /** Author name to emphasize in publication lists */
+  publicationName?: string;
   /** Avatar image path located in /public (e.g. '/images/profile.png') */
   avatar: string;
   /** Optional pronouns (e.g. 'they/them' or 'she/her') */
@@ -190,6 +192,7 @@ export const siteConfig: SiteConfig = {
   author: {
     avatar: '/images/hui-dou.jpg',
     name: 'Hui Dou · 窦晖',
+    publicationName: 'Hui Dou',
     bio: 'Associate Professor',
     location: 'Hefei, China',
     employer: 'Anhui University',

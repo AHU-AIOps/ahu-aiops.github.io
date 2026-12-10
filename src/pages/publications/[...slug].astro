@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 
 import PageLayout from '@layouts/PageLayout.astro';
+import PublicationAuthors from '@components/PublicationAuthors.astro';
 
 import { formatYear } from '@utils/date';
 import {
@@ -68,7 +69,11 @@ const citationMetadata = {
   image={pub.data.image}
 >
   <Fragment slot="header-metadata">
-    {authors?.length ? <p class="mt-2 text-sm">{authors.join(', ')}</p> : null}
+    {authors?.length ? (
+      <p class="mt-2 text-sm">
+        <PublicationAuthors authors={authors} />
+      </p>
+    ) : null}
     {pub.data.venue && (
       <p class="mt-2 text-sm text-(--global-text-color-light)">
         Published in <em>{pub.data.venue}</em>

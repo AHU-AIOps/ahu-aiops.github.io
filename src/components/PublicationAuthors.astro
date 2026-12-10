@@ -1,0 +1,22 @@
+---
+import { siteConfig } from '@data/siteConfig';
+
+interface Props {
+  authors: string[];
+}
+
+const { authors } = Astro.props;
+---
+
+{authors.map((name, index) => (
+  <>
+    {index > 0 && ', '}
+    {name === siteConfig.author.publicationName ? (
+      <strong class="font-bold text-(--global-link-color-hover) italic">
+        {name}
+      </strong>
+    ) : (
+      name
+    )}
+  </>
+))}

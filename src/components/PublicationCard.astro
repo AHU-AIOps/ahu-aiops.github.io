@@ -1,5 +1,6 @@
 ---
 import ActionBadges from '@components/ActionBadges.astro';
+import PublicationAuthors from '@components/PublicationAuthors.astro';
 
 import { formatYear } from '@utils/date';
 import { parseInline } from '@utils/marked';
@@ -49,7 +50,11 @@ const formattedYear = formatYear(date);
       />
     </h3>
 
-    {authors?.length ? <p class="mt-1 text-sm">{authors.join(', ')}</p> : null}
+    {authors?.length ? (
+      <p class="mt-1 text-sm">
+        <PublicationAuthors authors={authors} />
+      </p>
+    ) : null}
     {venue && (
       <p class="mt-1 text-sm text-(--global-text-color-light)">
         Published in <em>{venue}</em>
