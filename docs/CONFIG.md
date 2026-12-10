@@ -213,7 +213,7 @@ redirects: {
 
 ## 5. Footer & Template Attribution (`src/components/Footer.astro`)
 
-The global footer displays copyright notices, social follow links, RSS feed discovery, and template attribution:
+The footer displays the copyright notice, the build date (UTC) and links to RSS, Sitemap and Site Information
 
 - **Copyright Text**: Automatically resolves using `currentYear` and `siteConfig.author.name` (or `siteConfig.title`)
-- **Attribution**: The footer credits the upstream projects. Keep the template credits in [README](../README.md#credits) and the copyright and permission notices in [LICENSE](../LICENSE) when customizing the footer
+- **Attribution**: The [Site Information page](../src/content/pages/terms.md) credits the upstream projects. Keep the template credits in [README](../README.md#credits) and the copyright and permission notices in [LICENSE](../LICENSE) when customizing the footer
