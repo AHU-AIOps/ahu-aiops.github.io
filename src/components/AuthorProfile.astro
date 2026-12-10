@@ -414,7 +414,18 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
             name="fa6-solid:building-columns"
             class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
           />
-          <span itemprop="worksFor">{author.employer}</span>
+          {author.employerUrl ? (
+            <a
+              href={author.employerUrl}
+              target="_blank"
+              rel="noopener"
+              class="truncate hover:text-(--global-base-color)"
+            >
+              <span itemprop="worksFor">{author.employer}</span>
+            </a>
+          ) : (
+            <span itemprop="worksFor">{author.employer}</span>
+          )}
         </li>
       )}
       {author.website && (

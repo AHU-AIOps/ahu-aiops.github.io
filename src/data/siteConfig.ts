@@ -22,6 +22,7 @@ export interface AuthorConfig {
   location?: string;
   /** Primary university, institute, or employer */
   employer?: string;
+  employerUrl?: string;
   /** Personal, lab, or institution website URL */
   website?: string;
   /** Contact email address */
@@ -196,6 +197,7 @@ export const siteConfig: SiteConfig = {
     bio: 'Associate Professor',
     location: 'Hefei, China',
     employer: 'Anhui University',
+    employerUrl: 'https://www.ahu.edu.cn/',
     website: 'https://cs.ahu.edu.cn/2021/1216/c20807a277166/page.htm',
     email: 'douhui@ahu.edu.cn',
     googlescholar: 'ynYuqioAAAAJ',
