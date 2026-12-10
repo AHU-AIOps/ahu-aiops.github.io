@@ -1,0 +1,84 @@
+---
+import ActionBadges from '@components/ActionBadges.astro';
+
+import { formatYear } from '@utils/date';
+import { parseInline } from '@utils/marked';
+
+export interface Props {
+  title: string;
+  authors?: string[];
+  url: string;
+  description?: string;
+  date?: Date;
+  venue?: string;
+  citation?: string;
+  doi?: string;
+  paperUrl?: string;
+  pdfUrl?: string;
+  slidesUrl?: string;
+  codeUrl?: string;
+  bibtex?: string;
+}
+
+const {
+  title,
+  authors,
+  url,
+  description,
+  date,
+  venue,
+  citation,
+  doi,
+  paperUrl,
+  pdfUrl,
+  slidesUrl,
+  codeUrl,
+  bibtex,
+} = Astro.props;
+
+const formattedYear = formatYear(date);
+---
+
+<div class="archive__item border-b border-(--global-border-color) py-4 first:pt-0 last:border-b-0">
+  <article itemscope itemtype="http://schema.org/CreativeWork">
+    <h3 class="text-lg font-bold tracking-tight" itemprop="headline">
+      <a
+        href={url}
+        class="text-(--global-link-color) hover:text-(--global-link-color-hover) hover:underline"
+        set:html={parseInline(title, { links: false })}
+      />
+    </h3>
+
+    {authors?.length ? <p class="mt-1 text-sm">{authors.join(', ')}</p> : null}
+    {venue && (
+      <p class="mt-1 text-sm text-(--global-text-color-light)">
+        Published in <em>{venue}</em>
+        {formattedYear ? `, ${formattedYear}` : ''}
+      </p>
+    )}
+
+    {description && (
+      <p
+        class="mt-2 text-sm text-(--global-text-color)"
+        itemprop="description"
+        set:html={parseInline(description)}
+      />
+    )}
+
+    {citation && (
+      <p class="mt-2 text-xs text-(--global-text-color-light)">
+        <strong>Recommended citation:</strong>{' '}
+        <span set:html={parseInline(citation)} />
+      </p>
+    )}
+
+    <ActionBadges
+      doi={doi}
+      paperUrl={paperUrl}
+      pdfUrl={pdfUrl}
+      slidesUrl={slidesUrl}
+      codeUrl={codeUrl}
+      bibtex={bibtex}
+    />
+  </article>
+</div>

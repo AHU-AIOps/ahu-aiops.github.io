@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+
+import PageLayout from '@layouts/PageLayout.astro';
+
+import { formatYear, toIsoDateString } from '@utils/date';
+import {
+  assertUniqueDois,
+  publicationAuthors,
+  publicationVenue,
+} from '@utils/publication';
+import {
+  buildCollectionPaths,
+  getPublicationUrl,
+  getSiteUrls,
+  resolveUrl,
+} from '@utils/url';
+
+export async function getStaticPaths() {
+  const publications = await getCollection('publications');
+  assertUniqueDois(publications);
+
+  return buildCollectionPaths('publications', publications).map(
+    ({ slug, item: pub }) => ({ params: { slug }, props: { pub } })
+  );
+}
+
+const { pub } = Astro.props;
+const { Content } = await render(pub);
+const formattedYear = formatYear(pub.data.date);
+const { pdf_url: pdfUrl, authors, doi, paper_url: paperUrl } = pub.data;
+
+const { siteBase, canonicalUrl } = getSiteUrls(
+  Astro.url,
+  Astro.site,
+  getPublicationUrl(pub)
+);
+
+const citationMetadata = {
+  title: pub.data.title,
+  authors: publicationAuthors(pub.data),
+  doi,
+  publicationDate: toIsoDateString(pub.data.date),
+  ...publicationVenue(pub.data.category, pub.data.venue),
+  pdfUrl: pdfUrl
+    ? pdfUrl.startsWith('http')
+      ? pdfUrl
+      : new URL(resolveUrl(pdfUrl), siteBase).toString()
+    : undefined,
+};
+---
+
+<PageLayout
+  canonicalUrl={canonicalUrl}
+  title={pub.data.title}
+  description={pub.data.description}
+  date={pub.data.date}
+  citation={pub.data.citation}
+  citationMetadata={citationMetadata}
+  ogType="article"
+  doi={doi}
+  paperUrl={paperUrl}
+  pdfUrl={pdfUrl}
+  slidesUrl={pub.data.slides_url}
+  codeUrl={pub.data.code_url}
+  bibtex={pub.data.bibtex}
+  authorProfile={pub.data.author_profile}
+  toc={pub.data.toc}
+  image={pub.data.image}
+>
+  <Fragment slot="header-metadata">
+    {authors?.length ? <p class="mt-2 text-sm">{authors.join(', ')}</p> : null}
+    {pub.data.venue && (
+      <p class="mt-2 text-sm text-(--global-text-color-light)">
+        Published in <em>{pub.data.venue}</em>
+        {formattedYear ? `, ${formattedYear}` : ''}
+      </p>
+    )}
+  </Fragment>
+  <Content />
+</PageLayout>

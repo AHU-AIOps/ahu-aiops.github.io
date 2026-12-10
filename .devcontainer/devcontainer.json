@@ -1,0 +1,12 @@
+{
+  "name": "AHU AIOps Dev Container",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": {
+      "label": "Astro Development Server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "corepack pnpm install --frozen-lockfile"
+}

@@ -1,0 +1,35 @@
+---
+name: aiops-add-publication
+description: Add a new publication to the AHU AIOps website from a DOI, arXiv ID, BibTeX entry or publisher URL. Check for duplicates and verify metadata.
+---
+
+# Add a publication
+
+## 1. Check for Duplicates
+
+Search `src/content/publications/` for the DOI, arXiv ID and title. If the paper is already there, update that file instead of creating a new one (e.g. a preprint that is now published)
+
+## 2. Fetch Metadata
+
+| Input   | Metadata                                                                                      | BibTeX                                                             |
+| :------ | :-------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
+| arXiv   | `curl -s "https://export.arxiv.org/api/query?id_list=<id>"` (title, authors, date, abstract)  | `curl -s https://arxiv.org/bibtex/<id>`                            |
+| DOI     | `curl -sL -H "Accept: application/vnd.citationstyles.csl+json" https://doi.org/<doi>`         | `curl -sL -H "Accept: application/x-bibtex" https://doi.org/<doi>` |
+| BibTeX  | Read the fields from the entry; look up its `doi` or `eprint` field as above for the abstract | Use as given                                                       |
+| Web URL | Find the DOI or arXiv ID on the page, then use the matching row                               | —                                                                  |
+
+If an arXiv paper has a published version (`<arxiv:doi>` or `<arxiv:journal_ref>` in the response), use the published venue and date and keep the arXiv link. If the network is unavailable, ask the user to paste the BibTeX entry
+
+## 3. Write and verify
+
+Use the [publication example](../../../docs/CONTENT.md#3-publications-srccontentpublications) and match existing entries in `src/content/publications/`
+
+- Choose a stable filename and set the required `category`. Use `venue` for the journal, conference or book publisher. Confirm a new category before adding it
+- Verify the publication date and venue. If only a partial date is available, ask how to record it. Omit unknown optional fields
+- Summarize the abstract in the description. Preserve author order and use the published citation when available. Include the abstract in the body when supplied
+- List verified names in `authors` in publication order. Omit the field when relying on BibTeX. Never substitute the site author
+- Store the bare DOI in `doi`, a distinct publisher or preprint page in `paper_url` and a direct PDF link in `pdf_url`. Include code and slides only when verified
+- Check DOI uniqueness ignoring case and resolver prefixes. Use HTTP(S) or root-relative resource links. For institutional authors, omit `authors` and protect each full organization name with braces in BibTeX
+- Store BibTeX as a YAML block scalar and omit the `abstract`, `file` and `keywords` fields
+
+Run the [verification steps](../../../CONTRIBUTING.md#verification)

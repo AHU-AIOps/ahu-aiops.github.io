@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Website contribution guide
+    url: https://github.com/AHU-AIOps/ahu-aiops.github.io/blob/master/CONTRIBUTING.md
+    about: Learn how to update the website and test changes locally
