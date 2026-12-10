@@ -5,6 +5,7 @@ category: 'journals'
 authors:
   ['Hui Dou', 'Jicheng Mei', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'Journal of Software: Evolution and Process'
+venueShort: 'JSEP'
 doi: '10.1002/smr.2495'
 description: 'JointConf explores how to tune configuration parameters across the modules of a graph database together.'
 bibtex: |

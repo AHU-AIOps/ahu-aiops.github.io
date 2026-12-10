@@ -4,6 +4,7 @@ date: '2023-07'
 category: 'journals'
 authors: ['Hui Dou', 'Lei Zhang', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'Journal of Parallel and Distributed Computing'
+venueShort: 'JPDC'
 doi: '10.1016/j.jpdc.2023.03.002'
 code_url: https://github.com/cpu-hammer/TurBO
 description: 'TurBO tunes configuration settings for cluster-based big data frameworks while limiting the cost of tuning.'

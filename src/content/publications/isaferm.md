@@ -4,6 +4,7 @@ date: '2025-11'
 category: 'journals'
 authors: ['Hui Dou', 'Long Li', 'Wenrui Fang', 'Yiwen Zhang', 'Zibin Zheng']
 venue: 'IEEE Transactions on Services Computing'
+venueShort: 'IEEE TSC'
 doi: '10.1109/TSC.2025.3620809'
 bibtex: |
   @article{isaferm2025,

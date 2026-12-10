@@ -4,6 +4,7 @@ date: '2025-07'
 category: 'journals'
 authors: ['Hui Dou', 'Mingjie He', 'Lei Zhang', 'Yiwen Zhang', 'Zibin Zheng']
 venue: 'IEEE Transactions on Parallel and Distributed Systems'
+venueShort: 'IEEE TPDS'
 doi: '10.1109/TPDS.2025.3560304'
 bibtex: |
   @article{causalconf2025,

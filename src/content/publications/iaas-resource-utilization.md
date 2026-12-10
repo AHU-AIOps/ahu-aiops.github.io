@@ -4,6 +4,7 @@ date: '2015-09'
 category: 'conferences'
 authors: ['Hui Dou', 'Yong Qi', 'Pengfei Chen']
 venue: '2015 12th Web Information System and Application Conference (WISA)'
+venueShort: 'WISA'
 doi: '10.1109/WISA.2015.46'
 bibtex: |
   @inproceedings{iaas-resource-utilization2015,

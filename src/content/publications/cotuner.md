@@ -13,6 +13,7 @@ authors:
     'Jiaqing Dai',
   ]
 venue: '2024 IEEE 24th International Symposium on Cluster, Cloud and Internet Computing (CCGrid)'
+venueShort: 'CCGrid'
 doi: '10.1109/CCGRID59990.2024.00019'
 bibtex: |
   @inproceedings{cotuner2024,

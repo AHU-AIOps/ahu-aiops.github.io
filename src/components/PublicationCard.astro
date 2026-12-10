@@ -1,6 +1,7 @@
 ---
 import ActionBadges from '@components/ActionBadges.astro';
 import PublicationAuthors from '@components/PublicationAuthors.astro';
+import PublicationVenue from '@components/PublicationVenue.astro';
 
 import { formatYear } from '@utils/date';
 import { parseInline } from '@utils/marked';
@@ -12,6 +13,7 @@ export interface Props {
   description?: string;
   date?: Date;
   venue?: string;
+  venueShort: string;
   citation?: string;
   doi?: string;
   paperUrl?: string;
@@ -28,6 +30,7 @@ const {
   description,
   date,
   venue,
+  venueShort,
   citation,
   doi,
   paperUrl,
@@ -55,12 +58,11 @@ const formattedYear = formatYear(date);
         <PublicationAuthors authors={authors} />
       </p>
     ) : null}
-    {venue && (
-      <p class="mt-1 text-sm text-(--global-text-color-light)">
-        Published in <em>{venue}</em>
-        {formattedYear ? `, ${formattedYear}` : ''}
-      </p>
-    )}
+    <PublicationVenue
+      venueShort={venueShort}
+      venue={venue}
+      year={formattedYear}
+    />
 
     {description && (
       <p

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 
 import PageLayout from '@layouts/PageLayout.astro';
 import PublicationAuthors from '@components/PublicationAuthors.astro';
+import PublicationVenue from '@components/PublicationVenue.astro';
 
 import { formatYear } from '@utils/date';
 import {
@@ -74,12 +75,11 @@ const citationMetadata = {
         <PublicationAuthors authors={authors} />
       </p>
     ) : null}
-    {pub.data.venue && (
-      <p class="mt-2 text-sm text-(--global-text-color-light)">
-        Published in <em>{pub.data.venue}</em>
-        {formattedYear ? `, ${formattedYear}` : ''}
-      </p>
-    )}
+    <PublicationVenue
+      venueShort={pub.data.venueShort}
+      venue={pub.data.venue}
+      year={formattedYear}
+    />
   </Fragment>
   <Content />
 </PageLayout>

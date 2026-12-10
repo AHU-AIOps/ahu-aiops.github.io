@@ -4,6 +4,7 @@ date: '2020'
 category: 'journals'
 authors: ['Hui Dou', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'IEEE Access'
+venueShort: 'IEEE Access'
 doi: '10.1109/access.2020.2990735'
 pdf_url: /files/hdconfigor.pdf
 description: 'Hdconfigor automates the search for effective settings in log search engines with many configuration parameters.'

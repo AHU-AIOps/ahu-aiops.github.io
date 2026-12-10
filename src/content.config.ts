@@ -59,6 +59,7 @@ export const publicationSchema = datedContentSchema
     authors: z.array(z.string().trim().min(1)).optional(),
     ...publicationLinks.shape,
     venue: z.string().trim().optional(),
+    venueShort: z.string().trim().min(1),
     citation: z.string().trim().optional(),
     bibtex: z.string().trim().optional(),
   })

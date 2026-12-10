@@ -51,6 +51,7 @@ Research papers, preprints, books, and conference articles.
 | `authors`    | `string[]` | Ordered names for display and citation metadata. If omitted, metadata uses BibTeX authors when available |
 | `doi`        | `string`   | Bare DOI or doi.org URL for the DOI badge and citation metadata                                          |
 | `category`   | `enum`     | Required key in `siteConfig.publicationCategories`                                                       |
+| `venueShort` | `string`   | Required short venue label without a year (e.g. IEEE TSC). Use the full name if already short            |
 | `venue`      | `string`   | Journal, conference or book publisher name                                                               |
 | `citation`   | `string`   | Formatted academic citation (supports Markdown and math)                                                 |
 | `pdf_url`    | `string`   | Local download path (`/files/paper.pdf`) or external PDF link for the `[PDF]` badge                      |
@@ -78,6 +79,7 @@ date: 2026-03-15
 description: A scalable deep learning framework for molecular dynamics
 category: journals
 venue: Nature Machine Intelligence
+venueShort: Nat. Mach. Intell.
 citation: 'Doe, J., & Smith, A. (2026). "High-Throughput Learning of Neural Potentials." *Nature Machine Intelligence*, 8(3), 200-215.'
 pdf_url: /files/paper1.pdf
 slides_url: /files/slides1.pdf

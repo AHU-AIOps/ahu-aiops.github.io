@@ -5,6 +5,7 @@ category: 'journals'
 authors:
   ['Hui Dou', 'Pengcheng Shi', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'IEEE Transactions on Instrumentation and Measurement'
+venueShort: 'IEEE TIM'
 doi: '10.1109/TIM.2025.3570337'
 bibtex: |
   @article{deanomaly2025,

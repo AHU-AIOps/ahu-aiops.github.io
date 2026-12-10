@@ -12,6 +12,7 @@ authors:
     'Yuee Huang',
   ]
 venue: 'Proceedings of the 14th Asia-Pacific Symposium on Internetware'
+venueShort: 'Internetware'
 doi: '10.1145/3609437.3609443'
 bibtex: |
   @inproceedings{eftuner2023,

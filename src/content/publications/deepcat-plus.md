@@ -4,6 +4,7 @@ date: '2024-11'
 category: 'journals'
 authors: ['Hui Dou', 'Yilun Wang', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'IEEE Transactions on Parallel and Distributed Systems'
+venueShort: 'IEEE TPDS'
 doi: '10.1109/TPDS.2024.3459889'
 code_url: https://github.com/wiluen/DeepCAT
 bibtex: |

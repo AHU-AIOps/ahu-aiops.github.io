@@ -12,6 +12,7 @@ authors:
     'Zibin Zheng',
   ]
 venue: 'IEEE Transactions on Services Computing'
+venueShort: 'IEEE TSC'
 doi: '10.1109/TSC.2026.3672587'
 bibtex: |
   @article{multimodal-anomaly-detection2026,

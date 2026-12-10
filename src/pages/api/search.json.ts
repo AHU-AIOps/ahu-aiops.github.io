@@ -40,6 +40,7 @@ export const GET: APIRoute = async () => {
         ...publicationAuthors(p.data).map(({ name }) => name),
         p.data.doi,
         p.data.venue,
+        p.data.venueShort,
         p.data.date.getUTCFullYear(),
       ]
         .filter(Boolean)
