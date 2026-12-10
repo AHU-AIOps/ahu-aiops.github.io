@@ -32,7 +32,11 @@ export async function GET(context: APIContext) {
     title: toPlainText(siteConfig.title),
     description: toPlainText(siteConfig.description),
     site: new URL(resolveUrl('/'), context.site ?? siteConfig.url),
-    items: allItems,
+    items: allItems.map(({ title, description, link }) => ({
+      title,
+      description,
+      link,
+    })),
     customData: `<language>${siteConfig.locale}</language>`,
   });
 }

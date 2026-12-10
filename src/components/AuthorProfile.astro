@@ -134,6 +134,12 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
     prefix: 'https://philpeople.org/profiles/',
   },
   {
+    key: 'githubOrganization',
+    label: 'GitHub',
+    icon: 'fa6-brands:github',
+    prefix: 'https://github.com/',
+  },
+  {
     key: 'github',
     label: 'GitHub',
     icon: 'fa6-brands:github',
@@ -349,7 +355,7 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
         alt={author.name}
         width={144}
         height={144}
-        class="h-16 w-16 rounded-full border border-(--global-border-color) object-cover sm:h-20 sm:w-20 lg:h-36 lg:w-36 lg:p-1"
+        class="h-16 w-16 rounded-full border border-(--global-border-color) object-cover object-top sm:h-20 sm:w-20 lg:h-36 lg:w-36 lg:p-1"
         loading="eager"
         decoding="async"
       />
@@ -422,7 +428,7 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
             target="_blank"
             class="truncate hover:text-(--global-base-color)"
           >
-            Website
+            Faculty profile
           </a>
         </li>
       )}

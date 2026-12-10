@@ -1,0 +1,20 @@
+---
+import { getEntry, render } from 'astro:content';
+
+import PageLayout from '@layouts/PageLayout.astro';
+
+const projectsPage = await getEntry('pages', 'projects');
+if (!projectsPage) throw new Error("Missing 'projects' page in content/pages");
+
+const { Content } = await render(projectsPage);
+---
+
+<PageLayout
+  title={projectsPage.data.title}
+  description={projectsPage.data.description}
+  authorProfile={projectsPage.data.author_profile}
+  toc={projectsPage.data.toc}
+  image={projectsPage.data.image}
+>
+  <Content />
+</PageLayout>

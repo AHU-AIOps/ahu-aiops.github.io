@@ -89,8 +89,7 @@ export async function getStaticPaths() {
         item: {
           title: pub.data.title,
           category: pub.data.category || 'Publication',
-          date: pub.data.date,
-          venue: pub.data.venue,
+          venue: String(pub.data.date.getUTCFullYear()),
         },
       },
     });

@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 
 import PageLayout from '@layouts/PageLayout.astro';
 
-import { formatYear, toIsoDateString } from '@utils/date';
+import { formatYear } from '@utils/date';
 import {
   assertUniqueDois,
   publicationAuthors,
@@ -40,7 +40,7 @@ const citationMetadata = {
   title: pub.data.title,
   authors: publicationAuthors(pub.data),
   doi,
-  publicationDate: toIsoDateString(pub.data.date),
+  publicationDate: formattedYear,
   ...publicationVenue(pub.data.category, pub.data.venue),
   pdfUrl: pdfUrl
     ? pdfUrl.startsWith('http')
@@ -54,7 +54,6 @@ const citationMetadata = {
   canonicalUrl={canonicalUrl}
   title={pub.data.title}
   description={pub.data.description}
-  date={pub.data.date}
   citation={pub.data.citation}
   citationMetadata={citationMetadata}
   ogType="article"

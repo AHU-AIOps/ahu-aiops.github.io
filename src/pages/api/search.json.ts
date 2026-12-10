@@ -44,7 +44,7 @@ export const GET: APIRoute = async () => {
       ]
         .filter(Boolean)
         .join(' '),
-      date: p.data.date,
+      date: p.data.date.getUTCFullYear(),
       description: parseInline(p.data.description),
     })),
     ...talks.map((t) => ({
@@ -72,12 +72,6 @@ export const GET: APIRoute = async () => {
       type: 'Page',
       description: parseInline(p.data.description),
     })),
-    {
-      title: 'CV',
-      url: resolveUrl('/cv/'),
-      type: 'Page',
-      description: 'Curriculum Vitae',
-    },
     {
       title: 'Sitemap',
       url: resolveUrl('/sitemap/'),

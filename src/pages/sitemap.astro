@@ -90,18 +90,29 @@ const portfolio = sortByDateDesc(await getCollection('portfolio'));
         )}
         <li>
           <a
-            href={resolveUrl('/cv/')}
             class="text-(--global-link-color) hover:underline"
+            href={resolveUrl('/projects/')}
           >
-            CV
+            {' '}
+            Projects
           </a>
         </li>
         <li>
           <a
-            href={resolveUrl('/markdown/')}
             class="text-(--global-link-color) hover:underline"
+            href={resolveUrl('/students/')}
           >
-            Guide
+            {' '}
+            Students
+          </a>
+        </li>
+        <li>
+          <a
+            class="text-(--global-link-color) hover:underline"
+            href={resolveUrl('/contact/')}
+          >
+            {' '}
+            Contact
           </a>
         </li>
         <li>
@@ -109,7 +120,7 @@ const portfolio = sortByDateDesc(await getCollection('portfolio'));
             href={resolveUrl('/terms/')}
             class="text-(--global-link-color) hover:underline"
           >
-            Terms &amp; Privacy Policy
+            Site Information
           </a>
         </li>
       </ul>

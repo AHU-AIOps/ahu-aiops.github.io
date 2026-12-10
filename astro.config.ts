@@ -42,12 +42,7 @@ export default defineConfig({
   experimental: {
     svgOptimizer: svgoOptimizer({ multipass: true, floatPrecision: 2 }),
   },
-  redirects: {
-    '/about': `${base ?? ''}/`,
-    '/resume': `${base ?? ''}/cv/`,
-    '/guide': `${base ?? ''}/markdown/`,
-    '/md': `${base ?? ''}/markdown/`,
-  },
+  redirects: { '/about': `${base ?? ''}/` },
   markdown: {
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },

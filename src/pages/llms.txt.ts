@@ -27,6 +27,8 @@ const navDescriptions: Record<string, string> = {
     'Academic curriculum vitae covering education, appointments, and awards',
 };
 
+const github = siteConfig.author.githubOrganization ?? siteConfig.author.github;
+
 export const GET: APIRoute = async ({ site }) => {
   const origin = site ? site.origin : siteConfig.url.replace(/\/+$/, '');
 
@@ -140,10 +142,10 @@ export const GET: APIRoute = async ({ site }) => {
       )}): Verified author identity record`
     );
   }
-  if (siteConfig.author.github) {
+  if (github) {
     lines.push(
       `- [GitHub](${resolveExternalUrl(
-        siteConfig.author.github,
+        github,
         'https://github.com/'
       )}): Open-source repositories and code`
     );

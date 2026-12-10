@@ -1,0 +1,20 @@
+---
+import { getEntry, render } from 'astro:content';
+
+import PageLayout from '@layouts/PageLayout.astro';
+
+const contactPage = await getEntry('pages', 'contact');
+if (!contactPage) throw new Error("Missing 'contact' page in content/pages");
+
+const { Content } = await render(contactPage);
+---
+
+<PageLayout
+  title={contactPage.data.title}
+  description={contactPage.data.description}
+  authorProfile={contactPage.data.author_profile}
+  toc={contactPage.data.toc}
+  image={contactPage.data.image}
+>
+  <Content />
+</PageLayout>

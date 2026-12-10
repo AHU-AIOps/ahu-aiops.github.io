@@ -1,0 +1,25 @@
+---
+title: 'EFTuner: A Bi-Objective Configuration Parameter Auto-Tuning Method Towards Energy-Efficient Big Data Processing'
+date: '2023-08-04'
+category: 'conferences'
+authors:
+  [
+    'Hui Dou',
+    'Xing Wei',
+    'Kang Wang',
+    'Yiwen Zhang',
+    'Pengfei Chen',
+    'Yuee Huang',
+  ]
+venue: 'Proceedings of the 14th Asia-Pacific Symposium on Internetware'
+doi: '10.1145/3609437.3609443'
+bibtex: |
+  @inproceedings{eftuner2023,
+    title = {{EFTuner: A Bi-Objective Configuration Parameter Auto-Tuning Method Towards Energy-Efficient Big Data Processing}},
+    author = {Dou, Hui and Wei, Xing and Wang, Kang and Zhang, Yiwen and Chen, Pengfei and Huang, Yuee},
+    booktitle = {Proceedings of the 14th Asia-Pacific Symposium on Internetware},
+    year = {2023},
+    pages = {292--301},
+    doi = {10.1145/3609437.3609443}
+  }
+---

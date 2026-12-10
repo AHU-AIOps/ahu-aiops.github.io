@@ -78,6 +78,8 @@ export interface AuthorConfig {
   dribbble?: string;
   /** GitHub username or full URL */
   github?: string;
+  /** GitHub organization for the research group */
+  githubOrganization?: string;
   /** GitLab username or full URL */
   gitlab?: string;
   /** Kaggle username or full URL */
@@ -168,10 +170,11 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   locale: 'en-US',
-  title: 'Your Name / Site Title',
+  title: 'Hui Dou · 窦晖',
   titleSeparator: '-',
-  description: "Your Name's Academic Portfolio",
-  url: 'https://username.github.io',
+  description:
+    'Hui Dou, Associate Professor at Anhui University. Research in software configuration diagnosis and tuning, AIOps for microservices, and AI agent operations.',
+  url: 'https://ahu-aiops.github.io',
   theme: {
     // Light: 'default' | 'github-light' | 'one-light' | 'catppuccin-latte' | 'alucard' | 'tokyo-night-day' | 'solarized-light' | 'nord-light' | 'gruvbox-light' | 'monokai-light' | 'rose-pine-dawn' | 'light-owl' | 'ayu-light' | 'kanagawa-lotus' | 'everforest-light' | 'flexoki-light'
     light: 'default',
@@ -182,22 +185,16 @@ export const siteConfig: SiteConfig = {
   },
   breadcrumbs: true,
   author: {
-    avatar: '/images/profile.png',
-    name: 'Your Name',
-    bio: 'Role / Title · Department · Research Focus',
-    location: 'City, State / Country',
-    employer: 'Your University or Organization',
-    website: 'https://example.org',
-    email: 'none@example.org',
-
-    // Academic & Scholarly Profiles (accepts username/ID or full URL)
-    googlescholar: 'https://scholar.google.com/citations?user=your_scholar_id',
-    orcid: '0000-0000-0000-0000',
-
-    // Code & Professional Profiles
-    github: 'your-github-username',
-    linkedin: 'your-linkedin-username',
-    x: 'your-x-handle',
+    avatar: '/images/hui-dou.jpg',
+    name: 'Hui Dou · 窦晖',
+    bio: 'Associate Professor',
+    location: 'Hefei, China',
+    employer: 'Anhui University',
+    website: 'https://cs.ahu.edu.cn/2021/1216/c20807a277166/page.htm',
+    email: 'douhui@ahu.edu.cn',
+    googlescholar: 'ynYuqioAAAAJ',
+    orcid: '0000-0002-9242-1181',
+    githubOrganization: 'AHU-AIOps',
   },
   publicationCategories: {
     books: { title: 'Books' },

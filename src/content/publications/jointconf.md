@@ -1,0 +1,23 @@
+---
+title: 'JointConf: Jointly autotuning configuration parameters for modularized graph databases'
+date: '2022-07-29'
+category: 'journals'
+authors:
+  ['Hui Dou', 'Jicheng Mei', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
+venue: 'Journal of Software: Evolution and Process'
+doi: '10.1002/smr.2495'
+description: 'JointConf explores how to tune configuration parameters across the modules of a graph database together.'
+bibtex: |
+  @article{jointconf2022,
+    title = {{JointConf: Jointly autotuning configuration parameters for modularized graph databases}},
+    author = {Dou, Hui and Mei, Jicheng and Zhang, Yiwen and Chen, Pengfei and Zheng, Zibin},
+    journal = {Journal of Software: Evolution and Process},
+    year = {2022},
+    volume = {34},
+    number = {12},
+    pages = {e2495},
+    doi = {10.1002/smr.2495}
+  }
+---
+
+JointConf explores how to tune configuration parameters across the modules of a graph database together.
