@@ -149,6 +149,8 @@ export interface SiteConfig {
   locale: string;
   /** Global HTML page title & SEO brand */
   title: string;
+  /** Site name appended to inner page titles */
+  shortTitle: string;
   /** Separator between page title and site name in browser tabs */
   titleSeparator: string;
   /** Short website description for OpenGraph meta tags */
@@ -170,8 +172,9 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   locale: 'en-US',
-  title: 'Hui Dou · 窦晖',
-  titleSeparator: '-',
+  title: 'Hui Dou (窦晖) | Anhui University',
+  shortTitle: 'Hui Dou',
+  titleSeparator: '|',
   description:
     'Hui Dou, Associate Professor at Anhui University. Research in software configuration diagnosis and tuning, AIOps for microservices, and AI agent operations.',
   url: 'https://ahu-aiops.github.io',

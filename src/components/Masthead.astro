@@ -39,7 +39,7 @@ function isSelected(url: string): boolean {
           ]}
           aria-current={isHome ? 'page' : undefined}
         >
-          <span>{siteConfig.title}</span>
+          <span>{siteConfig.author.name}</span>
           <span
             class:list={[
               'absolute right-1 bottom-2.5 left-1 h-[2.5px] rounded-full transition-all duration-200',

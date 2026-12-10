@@ -15,6 +15,7 @@ import { resolveUrl as resolvePath } from '@utils/url';
 
 export interface Props {
   title: string;
+  seoTitle?: string;
   noindex?: boolean;
   canonicalUrl?: string;
   description?: string;
@@ -59,7 +60,7 @@ const {
 ---
 
 <BaseLayout
-  title={title}
+  title={Astro.props.seoTitle ?? title}
   noindex={noindex}
   canonicalUrl={canonicalUrl}
   description={description}

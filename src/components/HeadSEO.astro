@@ -54,11 +54,12 @@ const { siteBase, canonicalUrl: defaultCanonicalUrl } = getSiteUrls(
 );
 const canonicalUrl = propCanonicalUrl || defaultCanonicalUrl;
 
-const pageTitle = title
-  ? `${title} ${siteConfig.titleSeparator} ${siteConfig.title}`
-  : siteConfig.title;
-
 const pathname = stripBasePath(Astro.url.pathname).replace(/^\/|\/$/g, '');
+const pageTitle =
+  pathname && title
+    ? `${title} ${siteConfig.titleSeparator} ${siteConfig.shortTitle}`
+    : siteConfig.title;
+
 const ogFallback = pathname ? `/og/${pathname}.png` : '/og/default.png';
 const effectiveImage = image || ogFallback;
 

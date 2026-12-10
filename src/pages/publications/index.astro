@@ -12,7 +12,7 @@ const allPubs = sortByDateDesc(await getCollection('publications'));
 const categories = siteConfig.publicationCategories;
 ---
 
-<ListLayout title="Selected Publications">
+<ListLayout title="Selected Publications" seoTitle="Publications">
   {siteConfig.author.googlescholar && (
     <div class="mb-4 text-sm text-(--global-text-color)">
       You can also find my articles on{' '}
