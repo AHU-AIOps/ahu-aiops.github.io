@@ -32,13 +32,13 @@ Check the [contact page](../src/content/pages/contact.md), [homepage](../src/con
 
 ## Site URL and redirects
 
-[Astro configuration](../astro.config.ts) reads `ASTRO_URL` first and falls back to `siteConfig.url`, currently `https://ahu-aiops.github.io`. The [deployment workflow](../.github/workflows/ci.yml) uses the Pages base URL for production. When switching domains, update the Pages settings and the fallback URL together
+[Astro configuration](../astro.config.ts) reads `ASTRO_URL` first and falls back to `siteConfig.url`, currently `https://aituning.cn`. The [deployment workflow](../.github/workflows/ci.yml) uses the Pages base URL for production. When switching domains, update the Pages settings and the fallback URL together
 
 The URL origin becomes Astro’s `site`. A non-root pathname becomes `base`. Use the [URL helpers](../src/utils/url.ts) in components and keep deployment prefixes out of content links. To verify a subpath locally, use the same URL for the build and tests
 
 ```sh
-ASTRO_URL=https://ahu-aiops.github.io/preview pnpm build
-ASTRO_URL=https://ahu-aiops.github.io/preview CI=1 pnpm test
+ASTRO_URL=https://aituning.cn/preview pnpm build
+ASTRO_URL=https://aituning.cn/preview CI=1 pnpm test
 ```
 
 Run `pnpm build` again without the override before previewing the root deployment. The only configured redirect is `/about` to the homepage

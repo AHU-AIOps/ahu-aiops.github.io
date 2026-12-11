@@ -181,7 +181,7 @@ export const siteConfig: SiteConfig = {
   titleSeparator: '|',
   description:
     'Hui Dou, Associate Professor at Anhui University. Research in software configuration diagnosis and tuning, AIOps for microservices, and AI agent operations.',
-  url: 'https://ahu-aiops.github.io',
+  url: 'https://aituning.cn',
   theme: {
     // Light: 'default' | 'github-light' | 'one-light' | 'catppuccin-latte' | 'alucard' | 'tokyo-night-day' | 'solarized-light' | 'nord-light' | 'gruvbox-light' | 'monokai-light' | 'rose-pine-dawn' | 'light-owl' | 'ayu-light' | 'kanagawa-lotus' | 'everforest-light' | 'flexoki-light'
     light: 'default',

@@ -1,6 +1,6 @@
 # AHU AIOps website
 
-[Website](https://ahu-aiops.github.io/) of the [AIOps research group](https://github.com/AHU-AIOps) at Anhui University, built with Astro, TypeScript and Tailwind CSS
+[Website](https://aituning.cn/) of the [AIOps research group](https://github.com/AHU-AIOps) at Anhui University, built with Astro, TypeScript and Tailwind CSS
 
 ## Local development
 
