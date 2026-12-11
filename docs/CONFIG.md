@@ -23,7 +23,7 @@ Check the [contact page](../src/content/pages/contact.md), [homepage](../src/con
 
 ## Navigation and appearance
 
-[Navigation](../src/data/navigation.ts) defines the order of About, Publications, Projects, Students and Contact. Use site-relative paths with a leading slash. Adding a menu item requires an existing route. See the [content guide](CONTENT.md) for page sources and collection routing
+[Navigation](../src/data/navigation.ts) defines the menu items and their order. The name in the header links to the homepage. Use site-relative paths with a leading slash. Adding a menu item requires an existing route. See the [content guide](CONTENT.md) for page sources and collection routing
 
 - `breadcrumbs` controls breadcrumb navigation
 - `theme.light` and `theme.dark` select presets from [themes.ts](../src/data/themes.ts). The `theme.picker` option controls the preset picker

@@ -12,7 +12,6 @@ export interface NavItem {
 }
 
 export const navigation: NavItem[] = [
-  { title: 'About', url: '/' },
   { title: 'Publications', url: '/publications/' },
   { title: 'Projects', url: '/projects/' },
   { title: 'Students', url: '/students/' },
