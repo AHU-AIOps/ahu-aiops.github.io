@@ -156,7 +156,7 @@ Course syllabus, grading policy, office hours, and lecture materials.
 
 ## 6. Portfolio Projects (`src/content/portfolio/`)
 
-Use this optional collection for software, datasets and research artifacts. The Projects navigation item uses [projects.md](../src/content/pages/projects.md)
+Use this optional collection for software, datasets and research artifacts. The Projects navigation item uses [projects.md](../src/content/pages/projects.md). Add grants to its `projects` frontmatter list with a title, start year and funding source. Set `endYear`, `role` and `grant` per entry when known. The page sorts projects by start year, newest first
 
 ### Unique Fields
 

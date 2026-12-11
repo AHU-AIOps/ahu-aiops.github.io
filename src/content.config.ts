@@ -111,7 +111,22 @@ export const portfolioSchema = datedContentSchema
   .extend(layoutSchema.shape);
 
 export const pageSchema = z
-  .object({ title: contentTitle, description: z.string().trim().optional() })
+  .object({
+    title: contentTitle,
+    description: z.string().trim().optional(),
+    projects: z
+      .array(
+        z.object({
+          title: z.string().trim().min(1),
+          startYear: z.number().int(),
+          endYear: z.number().int().optional(),
+          funding: z.string().trim().min(1),
+          role: z.string().trim().min(1).optional(),
+          grant: z.string().trim().min(1).optional(),
+        })
+      )
+      .optional(),
+  })
   .extend(layoutSchema.shape);
 
 // Optional collections may have no source directory on a fresh checkout.
