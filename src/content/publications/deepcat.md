@@ -6,6 +6,7 @@ authors: ['Hui Dou', 'Yilun Wang', 'Yiwen Zhang', 'Pengfei Chen']
 venue: 'Proceedings of the 51st International Conference on Parallel Processing'
 venueShort: 'ICPP'
 doi: '10.1145/3545008.3545018'
+pdf_url: https://dl.acm.org/doi/pdf/10.1145/3545008.3545018
 code_url: https://github.com/wiluen/DeepCAT
 bibtex: |
   @inproceedings{deepcat2022,

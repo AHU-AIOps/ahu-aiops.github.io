@@ -15,6 +15,7 @@ authors:
 venue: 'Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering'
 venueShort: 'ASE'
 doi: '10.1145/3691620.3695477'
+pdf_url: https://dl.acm.org/doi/pdf/10.1145/3691620.3695477
 code_url: https://github.com/wiluen/FaaSConf
 bibtex: |
   @inproceedings{faasconf2024,
