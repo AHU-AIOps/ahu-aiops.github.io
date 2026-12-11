@@ -22,7 +22,7 @@ Edit the [homepage](src/content/pages/about.md), [research projects](src/content
 - [Markdown and math](docs/MARKDOWN.md)
 - [Development, testing and pull requests](CONTRIBUTING.md)
 
-Run `pnpm generate:favicons` after changing `public/favicon.svg`
+Run `pnpm generate:favicons` after changing `public/favicon.svg` or `public/favicon.png` (SVG takes priority)
 
 ## Deployment
 

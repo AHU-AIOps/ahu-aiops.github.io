@@ -7,8 +7,11 @@ import sharp from 'sharp';
 const rootDir = resolve(import.meta.dirname, '..');
 const svgPath = resolve(rootDir, 'public/favicon.svg');
 
-if (!existsSync(svgPath)) {
-  console.error(`Error: Source SVG not found at ${svgPath}`);
+const pngPath = resolve(rootDir, 'public/favicon.png');
+const useSvg = existsSync(svgPath);
+
+if (!useSvg && !existsSync(pngPath)) {
+  console.error(`Error: No favicon source found at ${svgPath} or ${pngPath}`);
   process.exit(1);
 }
 
@@ -23,9 +26,16 @@ function hasResvg(): boolean {
   }
 }
 
-const useResvg = hasResvg();
+const useResvg = useSvg && hasResvg();
 
 async function renderPng(size: number): Promise<Buffer> {
+  if (!useSvg) {
+    return sharp(pngPath)
+      .resize(size, size, { fit: 'contain', background: '#0000' })
+      .png()
+      .toBuffer();
+  }
+
   if (useResvg) {
     return execFileSync(
       'resvg',
@@ -96,7 +106,11 @@ const pngTargets: { filename: string; size: number }[] = [
   { filename: 'icon-512.png', size: 512 },
 ];
 
-if (useResvg) {
+if (!useSvg) {
+  console.log(
+    'Generating favicon assets from public/favicon.png using sharp...\n'
+  );
+} else if (useResvg) {
   console.log(
     'Generating favicon assets from public/favicon.svg using resvg...\n'
   );

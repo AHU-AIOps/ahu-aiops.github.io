@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+
 import { siteConfig } from '@data/siteConfig';
 import { resolveThemes } from '@data/themes';
 import type { CitationMetadata, SchemaOrgNode } from '@utils/seo';
@@ -34,6 +36,7 @@ const {
   ogType = articleDate ? 'article' : 'website',
 } = Astro.props;
 
+const hasSvgFavicon = existsSync('public/favicon.svg');
 const title = toPlainText(rawTitle);
 const description = toPlainText(rawDescription);
 const citation = rawCitation && {
@@ -104,13 +107,15 @@ const {
 <meta name="theme-color" content={lightTheme.bg} />
 <style is:inline set:html={themeCss}></style>
 <link rel="icon" type="image/x-icon" href={resolveUrl('/favicon.ico')} />
-<link rel="icon" type="image/svg+xml" href={resolveUrl('/favicon.svg')} />
 <link
   rel="icon"
   type="image/png"
   sizes="32x32"
   href={resolveUrl('/favicon-32x32.png')}
 />
+{hasSvgFavicon && (
+  <link rel="icon" type="image/svg+xml" href={resolveUrl('/favicon.svg')} />
+)}
 <link
   rel="apple-touch-icon"
   sizes="180x180"

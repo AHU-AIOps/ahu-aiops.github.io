@@ -28,7 +28,7 @@ Check the [contact page](../src/content/pages/contact.md), [homepage](../src/con
 - `breadcrumbs` controls breadcrumb navigation
 - `theme.light` and `theme.dark` select presets from [themes.ts](../src/data/themes.ts). The `theme.picker` option controls the preset picker
 - `publicationCategories` defines the category keys and labels. Update affected publication entries before removing a key
-- After replacing [favicon.svg](../public/favicon.svg), run `pnpm generate:favicons` and review the generated files
+- Place the source logo in `public/favicon.svg` or `public/favicon.png`, then run `pnpm generate:favicons`. When both exist, the generator uses the SVG. SVG rendering prefers the optional `resvg` CLI and falls back to `sharp`. PNG sources use `sharp`. Review the generated PNG and ICO files
 
 ## Site URL and redirects
 
