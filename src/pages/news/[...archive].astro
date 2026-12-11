@@ -1,0 +1,29 @@
+---
+import ListLayout from '@layouts/ListLayout.astro';
+import NewsList from '@components/NewsList.astro';
+
+import { getNews, recentNewsLimit } from '@utils/news';
+
+export async function getStaticPaths() {
+  const entries = await getNews();
+
+  return entries.length > recentNewsLimit
+    ? [{ params: { archive: undefined }, props: { entries } }]
+    : [];
+}
+const { entries } = Astro.props;
+const years = [...new Set(entries.map((entry) => entry.data.date.slice(0, 4)))];
+---
+
+<ListLayout title="News">
+  {years.map((year) => (
+    <section class="mb-8">
+      <h2 class="border-b border-(--global-border-color) pb-1 text-xl font-bold">
+        {year}
+      </h2>
+      <NewsList
+        entries={entries.filter((entry) => entry.data.date.startsWith(year))}
+      />
+    </section>
+  ))}
+</ListLayout>

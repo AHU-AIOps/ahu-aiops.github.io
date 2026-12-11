@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+
+import { formatDate } from '@utils/date';
+
+interface Props {
+  entries: CollectionEntry<'news'>[];
+}
+const rows = await Promise.all(
+  Astro.props.entries.map(async (entry) => ({
+    date: entry.data.date,
+    Content: (await render(entry)).Content,
+  }))
+);
+---
+
+<ul class="news-list">
+  {rows.map(({ date, Content }) => (
+    <li class="grid items-baseline gap-x-4 sm:grid-cols-[7rem_1fr]">
+      <time
+        datetime={date}
+        class="text-sm tabular-nums text-(--global-text-color-light)"
+      >
+        {date.length === 4
+          ? date
+          : formatDate(date, {
+              year: 'numeric',
+              month: 'short',
+              ...(date.length === 10 && { day: 'numeric' }),
+            })}
+      </time>
+      <div class="min-w-0 wrap-break-word [&_a]:text-(--global-link-color) [&_a]:underline">
+        <Content />
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  ul.news-list {
+    list-style: none;
+    padding: 0;
+  }
+  .news-list li {
+    margin-block: 0.75rem;
+    padding: 0;
+  }
+  .news-list :global(p) {
+    margin: 0;
+  }
+</style>

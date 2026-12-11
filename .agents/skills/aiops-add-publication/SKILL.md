@@ -32,6 +32,6 @@ Use the [publication example](../../../docs/CONTENT.md#3-publications-srccontent
 - Check DOI uniqueness ignoring case and resolver prefixes. Use HTTP(S) or root-relative resource links. For institutional authors, omit `authors` and protect each full organization name with braces in BibTeX
 - Store BibTeX as a YAML block scalar and omit the `abstract`, `file` and `keywords` fields
 
-The publication list updates automatically. Edit the curated selection in `src/content/pages/about.md` only when requested
+The publication list updates automatically. Edit the curated selection in `src/content/pages/about.mdx` only when requested
 
 Run the [verification steps](../../../CONTRIBUTING.md#verification)

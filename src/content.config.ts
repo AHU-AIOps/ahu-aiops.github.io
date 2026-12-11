@@ -154,7 +154,19 @@ const pages = defineCollection({
   schema: pageSchema,
 });
 
+const news = defineCollection({
+  loader: optionalContent('news'),
+  schema: z.object({
+    date: z.union([
+      z.string().regex(/^\d{4}(-(?:0[1-9]|1[0-2]))?$/),
+      z.iso.date(),
+      z.date().transform((date) => date.toISOString().slice(0, 10)),
+    ]),
+  }),
+});
+
 export const collections = {
+  news,
   blog,
   publications,
   talks,

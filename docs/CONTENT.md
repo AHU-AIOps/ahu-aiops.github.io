@@ -225,7 +225,7 @@ Post content with full Markdown, math equations, code blocks, and diagrams.
 
 | Route        | Source                                          | What to edit                                                                     |
 | ------------ | ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| `/`          | [about.md](../src/content/pages/about.md)       | Biography, interests, recruitment, manually selected papers and academic service |
+| `/`          | [about.mdx](../src/content/pages/about.mdx)     | Biography, interests, recruitment, manually selected papers and academic service |
 | `/projects/` | [projects.md](../src/content/pages/projects.md) | Research grants, project dates and funding                                       |
 | `/students/` | [students.md](../src/content/pages/students.md) | Programs, training, honors and alumni careers                                    |
 | `/contact/`  | [contact.md](../src/content/pages/contact.md)   | Contact details and office location                                              |
@@ -278,3 +278,9 @@ Use graduation years for alumni, with English and Chinese names for graduates an
 The site supports KaTeX math, interactive Mermaid diagrams, Plotly scientific charts, callouts, and syntax-highlighted code blocks across all markdown entries.
 
 For the comprehensive syntax reference and formatting examples, see [`docs/MARKDOWN.md`](MARKDOWN.md)
+
+## News
+
+Add one Markdown file per announcement under `src/content/news/`. Use a quoted `date` in the frontmatter (`'YYYY'`, `'YYYY-MM'` or `'YYYY-MM-DD'`) and write the announcement in the body. Link to a publication detail page or an official award announcement using Markdown. Use the date the event occurred, at the precision known
+
+The homepage shows the five latest entries, newest first. Starting with the sixth entry, it also links to the year-grouped archive at `/news/`. Restart the development server after adding the first entry

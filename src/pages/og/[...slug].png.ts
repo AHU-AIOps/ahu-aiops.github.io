@@ -51,6 +51,7 @@ export async function getStaticPaths() {
     },
     { slug: 'teaching', title: 'Teaching', category: 'Academic Portfolio' },
     { slug: 'portfolio', title: 'Portfolio', category: 'Academic Portfolio' },
+    { slug: 'news', title: 'News', category: 'Page' },
     { slug: 'posts', title: 'Blog Posts', category: 'Academic Portfolio' },
     { slug: 'sitemap', title: 'Sitemap', category: 'Page' },
     { slug: '404', title: 'Page Not Found', category: 'Page' },

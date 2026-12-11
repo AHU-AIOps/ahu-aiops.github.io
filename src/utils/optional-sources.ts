@@ -11,6 +11,7 @@ function source(name: string) {
 
 export const optionalSources = {
   blog: source('blog'),
+  news: source('news'),
   portfolio: source('portfolio'),
   talks: source('talks'),
   teaching: source('teaching'),
