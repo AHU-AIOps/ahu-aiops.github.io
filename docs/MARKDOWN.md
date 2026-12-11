@@ -1,6 +1,6 @@
 # 📝 Markdown & Formatting Reference (`MARKDOWN.md`)
 
-> Preview the [Markdown examples](../src/content/pages/markdown.md) at `/markdown/` on the local development server
+Preview edits with `pnpm dev` on the affected page. See the [content guide](CONTENT.md) for routes and frontmatter
 
 ---
 
@@ -161,7 +161,7 @@ Embed interactive Plotly scatter, line, contour, or subplot charts directly in c
 
 ## 4. Academic Publication Action Badges
 
-Publication cards and detail pages show separate DOI, Paper and PDF badges. Only a direct `pdf_url` creates a PDF badge. Slides and Code open the supplied resources. BibTeX opens a panel for copying or downloading the citation
+The venue label beside the publication name and year is informational. Publication cards and detail pages show separate DOI, Paper and PDF actions when available. Only a direct `pdf_url` creates a PDF badge. Slides and Code open the supplied resources. BibTeX opens a panel for copying or downloading the citation
 
 See [publication fields](CONTENT.md#3-publications-srccontentpublications) for the complete mapping and DOI compatibility rules
 
@@ -184,7 +184,7 @@ Apply `.btn` utility classes to standard links to render prominent action button
 
 ---
 
-## 6. Collapsible Details & Accordeons
+## 6. Collapsible Details & Accordions
 
 Use standard HTML `<details>` and `<summary>` elements to create collapsible sections:
 
@@ -249,7 +249,7 @@ Use standard HTML `<details>` and `<summary>` elements to create collapsible sec
    2. Sub-step B
 ```
 
-### Interactive Task Lists
+### Task Lists
 
 ```markdown
 - [x] Completed task item

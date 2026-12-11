@@ -1,6 +1,6 @@
 # AHU AIOps website
 
-Source for the AIOps research group website at Anhui University, built with Astro, TypeScript and Tailwind CSS
+[Website](https://ahu-aiops.github.io/) of the [AIOps research group](https://github.com/AHU-AIOps) at Anhui University, built with Astro, TypeScript and Tailwind CSS
 
 ## Local development
 
@@ -15,6 +15,8 @@ Open [localhost:4321](http://localhost:4321) to preview the site
 
 ## Maintenance
 
+Edit the [homepage](src/content/pages/about.md), [research projects](src/content/pages/projects.md), [student information](src/content/pages/students.md) and [contact details](src/content/pages/contact.md) in Markdown. The [publication list](src/content/publications/) is generated separately from the homepage selection
+
 - [Site configuration and navigation](docs/CONFIG.md)
 - [Content collections and publications](docs/CONTENT.md)
 - [Markdown and math](docs/MARKDOWN.md)
@@ -24,7 +26,7 @@ Run `pnpm generate:favicons` after changing `public/favicon.svg`
 
 ## Deployment
 
-Select GitHub Actions as the Pages source in the repository settings. The [CI workflow](.github/workflows/ci.yml) checks pull requests targeting `master` and publishes successful builds from pushes to `master`. Manual runs deploy only from `master`. Other branches run checks without publishing
+Select GitHub Actions as the Pages source in the repository settings. The [CI workflow](.github/workflows/ci.yml) checks pull requests targeting `master` and publishes successful builds from pushes to `master`. Manual runs deploy only from `master`. Manual runs on other branches only run checks
 
 ## Credits
 

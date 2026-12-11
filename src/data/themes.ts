@@ -276,7 +276,7 @@ export interface ThemeConfig {
   light?: LightThemeName | Partial<ThemePalette>;
   /** Built-in dark theme preset name or partial custom palette overrides */
   dark?: DarkThemeName | Partial<ThemePalette>;
-  /** Enable interactive theme preset picker in the masthead (for template demos) */
+  /** Enable interactive theme preset picker in the masthead */
   picker?: boolean;
 }
 

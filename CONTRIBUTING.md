@@ -6,10 +6,9 @@ Clone [the repository](https://github.com/AHU-AIOps/ahu-aiops.github.io), follow
 
 Install Chromium once with `pnpm exec playwright install chromium`
 
-Run these checks before submitting changes
+Run these checks from the repository root before submitting changes. Use `pnpm format` to apply formatting fixes and review the diff before committing
 
 ```sh
-pnpm format
 pnpm verify
 pnpm build
 CI=1 pnpm test

@@ -9,6 +9,8 @@ Read the relevant skill before editing
 - [Add a publication](.agents/skills/aiops-add-publication/SKILL.md) for a new paper from a DOI, arXiv ID, BibTeX entry or publisher page
 - [Maintain content](.agents/skills/aiops-content-operations/SKILL.md) for existing entries, pages, profiles and navigation
 
+The [content guide](docs/CONTENT.md) maps each page to its source. Keep the homepage selection and the full publication list distinct
+
 ## Implementation
 
 - Preserve the copyright and permission notices in [LICENSE](LICENSE)

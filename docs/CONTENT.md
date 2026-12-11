@@ -13,6 +13,8 @@ All content collections live in `src/content/`. Astro Content Layer validates ev
 | **Blog Posts**   | `src/content/blog/`         | `post-title.md`    | `/posts/[...slug]/`          |
 | **Pages**        | `src/content/pages/`        | `page-slug.md`     | Rendered on dedicated routes |
 
+Only publications and pages currently contain entries. The blog, talks, teaching and portfolio collections are optional. Create the corresponding directory and add a Markdown or MDX entry to enable a collection. Restart `pnpm dev` after adding the first entry or removing the last one
+
 All six collections accept both `.md` and `.mdx` files. Use Markdown for regular content and [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/) when you need to import components or use expressions
 
 ### URL Slugs & Breadcrumbs Generation
@@ -20,7 +22,7 @@ All six collections accept both `.md` and `.mdx` files. Use Markdown for regular
 - **URL Slugs**: The Markdown filename directly determines the route URL (e.g. `src/content/blog/neural-networks.md` $\rightarrow$ `/posts/neural-networks/`)
 - **Permalink Override**: For a post, `permalink: /custom/path/` sets the canonical URL to `/posts/custom/path/`. The filename URL remains accessible but is excluded from the XML sitemap. Both paths must be unique within the collection. Use local paths such as `/research/论文/` without a scheme, query, fragment, whitespace, repeated slashes or dot segments. Write Unicode directly or percent-encode it once
 - **Breadcrumbs Hierarchy**: When `breadcrumbs: true` is enabled in `src/data/siteConfig.ts`, breadcrumbs dynamically parse the URL path (e.g. `Home / Posts / Neural Networks`)
-- **Segment Formatting**: Slug delimiters (hyphens `-` and underscores `_`) are converted to spaces, each word is capitalized in Title Case (`neural-networks` $\rightarrow$ `Neural Networks`), and known acronyms (`CV`, `API`, `RSS`, `FAQ`, `PDF`, `HTML`, `JSON`, `XML`) are automatically capitalized in uppercase
+- **Segment Formatting**: Slug delimiters (hyphens `-` and underscores `_`) are converted to spaces, each word is capitalized in Title Case (`neural-networks` $\rightarrow$ `Neural Networks`), and known acronyms (`API`, `RSS`, `FAQ`, `PDF`, `HTML`, `JSON`, `XML`) are automatically capitalized in uppercase
 
 ---
 
@@ -32,7 +34,7 @@ The following base properties are available across content collections and stati
 | :--------------- | :----------- | :------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`          | `string`     | **Yes**       | Nonblank item title (supports inline KaTeX math, e.g. `$E=mc^2$`)                                                                                                                        |
 | `description`    | `string`     | No            | Short summary for SEO meta tags, social cards, and live search (`Cmd+K`)                                                                                                                 |
-| `date`           | `YYYY-MM-DD` | _Collections_ | Publication or event date (required on publications, talks, blog, portfolio)                                                                                                             |
+| `date`           | `YYYY-MM-DD` | _Collections_ | Required for publications, talks, blog and portfolio. For month precision use a quoted date such as `'2025-11'`                                                                          |
 | `author_profile` | `boolean`    | No            | Shows author bio sidebar on desktop and follow toggle on mobile (default: `true`)                                                                                                        |
 | `toc`            | `boolean`    | No            | Renders retractable Table of Contents when 2+ `h2`/`h3` headings exist (default: `true`)                                                                                                 |
 | `image`          | `string`     | No            | Hero, card and social preview image (e.g. `/images/project.png`). Use PNG or JPEG, since social platforms ignore SVG. Without it, the page shares a generated card from `/og/<slug>.png` |
@@ -62,7 +64,7 @@ Research papers, preprints, books, and conference articles.
 
 Choose `journals`, `conferences` or `books` explicitly. The category determines how the site interprets `venue`. Other configured keys retain the visible venue without assuming a journal or conference
 
-Site search matches author names, DOI identifiers and resolver links, venues and publication years. Combine terms such as `Smith ICSE 2026` to narrow the results
+Site search matches author names, DOI identifiers and resolver links, full venue names, abbreviations and publication years. Combine terms such as `Dou JPDC 2023` to narrow the results
 
 DOIs must be unique across publications. Matching DOI values in `doi` and `paper_url` produce one badge. Conflicting identifiers fail validation. Resource links must use HTTP(S) or a site path such as `/files/paper.pdf`. Omit empty fields and encode spaces as `%20`
 
@@ -72,31 +74,19 @@ Use one name per author in publication order, e.g. `authors: ["Jane Doe", "Alex 
 
 ### Example
 
-```markdown
----
-title: High-Throughput Learning of Neural Potentials
-date: 2026-03-15
-description: A scalable deep learning framework for molecular dynamics
-category: journals
-venue: Nature Machine Intelligence
-venueShort: Nat. Mach. Intell.
-citation: 'Doe, J., & Smith, A. (2026). "High-Throughput Learning of Neural Potentials." *Nature Machine Intelligence*, 8(3), 200-215.'
-pdf_url: /files/paper1.pdf
-slides_url: /files/slides1.pdf
-code_url: https://github.com/username/project
-bibtex: |
-  @article{Doe2026,
-    title   = {High-Throughput Learning of Neural Potentials},
-    author  = {Doe, Jane and Smith, Alex},
-    journal = {Nature Machine Intelligence},
-    year    = {2026},
-    volume  = {8},
-    pages   = {200--215}
-  }
----
+This excerpt from [TurBO](../src/content/publications/turbo.md) shows the publication metadata. Follow the linked entry for the full citation and resources
 
-Detailed abstract, methodology, results, and discussion go here. Standard Markdown, figures, and KaTeX math ($E=mc^2$) are fully supported.
+```yaml
+title: 'TurBO: A cost-efficient configuration-based auto-tuning approach for cluster-based big data frameworks'
+date: '2023-07'
+category: 'journals'
+authors: ['Hui Dou', 'Lei Zhang', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
+venue: 'Journal of Parallel and Distributed Computing'
+venueShort: 'JPDC'
+doi: '10.1016/j.jpdc.2023.03.002'
 ```
+
+The list and detail pages place `venueShort` before the full venue and year. Keep the year out of the label. Citation metadata uses the full venue. The author highlight follows `author.publicationName`
 
 ---
 
@@ -161,7 +151,7 @@ Course syllabus, grading policy, office hours, and lecture materials.
 
 ## 6. Portfolio Projects (`src/content/portfolio/`)
 
-Software libraries, datasets, open-source projects, and research artifacts.
+Use this optional collection for software, datasets and research artifacts. The Projects navigation item uses [projects.md](../src/content/pages/projects.md)
 
 ### Unique Fields
 
@@ -182,7 +172,6 @@ date: 2025-08-01
 timeline: Aug 2025 – Present
 description: Open-source PyTorch framework for molecular simulation
 venue: AI for Science Lab
-image: /images/project-1.svg
 pdf_url: https://example.com/paper.pdf
 code_url: https://github.com/username/project
 ---
@@ -229,10 +218,15 @@ Post content with full Markdown, math equations, code blocks, and diagrams.
 
 ## 8. Static Pages (`src/content/pages/`)
 
-Static markdown pages for the homepage biography, institutional requirements, legal disclaimers, or standalone pages:
+| Route        | Source                                          | What to edit                                                                     |
+| ------------ | ----------------------------------------------- | -------------------------------------------------------------------------------- |
+| `/`          | [about.md](../src/content/pages/about.md)       | Biography, interests, recruitment, manually selected papers and academic service |
+| `/projects/` | [projects.md](../src/content/pages/projects.md) | Research grants, project dates and funding                                       |
+| `/students/` | [students.md](../src/content/pages/students.md) | Programs, training, honors and alumni careers                                    |
+| `/contact/`  | [contact.md](../src/content/pages/contact.md)   | Contact details and office location                                              |
+| `/terms/`    | [terms.md](../src/content/pages/terms.md)       | Site information and credits                                                     |
 
-- `about.md`: Homepage biography and research overview rendered on `/` by `src/pages/index.astro`
-- `terms.md`: Academic terms of use, content licensing, and privacy notices linked in the global footer (`/terms/`)
+Use graduation years for alumni, with English and Chinese names for graduates and employers. Keep the introduction independent of the number of rows
 
 ### Creating Custom Static Pages
 

@@ -8,11 +8,11 @@ import type { ThemeConfig } from './themes';
  */
 
 export interface AuthorConfig {
-  /** Display name shown in the sidebar header */
+  /** Display name in the masthead and sidebar */
   name: string;
-  /** Author name to emphasize in publication lists */
+  /** Name highlighted in publication bylines and used for the footer copyright */
   publicationName?: string;
-  /** Avatar image path located in /public (e.g. '/images/profile.png') */
+  /** Avatar image path located in /public (e.g. '/images/hui-dou.jpg') */
   avatar: string;
   /** Optional pronouns (e.g. 'they/them' or 'she/her') */
   pronouns?: string;
@@ -22,8 +22,9 @@ export interface AuthorConfig {
   location?: string;
   /** Primary university, institute, or employer */
   employer?: string;
+  /** Optional link on the affiliation name */
   employerUrl?: string;
-  /** Personal, lab, or institution website URL */
+  /** Faculty profile URL, separate from the affiliation link */
   website?: string;
   /** Contact email address */
   email?: string;
@@ -186,7 +187,7 @@ export const siteConfig: SiteConfig = {
     light: 'default',
     // Dark: 'default' | 'github-dark' | 'one-dark' | 'catppuccin-mocha' | 'dracula' | 'tokyo-night' | 'solarized-dark' | 'nord' | 'gruvbox-dark' | 'monokai' | 'rose-pine' | 'night-owl' | 'ayu-dark' | 'kanagawa-wave' | 'everforest-dark' | 'flexoki-dark'
     dark: 'default',
-    // Set to false or remove on personal sites to disable the live masthead theme picker
+    // Controls the theme preset picker in the masthead
     picker: true,
   },
   breadcrumbs: true,
