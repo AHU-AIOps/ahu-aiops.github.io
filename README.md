@@ -15,7 +15,7 @@ Open [localhost:4321](http://localhost:4321) to preview the site
 
 ## Maintenance
 
-Edit the [homepage](src/content/pages/about.mdx), [research projects](src/content/pages/projects.md), [student information](src/content/pages/students.md) and [contact details](src/content/pages/contact.md) in Markdown. The [publication list](src/content/publications/) is generated separately from the homepage selection
+Edit the [homepage](src/content/pages/about.mdx), [student information](src/content/pages/students.md) and [contact details](src/content/pages/contact.md) in Markdown. Maintain one Markdown file per [research project](src/content/projects/). The [publication list](src/content/publications/) is generated separately from the homepage selection
 
 - [Site configuration and navigation](docs/CONFIG.md)
 - [Content collections and publications](docs/CONTENT.md)

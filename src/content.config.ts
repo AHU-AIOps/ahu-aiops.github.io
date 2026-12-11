@@ -111,22 +111,7 @@ export const portfolioSchema = datedContentSchema
   .extend(layoutSchema.shape);
 
 export const pageSchema = z
-  .object({
-    title: contentTitle,
-    description: z.string().trim().optional(),
-    projects: z
-      .array(
-        z.object({
-          title: z.string().trim().min(1),
-          startYear: z.number().int(),
-          endYear: z.number().int().optional(),
-          funding: z.string().trim().min(1),
-          role: z.string().trim().min(1).optional(),
-          grant: z.string().trim().min(1).optional(),
-        })
-      )
-      .optional(),
-  })
+  .object({ title: contentTitle, description: z.string().trim().optional() })
   .extend(layoutSchema.shape);
 
 // Optional collections may have no source directory on a fresh checkout.
@@ -180,7 +165,20 @@ const news = defineCollection({
   }),
 });
 
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string().trim().min(1),
+    startYear: z.number().int(),
+    endYear: z.number().int().optional(),
+    funding: z.string().trim().min(1),
+    role: z.string().trim().min(1).optional(),
+    grant: z.string().trim().min(1).optional(),
+  }),
+});
+
 export const collections = {
+  projects,
   news,
   blog,
   publications,

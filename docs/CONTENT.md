@@ -7,15 +7,17 @@ All content collections live in `src/content/`. Astro Content Layer validates ev
 | Collection       | Directory                   | Recommended Naming | URL Route                    |
 | :--------------- | :-------------------------- | :----------------- | :--------------------------- |
 | **Publications** | `src/content/publications/` | `paper-title.md`   | `/publications/[...slug]/`   |
+| **Projects**     | `src/content/projects/`     | `project-title.md` | `/projects/#project-title`   |
+| **News**         | `src/content/news/`         | `announcement.md`  | Homepage and news archive    |
 | **Talks**        | `src/content/talks/`        | `talk-title.md`    | `/talks/[...slug]/`          |
 | **Teaching**     | `src/content/teaching/`     | `course-name.md`   | `/teaching/[...slug]/`       |
 | **Portfolio**    | `src/content/portfolio/`    | `project-name.md`  | `/portfolio/[...slug]/`      |
 | **Blog Posts**   | `src/content/blog/`         | `post-title.md`    | `/posts/[...slug]/`          |
 | **Pages**        | `src/content/pages/`        | `page-slug.md`     | Rendered on dedicated routes |
 
-Only publications and pages currently contain entries. The blog, talks, teaching and portfolio collections are optional. Create the corresponding directory and add a Markdown or MDX entry to enable a collection. Restart `pnpm dev` after adding the first entry or removing the last one
+The blog, talks, teaching and portfolio collections are optional. Create the corresponding directory and add a Markdown or MDX entry to enable a collection. Restart `pnpm dev` after adding the first entry or removing the last one
 
-All six collections accept both `.md` and `.mdx` files. Use Markdown for regular content and [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/) when you need to import components or use expressions
+All collections accept both `.md` and `.mdx` files. Use Markdown for regular content and [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/) when you need to import components or use expressions
 
 ### URL Slugs & Breadcrumbs Generation
 
@@ -154,9 +156,15 @@ Course syllabus, grading policy, office hours, and lecture materials.
 
 ---
 
+## Research Projects (`src/content/projects/`)
+
+Add one Markdown file per grant in [projects/](../src/content/projects/), with the title, start year and funding source in its frontmatter. Keep the filename stable to preserve links to its section on the Projects page. Set `endYear`, `role` and `grant` per entry when known. The page sorts projects by start year, newest first.
+
+---
+
 ## 6. Portfolio Projects (`src/content/portfolio/`)
 
-Use this optional collection for software, datasets and research artifacts. The Projects navigation item uses [projects.md](../src/content/pages/projects.md). Add grants to its `projects` frontmatter list with a title, start year and funding source. Set `endYear`, `role` and `grant` per entry when known. The page sorts projects by start year, newest first
+Use this optional collection for software, datasets and research artifacts.
 
 ### Unique Fields
 
@@ -226,7 +234,6 @@ Post content with full Markdown, math equations, code blocks, and diagrams.
 | Route        | Source                                          | What to edit                                                                     |
 | ------------ | ----------------------------------------------- | -------------------------------------------------------------------------------- |
 | `/`          | [about.mdx](../src/content/pages/about.mdx)     | Biography, interests, recruitment, manually selected papers and academic service |
-| `/projects/` | [projects.md](../src/content/pages/projects.md) | Research grants, project dates and funding                                       |
 | `/students/` | [students.md](../src/content/pages/students.md) | Programs, training, honors and alumni careers                                    |
 | `/contact/`  | [contact.md](../src/content/pages/contact.md)   | Contact details and office location                                              |
 | `/terms/`    | [terms.md](../src/content/pages/terms.md)       | Site information and credits                                                     |

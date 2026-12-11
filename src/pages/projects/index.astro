@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+
+import ListLayout from '@layouts/ListLayout.astro';
+
+const projects = (await getCollection('projects')).toSorted(
+  (a, b) => b.data.startYear - a.data.startYear
+);
+---
+
+<ListLayout title="Research Projects" seoTitle="Projects">
+  {projects.length > 0 ? (
+    <ul
+      class="not-prose m-0 list-none divide-y divide-(--global-border-color) p-0"
+      aria-label="Research projects"
+    >
+      {projects.map(({ id, data: project }) => (
+        <li class="grid items-baseline gap-x-6 gap-y-1 py-5 first:pt-0 sm:grid-cols-[7rem_minmax(0,1fr)]">
+          <span class="text-sm font-medium tabular-nums text-(--global-text-color-light)">
+            {project.startYear}
+            {project.endYear && `–${project.endYear}`}
+          </span>
+          <div class="min-w-0">
+            <h2
+              id={id}
+              class="m-0 text-lg leading-snug font-semibold text-(--global-text-color)"
+            >
+              {project.title}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed">{project.funding}</p>
+            {(project.role || project.grant) && (
+              <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-(--global-text-color-light)">
+                {project.role && <span>{project.role}</span>}
+                {project.grant && <span>Grant {project.grant}</span>}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No research projects listed yet.</p>
+  )}
+</ListLayout>

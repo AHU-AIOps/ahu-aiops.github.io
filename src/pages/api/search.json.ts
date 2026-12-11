@@ -70,6 +70,12 @@ export const GET: APIRoute = async () => {
       description: parseInline(p.data.description),
     })),
     {
+      title: 'Research Projects',
+      url: resolveUrl('/projects/'),
+      type: 'Page',
+      description: '',
+    },
+    {
       title: 'Sitemap',
       url: resolveUrl('/sitemap/'),
       type: 'Page',
