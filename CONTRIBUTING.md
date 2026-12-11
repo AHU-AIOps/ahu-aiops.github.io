@@ -23,8 +23,33 @@ pnpm test tests/core.spec.ts
 pnpm test -g "search" --project="Desktop Chrome"
 ```
 
-## Pull requests
+## Commits and pull requests
 
-Use Conventional Commits for commits and PR titles, for example `docs: update publication guidelines`. The [title check](.github/workflows/pr-lint.yml) enforces this on PRs
+Use Conventional Commits for commit messages and PR titles. Write a short imperative subject, e.g. `content: announce the MUAD paper in IEEE TSC`. A scope is optional, e.g. `fix(publications): restore topic filters on reload`
 
-Keep changes focused and use the [PR template](.github/pull_request_template.md)
+### Choose a type
+
+Describe the main outcome of the change. A file under `src/data/` can serve several purposes. For example, updating an affiliation in `siteConfig.ts` is `content`, adding a publication category that visitors can filter by is `feat`, and correcting a setting that breaks canonical URLs is `fix`
+
+| Type       | Use when the change…                                                                                       | Example subject                                |
+| ---------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `content`  | Publishes or corrects information visitors read, including news, profiles, publications and resource links | correct the PDF URL in the DeepCAT entry       |
+| `feat`     | Adds a capability or intentionally changes how visitors browse or interact with the site                   | add topic filters to the publication list      |
+| `fix`      | Restores expected behavior in the site or its tooling                                                      | make each PDF button open its own paper        |
+| `docs`     | Explains how to develop, configure or maintain the site                                                    | document how to publish a news entry           |
+| `style`    | Changes source formatting, such as indentation or line breaks                                              | normalize indentation in Astro components      |
+| `refactor` | Reorganizes the implementation while preserving behavior                                                   | share date formatting across publication cards |
+| `perf`     | Improves speed or reduces resource use                                                                     | reduce the size of the search index            |
+| `test`     | Adds or corrects automated checks as the main change                                                       | cover multiple selected topics on reload       |
+| `build`    | Changes dependencies, build tools or how the site is built                                                 | upgrade Astro and refresh the lockfile         |
+| `ci`       | Changes automated checks or deployment workflows                                                           | accept content PR titles in GitHub Actions     |
+| `chore`    | Handles routine repository upkeep                                                                          | refresh editor settings                        |
+| `revert`   | Reverses an earlier commit                                                                                 | revert the publication filter redesign         |
+
+For appearance changes, use `content` when replacing a logo or portrait, `feat` when introducing a new layout or theme, and `fix` when correcting a display problem such as mobile overflow. Reserve `style` for formatting the source itself
+
+### Group related changes
+
+Keep changes that deliver one outcome together. A feature commit can include its implementation, tests and usage notes. Split changes that can ship independently. For example, the News section belongs in a `feat` commit, and its first announcement belongs in a `content` commit
+
+Choose the PR title type by the same rule, using the main outcome of the whole PR. The [PR title check](.github/workflows/pr-lint.yml) enforces the allowed types. Use the [PR template](.github/pull_request_template.md)
