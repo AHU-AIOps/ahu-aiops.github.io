@@ -80,6 +80,48 @@ export function publicationAuthors({
   return [];
 }
 
+/** Preserve the first spelling and order for display, including acronym casing. */
+export function uniquePublicationTopics(topics: string[]): string[] {
+  const labels = new Map<string, string>();
+  for (const topic of topics) {
+    const label = topic.trim().replace(/\s+/g, ' ');
+    const key = label.toLowerCase();
+    if (label && !labels.has(key)) labels.set(key, label);
+  }
+
+  return [...labels.values()];
+}
+
+export function topicSlug(topic: string): string {
+  // Reserve plain hyphens for spaces so distinct labels keep distinct URLs.
+  return topic
+    .toLowerCase()
+    .replaceAll('~', '~~')
+    .replaceAll('-', '~h')
+    .replaceAll(' ', '-');
+}
+
+export function publicationKeywords(data: {
+  authors?: string[];
+  bibtex?: string;
+  doi?: string;
+  venue?: string;
+  venueShort: string;
+  date: Date;
+  topics: string[];
+}) {
+  return [
+    ...publicationAuthors(data).map(({ name }) => name),
+    data.doi,
+    data.venue,
+    data.venueShort,
+    data.date.getUTCFullYear(),
+    ...data.topics,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 export function assertUniqueDois(
   entries: { id: string; filePath?: string; data: { doi?: string } }[]
 ) {

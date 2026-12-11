@@ -5,8 +5,11 @@ import PublicationVenue from '@components/PublicationVenue.astro';
 
 import { formatYear } from '@utils/date';
 import { parseInline } from '@utils/marked';
+import { topicSlug } from '@utils/publication';
 
 export interface Props {
+  topics?: string[];
+  keywords?: string;
   title: string;
   authors?: string[];
   url: string;
@@ -24,6 +27,8 @@ export interface Props {
 }
 
 const {
+  topics,
+  keywords,
   title,
   authors,
   url,
@@ -43,7 +48,11 @@ const {
 const formattedYear = formatYear(date);
 ---
 
-<div class="archive__item border-b border-(--global-border-color) py-4 first:pt-0 last:border-b-0">
+<div
+  data-topics={topics?.map(topicSlug).join(' ')}
+  data-keywords={keywords}
+  class="archive__item border-b border-(--global-border-color) py-4 first:pt-0 last:border-b-0"
+>
   <article itemscope itemtype="http://schema.org/CreativeWork">
     <h3 class="text-lg font-bold tracking-tight" itemprop="headline">
       <a
@@ -63,6 +72,24 @@ const formattedYear = formatYear(date);
       venue={venue}
       year={formattedYear}
     />
+
+    {topics && topics.length > 0 && (
+      <div class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-(--global-text-color-light)">
+        {topics.map((topic, index) => (
+          <span class="inline-flex items-center gap-2">
+            {index > 0 && <span aria-hidden="true">·</span>}
+            <button
+              type="button"
+              data-topic={topicSlug(topic)}
+              aria-pressed="false"
+              class="cursor-pointer py-1 underline-offset-4 hover:underline focus-visible:underline aria-pressed:text-(--global-link-color) aria-pressed:underline"
+            >
+              {topic}
+            </button>
+          </span>
+        ))}
+      </div>
+    )}
 
     {description && (
       <p

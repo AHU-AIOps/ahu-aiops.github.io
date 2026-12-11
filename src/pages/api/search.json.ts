@@ -6,7 +6,7 @@ import {
   getOptionalCollection,
   getPublishedPosts,
 } from '@utils/optional-content';
-import { publicationAuthors } from '@utils/publication';
+import { publicationKeywords } from '@utils/publication';
 import {
   getPortfolioUrl,
   getPostUrl,
@@ -40,15 +40,7 @@ export const GET: APIRoute = async () => {
       url: getPublicationUrl(p),
       type: 'Publication',
       category: p.data.category,
-      keywords: [
-        ...publicationAuthors(p.data).map(({ name }) => name),
-        p.data.doi,
-        p.data.venue,
-        p.data.venueShort,
-        p.data.date.getUTCFullYear(),
-      ]
-        .filter(Boolean)
-        .join(' '),
+      keywords: publicationKeywords(p.data),
       date: p.data.date.getUTCFullYear(),
       description: parseInline(p.data.description),
     })),

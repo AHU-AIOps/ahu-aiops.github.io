@@ -2,6 +2,7 @@
 title: 'COTuner: Joint Optimization of Resource Configuration and Software Parameters for Recurring Streaming Jobs on the Cloud'
 date: '2024-05-06'
 category: 'conferences'
+topics: ['Configuration Tuning', 'Big Data Systems', 'Resource Configuration']
 authors:
   [
     'Hui Dou',

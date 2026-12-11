@@ -6,6 +6,7 @@ import { siteConfig } from '@data/siteConfig';
 import type { OptionalCollection } from '@utils/optional-sources';
 import { contentTitle, permalink, resourceUrl } from '@utils/content-fields';
 import { optionalSources } from '@utils/optional-sources';
+import { uniquePublicationTopics } from '@utils/publication';
 import {
   publicationLinks,
   resolvePublicationLinks,
@@ -58,6 +59,7 @@ export const blogSchema = datedContentSchema
 export const publicationSchema = datedContentSchema
   .extend({
     category: categorySchema,
+    topics: z.array(z.string()).default([]).transform(uniquePublicationTopics),
     authors: z.array(z.string().trim().min(1)).optional(),
     ...publicationLinks.shape,
     venue: z.string().trim().optional(),

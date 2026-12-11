@@ -2,6 +2,7 @@
 title: 'TurBO: A cost-efficient configuration-based auto-tuning approach for cluster-based big data frameworks'
 date: '2023-07'
 category: 'journals'
+topics: ['Configuration Tuning', 'Big Data Systems']
 authors: ['Hui Dou', 'Lei Zhang', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'Journal of Parallel and Distributed Computing'
 venueShort: 'JPDC'

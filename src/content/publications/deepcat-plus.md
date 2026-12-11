@@ -2,6 +2,7 @@
 title: 'DeepCAT⁺: A Low-Cost and Transferrable Online Configuration Auto-Tuning Approach for Big Data Frameworks'
 date: '2024-11'
 category: 'journals'
+topics: ['Configuration Tuning', 'Big Data Systems']
 authors: ['Hui Dou', 'Yilun Wang', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'IEEE Transactions on Parallel and Distributed Systems'
 venueShort: 'IEEE TPDS'

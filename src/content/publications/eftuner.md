@@ -2,6 +2,7 @@
 title: 'EFTuner: A Bi-Objective Configuration Parameter Auto-Tuning Method Towards Energy-Efficient Big Data Processing'
 date: '2023-08-04'
 category: 'conferences'
+topics: ['Configuration Tuning', 'Big Data Systems', 'Energy Efficiency']
 authors:
   [
     'Hui Dou',

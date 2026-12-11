@@ -53,6 +53,7 @@ Research papers, preprints, books, and conference articles.
 | `authors`    | `string[]` | Ordered names for display and citation metadata. If omitted, metadata uses BibTeX authors when available |
 | `doi`        | `string`   | Bare DOI or doi.org URL for the DOI badge and citation metadata                                          |
 | `category`   | `enum`     | Required key in `siteConfig.publicationCategories`                                                       |
+| `topics`     | `string[]` | Optional browse labels for the research problem and system studied                                       |
 | `venueShort` | `string`   | Required short venue label without a year (e.g. IEEE TSC). Use the full name if already short            |
 | `venue`      | `string`   | Journal, conference or book publisher name                                                               |
 | `citation`   | `string`   | Formatted academic citation (supports Markdown and math)                                                 |
@@ -64,7 +65,11 @@ Research papers, preprints, books, and conference articles.
 
 Choose `journals`, `conferences` or `books` explicitly. The category determines how the site interprets `venue`. Other configured keys retain the visible venue without assuming a journal or conference
 
-Site search matches author names, DOI identifiers and resolver links, full venue names, abbreviations and publication years. Combine terms such as `Dou JPDC 2023` to narrow the results
+The topic menu is built from publication entries and sorted alphabetically. Reuse existing spellings where possible. Blank labels are ignored, and differences in casing or whitespace are merged
+
+Publication list filters combine category, topics and search terms. A paper must match every selected topic. Share links use one `topic` parameter per selection. Copy the filtered URL to share a selection
+
+Site search matches topics, author names, DOI identifiers and resolver links, full venue names, abbreviations and publication years. Combine terms such as `Dou JPDC 2023` to narrow the results
 
 DOIs must be unique across publications. Matching DOI values in `doi` and `paper_url` produce one badge. Conflicting identifiers fail validation. Resource links must use HTTP(S) or a site path such as `/files/paper.pdf`. Omit empty fields and encode spaces as `%20`
 

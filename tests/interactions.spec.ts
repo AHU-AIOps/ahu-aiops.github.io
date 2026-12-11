@@ -169,6 +169,82 @@ test('publication filters show the selected category and reset', async ({
   );
 });
 
+test('publication topics combine with search and survive reload', async ({
+  page,
+}) => {
+  await page.goto(toUrl('/publications/'));
+  const cards = page.locator('[data-topics]:visible');
+  const total = await cards.count();
+  const badge = page.locator('button[data-topic]').first();
+  test.skip(!(await badge.count()), 'No tagged publications');
+  const paper = badge.locator('xpath=ancestor::article');
+  const title = (await paper.locator('h3').innerText()).trim();
+  const category = await paper
+    .locator('xpath=ancestor::section[@data-category]')
+    .getAttribute('data-category');
+  const slug = await badge.getAttribute('data-topic');
+  await badge.click();
+  await expect(
+    page.locator(`#pub-topics input[value="${slug}"]`)
+  ).toBeChecked();
+  await page.locator(`button[data-filter="${category}"]`).click();
+  const query = page.getByRole('searchbox', { name: 'Search publications' });
+  await query.fill(title);
+  await expect(cards).toHaveCount(1);
+  await page.reload();
+  await expect(query).toHaveValue(title);
+  await expect(cards).toContainText(title);
+  await expect(
+    page.locator(`#pub-topics input[value="${slug}"]`)
+  ).toBeChecked();
+  await query.fill('nonexistent-publication-probe');
+  await expect(cards).toHaveCount(0);
+  await expect(page.locator('#pub-status')).toHaveText(
+    'No matching publications'
+  );
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(cards).toHaveCount(total);
+  await expect(page).toHaveURL(toUrl('/publications/'));
+});
+
+test('shared topics intersect and can be removed individually', async ({
+  page,
+}) => {
+  await page.goto(toUrl('/publications/'));
+  const papers = await page
+    .locator('[data-topics]')
+    .evaluateAll((cards) =>
+      cards.map((card) =>
+        (card.getAttribute('data-topics') || '').split(' ').filter(Boolean)
+      )
+    );
+  const pair = papers.find((topics) => topics.length >= 2);
+  test.skip(!pair, 'No publication with two topics');
+  const [first, second] = pair!;
+  await page.goto(toUrl('/publications/?topic=' + encodeURIComponent(first)));
+  await page.locator('#pub-topic-toggle').click();
+  const option = (slug: string) =>
+    page.locator(`#pub-topics input[value="${slug}"]`);
+  await expect(option(first)).toBeChecked();
+  await option(second).check();
+  const visible = page.locator('[data-topics]:visible');
+  await expect(visible).toHaveCount(
+    papers.filter((tags) => tags.includes(first) && tags.includes(second))
+      .length
+  );
+  expect(new URL(page.url()).searchParams.getAll('topic').sort()).toEqual(
+    [first, second].sort()
+  );
+  await page.reload();
+  await expect(option(first)).toBeChecked();
+  await expect(option(second)).toBeChecked();
+  await page.locator(`button[data-remove-topic="${first}"]`).click();
+  await expect(option(first)).not.toBeChecked();
+  await expect(visible).toHaveCount(
+    papers.filter((tags) => tags.includes(second)).length
+  );
+});
+
 test('BibTeX can be opened, copied and downloaded', async ({
   page,
   request,

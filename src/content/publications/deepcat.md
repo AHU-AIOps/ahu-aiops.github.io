@@ -2,6 +2,7 @@
 title: 'DeepCAT: A Cost-Efficient Online Configuration Auto-Tuning Approach for Big Data Frameworks'
 date: '2022-08-29'
 category: 'conferences'
+topics: ['Configuration Tuning', 'Big Data Systems']
 authors: ['Hui Dou', 'Yilun Wang', 'Yiwen Zhang', 'Pengfei Chen']
 venue: 'Proceedings of the 51st International Conference on Parallel Processing'
 venueShort: 'ICPP'

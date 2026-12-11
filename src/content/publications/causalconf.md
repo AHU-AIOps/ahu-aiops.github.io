@@ -2,6 +2,7 @@
 title: 'CausalConf: Datasize-Aware Configuration Auto-Tuning for Recurring Big Data Processing Jobs via Adaptive Causal Structure Learning'
 date: '2025-07'
 category: 'journals'
+topics: ['Configuration Tuning', 'Big Data Systems']
 authors: ['Hui Dou', 'Mingjie He', 'Lei Zhang', 'Yiwen Zhang', 'Zibin Zheng']
 venue: 'IEEE Transactions on Parallel and Distributed Systems'
 venueShort: 'IEEE TPDS'

@@ -6,9 +6,17 @@ import PublicationCard from '@components/PublicationCard.astro';
 
 import { siteConfig } from '@data/siteConfig';
 import { sortByDateDesc } from '@utils/date';
+import {
+  publicationKeywords,
+  topicSlug,
+  uniquePublicationTopics,
+} from '@utils/publication';
 import { getPublicationUrl, resolveExternalUrl } from '@utils/url';
 
 const allPubs = sortByDateDesc(await getCollection('publications'));
+const usedTopics = uniquePublicationTopics(
+  allPubs.flatMap((pub) => pub.data.topics)
+).sort((a, b) => a.localeCompare(b, 'en'));
 const categories = siteConfig.publicationCategories;
 ---
 
@@ -30,47 +38,96 @@ const categories = siteConfig.publicationCategories;
   )}
 
   <div
-    class="mb-6 flex flex-wrap items-center gap-2 border-b border-(--global-border-color) pb-4"
+    class="mb-3 flex flex-wrap gap-x-5 border-b border-(--global-border-color)"
     role="tablist"
     aria-label="Publication category filters"
   >
-    <button
-      type="button"
-      role="tab"
-      aria-selected="true"
-      aria-controls="publications-container"
-      tabindex="0"
-      data-filter="all"
-      class="pub-filter-btn active inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-(--global-base-color) bg-(--global-base-color) px-3.5 py-1.5 text-xs leading-none font-semibold text-white shadow-xs transition dark:text-(--global-bg-color)"
-    >
-      <span>All</span>
-      <span class="pub-count font-normal text-white opacity-80 dark:text-(--global-bg-color)">
-        ({allPubs.length})
-      </span>
-    </button>
-    {Object.entries(categories).map(([catKey, catInfo]) => {
-      const count = allPubs.filter((p) => p.data.category === catKey).length;
-      if (count === 0) return null;
+    {['all', ...Object.keys(categories)].map((key) => {
+      if (key !== 'all' && !allPubs.some((pub) => pub.data.category === key))
+        return null;
+      const label =
+        { all: 'All', journals: 'Journals', conferences: 'Conferences' }[key] ??
+        categories[key].title;
 
       return (
         <button
           type="button"
           role="tab"
-          aria-selected="false"
+          aria-selected={key === 'all'}
           aria-controls="publications-container"
-          tabindex="-1"
-          data-filter={catKey}
-          class="pub-filter-btn inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-(--global-border-color) bg-(--global-bg-color) px-3.5 py-1.5 text-xs leading-none font-medium text-(--global-text-color) shadow-2xs transition hover:border-(--global-link-color) hover:text-(--global-link-color)"
+          tabindex={key === 'all' ? 0 : -1}
+          data-filter={key}
+          class="pub-filter-btn cursor-pointer border-b-2 border-transparent py-2 text-sm font-medium text-(--global-text-color-light) hover:text-(--global-link-color) aria-selected:border-(--global-link-color) aria-selected:text-(--global-link-color)"
         >
-          <span>{catInfo.title}</span>
-          <span class="pub-count font-normal text-(--global-text-color-light)">
-            ({count})
-          </span>
+          {label}
         </button>
       );
     })}
   </div>
 
+  <div class="mb-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+    <input
+      id="pub-query"
+      type="search"
+      aria-label="Search publications"
+      placeholder="Search publications…"
+      class="min-w-0 flex-1 rounded border border-(--global-border-color) bg-(--global-bg-color) px-3 py-2 text-sm"
+    />
+    <button
+      type="button"
+      id="pub-topic-toggle"
+      aria-controls="pub-topics"
+      aria-expanded="false"
+      class="cursor-pointer rounded border border-(--global-border-color) px-3 py-2 text-sm font-medium hover:border-(--global-link-color)"
+    >
+      Topics<span id="pub-topic-summary"></span>{' '}
+      <span aria-hidden="true">▾</span>
+    </button>
+    <fieldset
+      hidden
+      id="pub-topics"
+      class="col-span-2 min-w-0 rounded border border-(--global-border-color) px-3 pb-2"
+    >
+      <legend class="px-1 text-xs">Match all selected topics</legend>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-x-3">
+        {usedTopics.map((topic) => (
+          <label class="flex cursor-pointer items-center gap-2 py-2 text-sm">
+            <input type="checkbox" value={topicSlug(topic)} /> {topic}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+  <div
+    id="pub-active"
+    hidden
+    class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm"
+  >
+    {usedTopics.map((topic) => (
+      <button
+        type="button"
+        hidden
+        data-remove-topic={topicSlug(topic)}
+        aria-label={`Remove ${topic}`}
+        class="cursor-pointer rounded-full bg-[color-mix(in_srgb,var(--global-link-color)_10%,transparent)] px-2.5 py-1 text-xs text-(--global-link-color) hover:underline"
+      >
+        {topic} <span aria-hidden="true">×</span>
+      </button>
+    ))}
+    <span
+      class="ms-auto text-(--global-text-color-light)"
+      role="status"
+      id="pub-status"
+    ></span>
+    <button
+      type="button"
+      hidden
+      id="pub-clear"
+      class="cursor-pointer text-(--global-link-color) hover:underline"
+    >
+      Clear filters
+    </button>
+  </div>
   <div
     id="publications-container"
     role="tabpanel"
@@ -90,6 +147,8 @@ const categories = siteConfig.publicationCategories;
             <div class="space-y-2">
               {catPubs.map((pub) => (
                 <PublicationCard
+                  topics={pub.data.topics}
+                  keywords={publicationKeywords(pub.data)}
                   title={pub.data.title}
                   url={getPublicationUrl(pub)}
                   description={pub.data.description}
@@ -119,7 +178,7 @@ const categories = siteConfig.publicationCategories;
 </ListLayout>
 
 <script>
-  import { announce } from '@utils/a11y';
+  import { normalizeDoi } from '@utils/publication';
 
   function setupPubFilters() {
     const filterButtons =
@@ -128,81 +187,142 @@ const categories = siteConfig.publicationCategories;
       '.pub-category-section'
     );
 
-    if (filterButtons.length === 0 || sections.length === 0) return;
+    const query = document.querySelector<HTMLInputElement>('#pub-query');
+    const summary = document.querySelector<HTMLElement>('#pub-topic-summary');
+    const options = Array.from(
+      document.querySelectorAll<HTMLInputElement>('#pub-topics input')
+    );
+    const badges =
+      document.querySelectorAll<HTMLButtonElement>('button[data-topic]');
+    const status = document.querySelector<HTMLElement>('#pub-status');
+    const clear = document.querySelector<HTMLButtonElement>('#pub-clear');
+    const toggle =
+      document.querySelector<HTMLButtonElement>('#pub-topic-toggle');
+    const panel = document.querySelector<HTMLFieldSetElement>('#pub-topics');
+    const activeRow = document.querySelector<HTMLElement>('#pub-active');
+    const chips = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-remove-topic]')
+    );
+    if (!toggle || !panel || !activeRow) return;
+    toggle.addEventListener('click', () => {
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+    });
+    if (!query || !summary || !status || !clear || !sections.length) return;
 
-    function applyFilter(filterKey: string, updateHash = true) {
+    const groups = Array.from(sections, (section) => ({
+      section,
+      cards: Array.from(
+        section.querySelectorAll<HTMLElement>('[data-topics]'),
+        (card) => ({
+          card,
+          topics: card.dataset.topics?.split(' ') ?? [],
+          text: [
+            card.querySelector('h3')?.textContent,
+            card.querySelector('[itemprop="description"]')?.textContent,
+            card.dataset.keywords,
+          ]
+            .join(' ')
+            .toLowerCase(),
+        })
+      ),
+    }));
+    let category = 'all';
+    const applyFilter = (filterKey = category, updateUrl = true) => {
+      category = filterKey;
       filterButtons.forEach((btn) => {
-        const key = btn.getAttribute('data-filter');
-        const countSpan = btn.querySelector('.pub-count');
-        if (key === filterKey) {
-          btn.classList.add(
-            'bg-(--global-base-color)',
-            'text-white',
-            'dark:text-(--global-bg-color)',
-            'border-(--global-base-color)',
-            'font-semibold'
+        const active = btn.dataset.filter === filterKey;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+      });
+
+      const search = query.value.trim();
+      const tokens = (normalizeDoi(search) || search)
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
+      const checked = options.filter((option) => option.checked);
+      const selected = checked.map((option) => option.value);
+      summary.textContent = selected.length ? ` (${selected.length})` : '';
+      chips.forEach((chip) => {
+        chip.hidden = !selected.includes(chip.dataset.removeTopic!);
+      });
+      badges.forEach((button) =>
+        button.setAttribute(
+          'aria-pressed',
+          String(selected.includes(button.dataset.topic!))
+        )
+      );
+      let count = 0;
+      for (const { section, cards } of groups) {
+        const categoryMatches =
+          category === 'all' || category === section.dataset.category;
+        let visible = 0;
+        for (const { card, topics, text } of cards) {
+          card.hidden = !(
+            categoryMatches &&
+            selected.every((topic) => topics.includes(topic)) &&
+            tokens.every((token) => text.includes(token))
           );
-          btn.classList.remove(
-            'bg-(--global-bg-color)',
-            'text-(--global-text-color)',
-            'border-(--global-border-color)',
-            'font-medium'
-          );
-          if (countSpan) {
-            countSpan.classList.add(
-              'opacity-80',
-              'text-white',
-              'dark:text-(--global-bg-color)'
-            );
-            countSpan.classList.remove('text-(--global-text-color-light)');
-          }
-          btn.setAttribute('aria-selected', 'true');
-          btn.tabIndex = 0;
-        } else {
-          btn.classList.remove(
-            'bg-(--global-base-color)',
-            'text-white',
-            'dark:text-(--global-bg-color)',
-            'border-(--global-base-color)',
-            'font-semibold'
-          );
-          btn.classList.add(
-            'bg-(--global-bg-color)',
-            'text-(--global-text-color)',
-            'border-(--global-border-color)',
-            'font-medium'
-          );
-          if (countSpan) {
-            countSpan.classList.remove(
-              'opacity-80',
-              'text-white',
-              'dark:text-(--global-bg-color)'
-            );
-            countSpan.classList.add('text-(--global-text-color-light)');
-          }
-          btn.setAttribute('aria-selected', 'false');
-          btn.tabIndex = -1;
+          if (!card.hidden) visible++;
         }
-      });
-
-      sections.forEach((sec) => {
-        const secCategory = sec.getAttribute('data-category');
-        if (filterKey === 'all' || secCategory === filterKey)
-          sec.classList.remove('hidden');
-        else sec.classList.add('hidden');
-      });
-
-      if (updateHash) {
-        history.replaceState(
-          null,
-          '',
-          filterKey === 'all' ? window.location.pathname : `#${filterKey}`
-        );
-        announce(
-          `Showing ${filterKey === 'all' ? 'all' : filterKey} publications`
-        );
+        const heading = section.querySelector('h2');
+        if (heading) heading.hidden = category !== 'all';
+        section.hidden = visible === 0;
+        count += visible;
       }
-    }
+      const filtered = Boolean(search || selected.length || category !== 'all');
+      status.textContent = !filtered
+        ? ''
+        : count
+          ? `${count} publication${count === 1 ? '' : 's'}`
+          : 'No matching publications';
+      activeRow.hidden = !filtered;
+      clear.hidden = !filtered;
+      if (updateUrl) {
+        const url = new URL(location.href);
+        url.searchParams.delete('topic');
+        for (const topic of selected) url.searchParams.append('topic', topic);
+        if (search) url.searchParams.set('q', search);
+        else url.searchParams.delete('q');
+        url.hash = category === 'all' ? '' : category;
+        history.replaceState(history.state, '', url);
+      }
+    };
+
+    query.addEventListener('input', () => applyFilter());
+    options.forEach((option) =>
+      option.addEventListener('change', () => applyFilter())
+    );
+    clear.addEventListener('click', () => {
+      options.forEach((option) => {
+        option.checked = false;
+      });
+      query.value = '';
+      applyFilter('all');
+      query.focus();
+    });
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const option = options.find(
+          (item) => item.value === chip.dataset.removeTopic
+        );
+        if (!option) return;
+        option.checked = false;
+        applyFilter();
+        (chips.find((item) => !item.hidden) ?? toggle).focus();
+      });
+    });
+    badges.forEach((button) => {
+      button.addEventListener('click', () => {
+        const option = options.find(
+          (item) => item.value === button.dataset.topic
+        );
+        if (!option) return;
+        option.checked = !option.checked;
+        applyFilter();
+      });
+    });
 
     filterButtons.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
@@ -227,13 +347,19 @@ const categories = siteConfig.publicationCategories;
       });
     });
 
-    const currentHash = window.location.hash.replace(/^#/, '');
-    if (currentHash) {
-      const match = Array.from(filterButtons).some(
-        (b) => b.getAttribute('data-filter') === currentHash
-      );
-      if (match) applyFilter(currentHash, false);
-    }
+    const url = new URL(location.href);
+    const sharedTopics = url.searchParams.getAll('topic');
+    options.forEach((option) => {
+      option.checked = sharedTopics.includes(option.value);
+    });
+    query.value = url.searchParams.get('q') ?? '';
+    const hash = url.hash.slice(1);
+    applyFilter(
+      Array.from(filterButtons).some((btn) => btn.dataset.filter === hash)
+        ? hash
+        : 'all',
+      false
+    );
   }
 
   document.addEventListener('astro:page-load', setupPubFilters);

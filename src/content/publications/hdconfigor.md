@@ -2,6 +2,7 @@
 title: 'Hdconfigor: Automatically Tuning High Dimensional Configuration Parameters for Log Search Engines'
 date: '2020'
 category: 'journals'
+topics: ['Configuration Tuning', 'Log Search Engines']
 authors: ['Hui Dou', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'IEEE Access'
 venueShort: 'IEEE Access'

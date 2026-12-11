@@ -2,6 +2,7 @@
 title: 'FaaSConf: QoS-aware Hybrid Resources Configuration for Serverless Workflows'
 date: '2024-10-27'
 category: 'conferences'
+topics: ['Resource Configuration', 'Serverless Computing']
 authors:
   [
     'Yilun Wang',

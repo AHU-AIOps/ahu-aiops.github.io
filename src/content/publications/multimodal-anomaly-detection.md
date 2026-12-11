@@ -2,6 +2,7 @@
 title: 'Uncertainty-Aware Multimodal Anomaly Detection for Microservice Systems With Active Learning'
 date: '2026-05'
 category: 'journals'
+topics: ['Anomaly Detection', 'Microservices']
 authors:
   [
     'Hui Dou',

@@ -2,6 +2,7 @@
 title: 'DeAnomaly: Anomaly Detection for Multivariate Time Series Using Robust Decomposition and Memory-Augmented Diffusion Models'
 date: '2025'
 category: 'journals'
+topics: ['Anomaly Detection', 'Time Series']
 authors:
   ['Hui Dou', 'Pengcheng Shi', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'IEEE Transactions on Instrumentation and Measurement'

@@ -2,6 +2,7 @@
 title: 'iSafeRM: An Interpretable and Safety-Aware Resource Management Framework for Microservice Systems With SLO Guarantees'
 date: '2025-11'
 category: 'journals'
+topics: ['Resource Management', 'Microservices']
 authors: ['Hui Dou', 'Long Li', 'Wenrui Fang', 'Yiwen Zhang', 'Zibin Zheng']
 venue: 'IEEE Transactions on Services Computing'
 venueShort: 'IEEE TSC'

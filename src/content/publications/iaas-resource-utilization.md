@@ -2,6 +2,7 @@
 title: 'A Novel Approach to Improving Resource Utilization for IaaS'
 date: '2015-09'
 category: 'conferences'
+topics: ['Resource Management', 'Cloud Computing']
 authors: ['Hui Dou', 'Yong Qi', 'Pengfei Chen']
 venue: '2015 12th Web Information System and Application Conference (WISA)'
 venueShort: 'WISA'
