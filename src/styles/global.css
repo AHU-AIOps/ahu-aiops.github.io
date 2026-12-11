@@ -524,18 +524,6 @@ sup {
   margin-bottom: 0;
 }
 
-/* CV Page Specific List & Metadata Typography */
-.cv-content li > a {
-  display: inline;
-  line-height: 1.4;
-}
-
-.cv-content li > p {
-  margin-top: 0.125rem;
-  margin-bottom: 0;
-  line-height: 1.4;
-}
-
 /* Support Tailwind space-y utilities on prose lists */
 .prose ul[class*='space-y-'] > li + li,
 .prose ol[class*='space-y-'] > li + li {
@@ -967,7 +955,7 @@ dialog#search-modal[open]::backdrop {
   }
 }
 
-/* Print Stylesheet for Academic Documents, CVs, and Preprints */
+/* Print Stylesheet for Academic Documents and Preprints */
 @page {
   margin: 1.5cm;
 }
@@ -1018,7 +1006,6 @@ dialog#search-modal[open]::backdrop {
   }
 
   .archive__item,
-  .cv-content section,
   .table-wrapper,
   .prose pre,
   .prose blockquote,

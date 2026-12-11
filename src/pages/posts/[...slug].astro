@@ -1,17 +1,18 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 
 import { Icon } from 'astro-icon/components';
 
 import PageLayout from '@layouts/PageLayout.astro';
 
 import { formatDate } from '@utils/date';
+import { getPublishedPosts } from '@utils/optional-content';
 import { calculateReadingTime } from '@utils/readingTime';
 import { buildBlogPostingSchema } from '@utils/seo';
 import { buildCollectionPaths, getPostUrl, getSiteUrls } from '@utils/url';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
 
   return buildCollectionPaths('posts', posts).map(({ slug, item: post }) => ({
     params: { slug },

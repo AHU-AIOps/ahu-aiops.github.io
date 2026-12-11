@@ -109,7 +109,7 @@ export function buildWebSiteSchema(siteBase: string): SchemaOrgNode {
 }
 
 /**
- * Builds ProfilePage schema for author bio / cv / homepage
+ * Builds ProfilePage schema for the homepage biography
  */
 export function buildProfilePageSchema(
   canonicalUrl: string,

@@ -1,13 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-
 import ListLayout from '@layouts/ListLayout.astro';
 import PortfolioCard from '@components/PortfolioCard.astro';
 
 import { sortByDateDesc } from '@utils/date';
+import { getOptionalCollection } from '@utils/optional-content';
 import { getPortfolioUrl } from '@utils/url';
 
-const allPortfolio = sortByDateDesc(await getCollection('portfolio'));
+const allPortfolio = sortByDateDesc(await getOptionalCollection('portfolio'));
 ---
 
 <ListLayout title="Portfolio">

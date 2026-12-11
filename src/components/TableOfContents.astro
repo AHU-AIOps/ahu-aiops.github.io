@@ -5,7 +5,7 @@ export interface Props {
   containerSelector?: string;
 }
 
-const { containerSelector = '.prose, .cv-content' } = Astro.props;
+const { containerSelector = '.prose' } = Astro.props;
 ---
 
 <div
@@ -66,8 +66,7 @@ const { containerSelector = '.prose, .cv-content' } = Astro.props;
 
     if (!tocWrapper || !tocList || !tocToggle) return;
 
-    const selector =
-      tocWrapper.getAttribute('data-container') || '.prose, .cv-content';
+    const selector = tocWrapper.getAttribute('data-container') || '.prose';
     const container = document.querySelector(selector);
     if (!container) return;
 

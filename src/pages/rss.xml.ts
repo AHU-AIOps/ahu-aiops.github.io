@@ -4,10 +4,11 @@ import { getCollection } from 'astro:content';
 
 import { siteConfig } from '@data/siteConfig';
 import { toPlainText } from '@utils/inline';
+import { getPublishedPosts } from '@utils/optional-content';
 import { getPostUrl, getPublicationUrl, resolveUrl } from '@utils/url';
 
 export async function GET(context: APIContext) {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
   const publications = await getCollection('publications');
 
   const postItems = posts.map((post) => ({

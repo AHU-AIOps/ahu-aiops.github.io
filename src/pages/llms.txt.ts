@@ -5,6 +5,10 @@ import { navigation } from '@data/navigation';
 import { siteConfig } from '@data/siteConfig';
 import { formatYear, sortByDateDesc, sortTeaching } from '@utils/date';
 import {
+  getOptionalCollection,
+  getPublishedPosts,
+} from '@utils/optional-content';
+import {
   getPortfolioUrl,
   getPostUrl,
   getPublicationUrl,
@@ -17,14 +21,14 @@ import {
 // Default descriptive summaries for standard navigation sections
 const navDescriptions: Record<string, string> = {
   '/': 'Homepage, research bio, and academic overview',
-  '/publications/':
-    'Peer-reviewed research papers, conference proceedings, and preprints',
+  '/publications/': 'Selected journal articles and conference papers',
   '/talks/': 'Invited talks, conference presentations, and academic workshops',
   '/teaching/': 'University courses, syllabus outlines, and teaching materials',
   '/portfolio/': 'Open-source software projects, datasets, and research tools',
   '/posts/': 'Academic blog posts, research notes, and announcements',
-  '/cv/':
-    'Academic curriculum vitae covering education, appointments, and awards',
+  '/projects/': 'Research projects, grants and industry collaborations',
+  '/students/': 'Master’s programs, research training and alumni careers',
+  '/contact/': 'Email, office location and mailing address',
 };
 
 const github = siteConfig.author.githubOrganization ?? siteConfig.author.github;
@@ -71,7 +75,7 @@ export const GET: APIRoute = async ({ site }) => {
     }
   }
 
-  const talks = await getCollection('talks');
+  const talks = await getOptionalCollection('talks');
   if (talks.length > 0) {
     lines.push('', '## Talks & Presentations', '');
     const sorted = sortByDateDesc(talks);
@@ -83,7 +87,7 @@ export const GET: APIRoute = async ({ site }) => {
     }
   }
 
-  const teaching = await getCollection('teaching');
+  const teaching = await getOptionalCollection('teaching');
   if (teaching.length > 0) {
     lines.push('', '## Teaching & Courses', '');
     const sorted = sortTeaching(teaching);
@@ -95,7 +99,7 @@ export const GET: APIRoute = async ({ site }) => {
     }
   }
 
-  const portfolio = await getCollection('portfolio');
+  const portfolio = await getOptionalCollection('portfolio');
   if (portfolio.length > 0) {
     lines.push('', '## Portfolio & Projects', '');
     const sorted = sortByDateDesc(portfolio);
@@ -106,7 +110,7 @@ export const GET: APIRoute = async ({ site }) => {
     }
   }
 
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
   if (posts.length > 0) {
     lines.push('', '## Blog Posts', '');
     const sorted = sortByDateDesc(posts);

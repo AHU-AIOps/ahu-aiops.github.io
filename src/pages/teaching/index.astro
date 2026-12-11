@@ -1,13 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-
 import ListLayout from '@layouts/ListLayout.astro';
 import TeachingCard from '@components/TeachingCard.astro';
 
 import { sortTeaching } from '@utils/date';
+import { getOptionalCollection } from '@utils/optional-content';
 import { getTeachingUrl } from '@utils/url';
 
-const allTeaching = sortTeaching(await getCollection('teaching'));
+const allTeaching = sortTeaching(await getOptionalCollection('teaching'));
 ---
 
 <ListLayout title="Teaching">

@@ -1,13 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-
 import ListLayout from '@layouts/ListLayout.astro';
 import TalkCard from '@components/TalkCard.astro';
 
 import { sortByDateDesc } from '@utils/date';
+import { getOptionalCollection } from '@utils/optional-content';
 import { getTalkUrl } from '@utils/url';
 
-const allTalks = sortByDateDesc(await getCollection('talks'));
+const allTalks = sortByDateDesc(await getOptionalCollection('talks'));
 ---
 
 <ListLayout title="Talks and Presentations">

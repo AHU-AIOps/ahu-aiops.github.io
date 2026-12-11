@@ -1,16 +1,17 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 
 import { Icon } from 'astro-icon/components';
 
 import PageLayout from '@layouts/PageLayout.astro';
 
 import { formatDate } from '@utils/date';
+import { getOptionalCollection } from '@utils/optional-content';
 import { buildEventSchema } from '@utils/seo';
 import { buildCollectionPaths, getSiteUrls, getTalkUrl } from '@utils/url';
 
 export async function getStaticPaths() {
-  const talks = await getCollection('talks');
+  const talks = await getOptionalCollection('talks');
 
   return buildCollectionPaths('talks', talks).map(({ slug, item: talk }) => ({
     params: { slug },

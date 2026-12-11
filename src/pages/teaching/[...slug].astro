@@ -1,13 +1,14 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 
 import PageLayout from '@layouts/PageLayout.astro';
 
+import { getOptionalCollection } from '@utils/optional-content';
 import { buildCourseSchema } from '@utils/seo';
 import { buildCollectionPaths, getSiteUrls, getTeachingUrl } from '@utils/url';
 
 export async function getStaticPaths() {
-  const teaching = await getCollection('teaching');
+  const teaching = await getOptionalCollection('teaching');
 
   return buildCollectionPaths('teaching', teaching).map(({ slug, item }) => ({
     params: { slug },

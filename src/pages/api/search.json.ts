@@ -2,6 +2,10 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 import { parseInline } from '@utils/marked';
+import {
+  getOptionalCollection,
+  getPublishedPosts,
+} from '@utils/optional-content';
 import { publicationAuthors } from '@utils/publication';
 import {
   getPortfolioUrl,
@@ -15,11 +19,11 @@ import {
 export const GET: APIRoute = async () => {
   const [posts, publications, talks, teaching, portfolio, pages] =
     await Promise.all([
-      getCollection('blog', ({ data }) => !data.draft),
+      getPublishedPosts(),
       getCollection('publications'),
-      getCollection('talks'),
-      getCollection('teaching'),
-      getCollection('portfolio'),
+      getOptionalCollection('talks'),
+      getOptionalCollection('teaching'),
+      getOptionalCollection('portfolio'),
       getCollection('pages'),
     ]);
 

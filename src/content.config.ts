@@ -3,7 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 import { siteConfig } from '@data/siteConfig';
+import type { OptionalCollection } from '@utils/optional-sources';
 import { contentTitle, permalink, resourceUrl } from '@utils/content-fields';
+import { optionalSources } from '@utils/optional-sources';
 import {
   publicationLinks,
   resolvePublicationLinks,
@@ -110,8 +112,15 @@ export const pageSchema = z
   .object({ title: contentTitle, description: z.string().trim().optional() })
   .extend(layoutSchema.shape);
 
+// Optional collections may have no source directory on a fresh checkout.
+function optionalContent(name: OptionalCollection) {
+  const source = optionalSources[name];
+
+  return source ? glob(source) : async () => [];
+}
+
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  loader: optionalContent('blog'),
   schema: blogSchema,
 });
 
@@ -124,17 +133,17 @@ const publications = defineCollection({
 });
 
 const talks = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/talks' }),
+  loader: optionalContent('talks'),
   schema: talkSchema,
 });
 
 const teaching = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/teaching' }),
+  loader: optionalContent('teaching'),
   schema: teachingSchema,
 });
 
 const portfolio = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/portfolio' }),
+  loader: optionalContent('portfolio'),
   schema: portfolioSchema,
 });
 

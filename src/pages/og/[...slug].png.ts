@@ -7,6 +7,10 @@ import { siteConfig } from '@data/siteConfig';
 import { resolveThemes } from '@data/themes';
 import { formatDate } from '@utils/date';
 import { toPlainText } from '@utils/inline';
+import {
+  getOptionalCollection,
+  getPublishedPosts,
+} from '@utils/optional-content';
 import { buildCollectionPaths, getFileSlug } from '@utils/url';
 
 interface OgItem {
@@ -19,11 +23,11 @@ interface OgItem {
 export async function getStaticPaths() {
   const [blog, publications, talks, teaching, portfolio, pages] =
     await Promise.all([
-      getCollection('blog', ({ data }) => !data.draft),
+      getPublishedPosts(),
       getCollection('publications'),
-      getCollection('talks'),
-      getCollection('teaching'),
-      getCollection('portfolio'),
+      getOptionalCollection('talks'),
+      getOptionalCollection('teaching'),
+      getOptionalCollection('portfolio'),
       getCollection('pages'),
     ]);
 
@@ -48,7 +52,6 @@ export async function getStaticPaths() {
     { slug: 'teaching', title: 'Teaching', category: 'Academic Portfolio' },
     { slug: 'portfolio', title: 'Portfolio', category: 'Academic Portfolio' },
     { slug: 'posts', title: 'Blog Posts', category: 'Academic Portfolio' },
-    { slug: 'cv', title: 'CV', category: 'Curriculum Vitae' },
     { slug: 'sitemap', title: 'Sitemap', category: 'Page' },
     { slug: '404', title: 'Page Not Found', category: 'Page' },
   ];

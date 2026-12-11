@@ -6,6 +6,10 @@ import PageLayout from '@layouts/PageLayout.astro';
 import { sortByDateDesc, sortTeaching } from '@utils/date';
 import { parseInline } from '@utils/marked';
 import {
+  getOptionalCollection,
+  getPublishedPosts,
+} from '@utils/optional-content';
+import {
   getPortfolioUrl,
   getPostUrl,
   getPublicationUrl,
@@ -14,13 +18,11 @@ import {
   resolveUrl,
 } from '@utils/url';
 
-const posts = sortByDateDesc(
-  await getCollection('blog', ({ data }) => !data.draft)
-);
+const posts = sortByDateDesc(await getPublishedPosts());
 const publications = sortByDateDesc(await getCollection('publications'));
-const talks = sortByDateDesc(await getCollection('talks'));
-const teaching = sortTeaching(await getCollection('teaching'));
-const portfolio = sortByDateDesc(await getCollection('portfolio'));
+const talks = sortByDateDesc(await getOptionalCollection('talks'));
+const teaching = sortTeaching(await getOptionalCollection('teaching'));
+const portfolio = sortByDateDesc(await getOptionalCollection('portfolio'));
 ---
 
 <PageLayout title="Sitemap">

@@ -1,16 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
-
 import ListLayout from '@layouts/ListLayout.astro';
 import PostCard from '@components/PostCard.astro';
 
 import { formatYear, sortByDateDesc } from '@utils/date';
+import { getPublishedPosts } from '@utils/optional-content';
 import { calculateReadingTime } from '@utils/readingTime';
 import { getPostUrl } from '@utils/url';
 
-const allPosts = sortByDateDesc(
-  await getCollection('blog', ({ data }) => !data.draft)
-);
+const allPosts = sortByDateDesc(await getPublishedPosts());
 
 const postsByYear = allPosts.reduce<Record<string, typeof allPosts>>(
   (acc, post) => {
