@@ -14,6 +14,7 @@ authors:
 venue: 'IEEE Transactions on Services Computing'
 venueShort: 'IEEE TSC'
 doi: '10.1109/TSC.2026.3672587'
+code_url: https://github.com/slg-frank/muad
 bibtex: |
   @article{multimodal-anomaly-detection2026,
     title = {{Uncertainty-Aware Multimodal Anomaly Detection for Microservice Systems With Active Learning}},

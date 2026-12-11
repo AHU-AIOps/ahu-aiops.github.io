@@ -7,6 +7,7 @@ authors:
 venue: 'Journal of Software: Evolution and Process'
 venueShort: 'JSEP'
 doi: '10.1002/smr.2495'
+code_url: https://github.com/meijicheng/JointConf
 description: 'JointConf explores how to tune configuration parameters across the modules of a graph database together.'
 bibtex: |
   @article{jointconf2022,

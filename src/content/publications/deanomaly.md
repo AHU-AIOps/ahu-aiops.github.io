@@ -7,6 +7,7 @@ authors:
 venue: 'IEEE Transactions on Instrumentation and Measurement'
 venueShort: 'IEEE TIM'
 doi: '10.1109/TIM.2025.3570337'
+code_url: https://github.com/bbuu000/DeAnomaly
 bibtex: |
   @article{deanomaly2025,
     title = {{DeAnomaly: Anomaly Detection for Multivariate Time Series Using Robust Decomposition and Memory-Augmented Diffusion Models}},

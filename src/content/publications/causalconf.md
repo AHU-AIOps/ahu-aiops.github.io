@@ -6,6 +6,7 @@ authors: ['Hui Dou', 'Mingjie He', 'Lei Zhang', 'Yiwen Zhang', 'Zibin Zheng']
 venue: 'IEEE Transactions on Parallel and Distributed Systems'
 venueShort: 'IEEE TPDS'
 doi: '10.1109/TPDS.2025.3560304'
+code_url: https://github.com/Arich-project/CausalConf
 bibtex: |
   @article{causalconf2025,
     title = {{CausalConf: Datasize-Aware Configuration Auto-Tuning for Recurring Big Data Processing Jobs via Adaptive Causal Structure Learning}},
