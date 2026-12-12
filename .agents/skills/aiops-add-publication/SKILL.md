@@ -22,7 +22,7 @@ If an arXiv paper has a published version (`<arxiv:doi>` or `<arxiv:journal_ref>
 
 ## 3. Write and verify
 
-Use the [publication example](../../../docs/CONTENT.md#3-publications-srccontentpublications) and match existing entries in `src/content/publications/`
+Use the [publication example](../../../docs/CONTENT.md#publications) and match existing entries in `src/content/publications/`
 
 - Choose a stable filename and set the required `category`. Use `venue` for the full name and set the required `venueShort` to its abbreviation without the year. Repeat the name if already short. Confirm a new category before adding it
 - Verify the date and venue. Use a quoted `YYYY-MM` when only the month is known. Do not invent a day. Omit unknown optional fields

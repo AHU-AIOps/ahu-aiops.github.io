@@ -1,10 +1,10 @@
-# 📝 Markdown & Formatting Reference (`MARKDOWN.md`)
+# Markdown formatting
 
-Preview edits with `pnpm dev` on the affected page. See the [content guide](CONTENT.md) for routes and frontmatter
+For everyday edits, see GitHub’s [basic Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax). The examples below cover formatting supported by this site
 
 ---
 
-## 1. KaTeX & Mathematical Typesetting
+## KaTeX & Mathematical Typesetting
 
 The site provides built-in server-side mathematical typesetting via KaTeX. Math formulas are compiled into standard HTML and MathML at build time with zero client JavaScript overhead.
 
@@ -56,7 +56,7 @@ $$
 
 ---
 
-## 2. Notice Callouts & Alerts
+## Notice Callouts & Alerts
 
 ### GitHub-Style Markdown Alerts (Recommended)
 
@@ -114,7 +114,7 @@ Paragraphs ending with a Kramdown inline attribute suffix (`{: .notice}`, `{: .n
 
 ---
 
-## 3. Interactive Diagrams & Charts
+## Interactive Diagrams & Charts
 
 ### Mermaid.js Diagrams
 
@@ -159,17 +159,13 @@ Embed interactive Plotly scatter, line, contour, or subplot charts directly in c
 
 ---
 
-## 4. Academic Publication Action Badges
-
-The venue label beside the publication name and year is informational. Publication cards and detail pages show separate DOI, Paper and PDF actions when available. Only a direct `pdf_url` creates a PDF badge. Slides and Code open the supplied resources. BibTeX opens a panel for copying or downloading the citation
-
-See [publication fields](CONTENT.md#3-publications-srccontentpublications) for the complete mapping and DOI compatibility rules
+## Formatting titles and citations
 
 Titles, descriptions and citations support inline emphasis, strikethrough, code, math and links. Raw HTML tags are omitted and inline images use their alternative text. Metadata uses plain text, preserving math expressions without dollar delimiters. These rules apply to inline fields only. Review Markdown bodies and executable MDX before publishing
 
 ---
 
-## 5. Buttons & Interactive Links
+## Buttons & Interactive Links
 
 Apply `.btn` utility classes to standard links to render prominent action buttons:
 
@@ -184,7 +180,7 @@ Apply `.btn` utility classes to standard links to render prominent action button
 
 ---
 
-## 6. Collapsible Details & Accordions
+## Collapsible Details & Accordions
 
 Use standard HTML `<details>` and `<summary>` elements to create collapsible sections:
 
@@ -202,105 +198,13 @@ Use standard HTML `<details>` and `<summary>` elements to create collapsible sec
 
 ---
 
-## 7. Headings & Document Hierarchy
+## Headings
 
-```markdown
-# Heading Level 1 (Page Title)
-
-## Heading Level 2 (Major Section)
-
-### Heading Level 3 (Subsection)
-
-#### Heading Level 4 (Sub-subsection)
-```
-
-- Each H2, H3, and H4 automatically generates a clickable `#` anchor link
-- Pages with 2 or more H2/H3 headings automatically render a collapsible Table of Contents (set `toc: false` in frontmatter to hide)
+The page title supplies the main heading. Use `##` for sections and `###` for subsections. The site adds permalink links to second-, third- and fourth-level headings
 
 ---
 
-## 8. Text Formatting & Inline Elements
-
-| Syntax                             | Description                    | Example                        |
-| :--------------------------------- | :----------------------------- | :----------------------------- |
-| `**bold text**`                    | Bold / Strong emphasis         | **bold text**                  |
-| `*italic text*`                    | Italic / Emphasis              | _italic text_                  |
-| `~~strikethrough~~`                | Deleted or struck-through text | ~~strikethrough~~              |
-| `` `inline code` ``                | Monospace code snippet         | `console.log()`                |
-| `[Link Text](https://example.org)` | Hyperlink                      | [Website](https://example.org) |
-| `H<sub>2</sub>O`                   | Subscript text                 | H<sub>2</sub>O                 |
-| `E = mc<sup>2</sup>`               | Superscript text               | E = mc<sup>2</sup>             |
-
----
-
-## 9. Lists & Task Lists
-
-### Nested Unordered & Ordered Lists
-
-```markdown
-- List item one
-  - Indented sub-item
-  - Another sub-item
-- List item two
-
-1. First chronological step
-2. Second step
-   1. Sub-step A
-   2. Sub-step B
-```
-
-### Task Lists
-
-```markdown
-- [x] Completed task item
-- [ ] Incomplete task item
-- [ ] Optional milestone
-```
-
----
-
-## 10. Code Blocks & Syntax Highlighting
-
-Fenced code blocks support syntax highlighting for 100+ programming languages:
-
-````markdown
-```typescript
-interface Publication {
-  title: string;
-  authors: string[];
-  year: number;
-}
-
-const paper: Publication = {
-  title: 'Attention Is All You Need',
-  authors: ['Vaswani et al.'],
-  year: 2017,
-};
-```
-````
-
-```markdown
-Supported language tags include: `ts`, `js`, `python`, `rust`, `c`, `cpp`, `bash`, `json`, `yaml`, `latex`, `html`, `css`, `r`, `sql`
-```
-
----
-
-## 11. Tables
-
-```markdown
-| Author     | Paper Title               | Venue  | Year |
-| :--------- | :------------------------ | :----: | ---: |
-| Jane Doe   | Deep Learning for Science | Nature | 2024 |
-| John Smith | Fast Graph Algorithms     |  ACM   | 2023 |
-```
-
-- `:---` left-aligns column
-- `:---:` centers column
-- `---:` right-aligns column
-
----
-
-## 12. Footnotes & Citations
+## Footnotes & Citations
 
 ```markdown
 Here is a sentence with an academic citation footnote.[^1]
@@ -316,7 +220,7 @@ Footnotes are automatically numbered and appended at the bottom of the page with
 
 ---
 
-## 13. Semantic HTML & Typographic Tags
+## Semantic HTML & Typographic Tags
 
 The site provides default typography styles for semantic HTML elements:
 

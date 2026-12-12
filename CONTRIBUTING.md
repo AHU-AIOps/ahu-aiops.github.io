@@ -1,6 +1,25 @@
 # Contributing to the AHU AIOps website
 
-Clone [the repository](https://github.com/AHU-AIOps/ahu-aiops.github.io), follow the [local setup](README.md#local-development) and branch from `master`
+## Development
+
+For a quick text correction, you can edit the file directly on GitHub. To preview the site as you edit, run it locally or use GitHub Codespaces
+
+### Local development
+
+Clone [the repository](https://github.com/AHU-AIOps/ahu-aiops.github.io) and branch from `master`. Use Node.js 24 and the pnpm version pinned in [package.json](package.json). From the repository root, run
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:4321](http://localhost:4321) to preview your edits
+
+### GitHub Codespaces
+
+1. On the [repository page](https://github.com/AHU-AIOps/ahu-aiops.github.io), select **Code → Codespaces → Create codespace on master**
+2. Wait for the [development container](.devcontainer/devcontainer.json) to finish installing dependencies, then run `corepack pnpm dev` in the terminal
+3. Open the preview when prompted, or select **Ports → 4321 → Open in Browser**. Edit a file and save it to see the updated page
 
 ## Verification
 

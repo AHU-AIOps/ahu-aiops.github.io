@@ -19,7 +19,7 @@ Edit [siteConfig.ts](../src/data/siteConfig.ts). The `SiteConfig` and `AuthorCon
 | `author.googlescholar`, `author.orcid`  | Researcher profile identifiers                                         |
 | `author.githubOrganization`             | GitHub organization linked from the sidebar                            |
 
-Check the [contact page](../src/content/pages/contact.md), [homepage](../src/content/pages/about.mdx) and [student page](../src/content/pages/students.md) when contact details change. Markdown links are maintained independently of the sidebar
+When the email address changes, update both `author.email` and the [Contact page](../src/content/pages/contact.md)
 
 ## Navigation and appearance
 

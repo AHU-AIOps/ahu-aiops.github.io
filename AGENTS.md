@@ -1,6 +1,6 @@
 # AHU AIOps website
 
-Use the [README](README.md) for setup, deployment and the documentation index. Follow [CONTRIBUTING](CONTRIBUTING.md) for verification, commits and pull requests
+Use the [README](README.md) for the maintenance guides. Follow [CONTRIBUTING](CONTRIBUTING.md) for local setup, verification, commits and pull requests
 
 ## Content tasks
 

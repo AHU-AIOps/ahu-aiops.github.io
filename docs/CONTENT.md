@@ -1,54 +1,33 @@
-# ✍️ Content Authoring Guide (`CONTENT.md`)
+# Updating website content
 
-## 1. Directory Structure & File Naming Conventions
+For text changes, edit the body of a file. The settings between the two `---` lines at the top are called frontmatter. Keep the filename when updating an existing entry so links to it keep working
 
-All content collections live in `src/content/`. Astro Content Layer validates every entry against schemas defined in [`src/content.config.ts`](../src/content.config.ts).
+## Edit an existing page
 
-| Collection       | Directory                   | Recommended Naming | URL Route                    |
-| :--------------- | :-------------------------- | :----------------- | :--------------------------- |
-| **Publications** | `src/content/publications/` | `paper-title.md`   | `/publications/[...slug]/`   |
-| **Projects**     | `src/content/projects/`     | `project-title.md` | `/projects/#project-title`   |
-| **News**         | `src/content/news/`         | `announcement.md`  | Homepage and news archive    |
-| **Talks**        | `src/content/talks/`        | `talk-title.md`    | `/talks/[...slug]/`          |
-| **Teaching**     | `src/content/teaching/`     | `course-name.md`   | `/teaching/[...slug]/`       |
-| **Portfolio**    | `src/content/portfolio/`    | `project-name.md`  | `/portfolio/[...slug]/`      |
-| **Blog Posts**   | `src/content/blog/`         | `post-title.md`    | `/posts/[...slug]/`          |
-| **Pages**        | `src/content/pages/`        | `page-slug.md`     | Rendered on dedicated routes |
+| Route        | Source                                          | What to edit                                                                     |
+| ------------ | ----------------------------------------------- | -------------------------------------------------------------------------------- |
+| `/`          | [about.mdx](../src/content/pages/about.mdx)     | Biography, interests, recruitment, manually selected papers and academic service |
+| `/students/` | [students.md](../src/content/pages/students.md) | Programs, training, honors and alumni careers                                    |
+| `/contact/`  | [contact.md](../src/content/pages/contact.md)   | Contact details and office location                                              |
+| `/terms/`    | [terms.md](../src/content/pages/terms.md)       | Site information and credits                                                     |
 
-The blog, talks, teaching and portfolio collections are optional. Create the corresponding directory and add a Markdown or MDX entry to enable a collection. Restart `pnpm dev` after adding the first entry or removing the last one
+Use graduation years for alumni, with English and Chinese names for graduates and employers. Keep the introduction independent of the number of rows
 
-All collections accept both `.md` and `.mdx` files. Use Markdown for regular content and [MDX](https://docs.astro.build/en/guides/integrations-guide/mdx/) when you need to import components or use expressions
+## News
 
-### URL Slugs & Breadcrumbs Generation
+Add one Markdown file per announcement in [news/](../src/content/news/). Use a quoted `date` in the frontmatter (`'YYYY'`, `'YYYY-MM'` or `'YYYY-MM-DD'`) and write the announcement in the body. Link to a publication detail page or an official award announcement using Markdown. Use the date the event occurred, at the precision known
 
-- **URL Slugs**: The Markdown filename directly determines the route URL (e.g. `src/content/blog/neural-networks.md` $\rightarrow$ `/posts/neural-networks/`)
-- **Permalink Override**: For a post, `permalink: /custom/path/` sets the canonical URL to `/posts/custom/path/`. The filename URL remains accessible but is excluded from the XML sitemap. Both paths must be unique within the collection. Use local paths such as `/research/论文/` without a scheme, query, fragment, whitespace, repeated slashes or dot segments. Write Unicode directly or percent-encode it once
-- **Breadcrumbs Hierarchy**: When `breadcrumbs: true` is enabled in `src/data/siteConfig.ts`, breadcrumbs dynamically parse the URL path (e.g. `Home / Posts / Neural Networks`)
-- **Segment Formatting**: Slug delimiters (hyphens `-` and underscores `_`) are converted to spaces, each word is capitalized in Title Case (`neural-networks` $\rightarrow$ `Neural Networks`), and known acronyms (`API`, `RSS`, `FAQ`, `PDF`, `HTML`, `JSON`, `XML`) are automatically capitalized in uppercase
+The homepage shows the five latest entries, newest first. Starting with the sixth entry, it also links to the year-grouped archive at `/news/`. Restart the development server after adding the first entry
 
----
+## Research projects
 
-## 2. Universal Frontmatter Fields
+Add one Markdown file per grant in [projects/](../src/content/projects/), with `title`, `startYear` and `funding` in its frontmatter. Keep the filename stable to preserve links to its section on the Projects page. Set `endYear`, `role` and `grant` per entry when known. The page sorts projects by start year, newest first.
 
-The following base properties are available across content collections and static pages (defined in `baseContentSchema` and `layoutSchema` in `src/content.config.ts`):
+## Publications
 
-| Field            | Type         | Required      | Description                                                                                                                                                                              |
-| :--------------- | :----------- | :------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`          | `string`     | **Yes**       | Nonblank item title (supports inline KaTeX math, e.g. `$E=mc^2$`)                                                                                                                        |
-| `description`    | `string`     | No            | Short summary for SEO meta tags, social cards, and live search (`Cmd+K`)                                                                                                                 |
-| `date`           | `YYYY-MM-DD` | _Collections_ | Required for publications, talks, blog and portfolio. For month precision use a quoted date such as `'2025-11'`                                                                          |
-| `author_profile` | `boolean`    | No            | Shows author bio sidebar on desktop and expandable profile details on mobile (default: `true`)                                                                                           |
-| `toc`            | `boolean`    | No            | Renders retractable Table of Contents when 2+ `h2`/`h3` headings exist (default: `true`)                                                                                                 |
-| `image`          | `string`     | No            | Hero, card and social preview image (e.g. `/images/project.png`). Use PNG or JPEG, since social platforms ignore SVG. Without it, the page shares a generated card from `/og/<slug>.png` |
-| `permalink`      | `string`     | No            | Custom URL slug override (supported on content collections in `baseContentSchema`)                                                                                                       |
+Add one Markdown file per paper in [publications/](../src/content/publications/). The publication list updates automatically. Edit the [homepage selection](../src/content/pages/about.mdx) separately when a featured paper changes
 
----
-
-## 3. Publications (`src/content/publications/`)
-
-Research papers, preprints, books, and conference articles.
-
-### Unique Fields
+### Publication fields
 
 | Field        | Type       | Description                                                                                              |
 | :----------- | :--------- | :------------------------------------------------------------------------------------------------------- |
@@ -93,15 +72,33 @@ venueShort: 'JPDC'
 doi: '10.1016/j.jpdc.2023.03.002'
 ```
 
-The list and detail pages place `venueShort` before the full venue and year. Keep the year out of the label. Citation metadata uses the full venue. The author highlight follows `author.publicationName`
+The list and detail pages place `venueShort` before the full venue and year. Citation metadata uses the full venue. The author highlight follows `author.publicationName`
 
----
+## Shared fields
 
-## 4. Talks & Presentations (`src/content/talks/`)
+The table covers pages, publications and optional detail pages. News and research projects use the fields in their own sections. See the [content schemas](../src/content.config.ts) for the fields accepted by each collection
+
+| Field            | Type         | Required      | Description                                                                                                                                                                              |
+| :--------------- | :----------- | :------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`          | `string`     | **Yes**       | Nonblank item title (supports inline KaTeX math, e.g. `$E=mc^2$`)                                                                                                                        |
+| `description`    | `string`     | No            | Short summary for SEO meta tags, social cards, and live search (`Cmd+K`)                                                                                                                 |
+| `date`           | `YYYY-MM-DD` | _Collections_ | Required for publications, talks, blog and portfolio. For month precision use a quoted date such as `'2025-11'`                                                                          |
+| `author_profile` | `boolean`    | No            | Shows author bio sidebar on desktop and expandable profile details on mobile (default: `true`)                                                                                           |
+| `toc`            | `boolean`    | No            | Renders retractable Table of Contents when 2+ `h2`/`h3` headings exist (default: `true`)                                                                                                 |
+| `image`          | `string`     | No            | Hero, card and social preview image (e.g. `/images/project.png`). Use PNG or JPEG, since social platforms ignore SVG. Without it, the page shares a generated card from `/og/<slug>.png` |
+| `permalink`      | `string`     | No            | Custom URL slug override (supported on content collections in `baseContentSchema`)                                                                                                       |
+
+For headings, links, math and diagrams in the body of an entry, see the [Markdown reference](MARKDOWN.md)
+
+## Optional collections
+
+Create the corresponding folder under `src/content/` and add a Markdown or MDX file to enable a collection. Restart `pnpm dev` after adding its first entry or removing its last one
+
+### Talks & Presentations (`src/content/talks/`)
 
 Keynotes, conference talks, seminar presentations, and tutorials.
 
-### Unique Fields
+#### Fields
 
 | Field        | Type     | Description                                                               |
 | :----------- | :------- | :------------------------------------------------------------------------ |
@@ -109,7 +106,7 @@ Keynotes, conference talks, seminar presentations, and tutorials.
 | `venue`      | `string` | Event name, host institution, and location                                |
 | `slides_url` | `string` | Presentation slides link                                                  |
 
-### Example
+#### Example
 
 ```markdown
 ---
@@ -126,11 +123,11 @@ Talk summary, abstract, slide embed, or related video links.
 
 ---
 
-## 5. Teaching (`src/content/teaching/`)
+### Teaching (`src/content/teaching/`)
 
 Undergraduate and graduate courses, guest lectures, and workshops.
 
-### Unique Fields
+#### Fields
 
 | Field      | Type     | Description                                                               |
 | :--------- | :------- | :------------------------------------------------------------------------ |
@@ -139,7 +136,7 @@ Undergraduate and graduate courses, guest lectures, and workshops.
 | `type`     | `string` | Course level (e.g. `Undergraduate Course`, `Graduate Course`, `Workshop`) |
 | `venue`    | `string` | Department or university name                                             |
 
-### Example
+#### Example
 
 ```markdown
 ---
@@ -156,17 +153,11 @@ Course syllabus, grading policy, office hours, and lecture materials.
 
 ---
 
-## Research Projects (`src/content/projects/`)
-
-Add one Markdown file per grant in [projects/](../src/content/projects/), with the title, start year and funding source in its frontmatter. Keep the filename stable to preserve links to its section on the Projects page. Set `endYear`, `role` and `grant` per entry when known. The page sorts projects by start year, newest first.
-
----
-
-## 6. Portfolio Projects (`src/content/portfolio/`)
+### Portfolio Projects (`src/content/portfolio/`)
 
 Use this optional collection for software, datasets and research artifacts.
 
-### Unique Fields
+#### Fields
 
 | Field        | Type     | Description                                         |
 | :----------- | :------- | :-------------------------------------------------- |
@@ -176,7 +167,7 @@ Use this optional collection for software, datasets and research artifacts.
 | `slides_url` | `string` | Presentation slides link                            |
 | `code_url`   | `string` | Source code repository link                         |
 
-### Example
+#### Example
 
 ```markdown
 ---
@@ -194,11 +185,11 @@ Overview of the project, features, architectural diagram, and installation guide
 
 ---
 
-## 7. Blog Posts (`src/content/blog/`)
+### Blog Posts (`src/content/blog/`)
 
 Articles, research thoughts, and release announcements.
 
-### Unique Fields
+#### Fields
 
 | Field       | Type         | Description                                                  |
 | :---------- | :----------- | :----------------------------------------------------------- |
@@ -207,7 +198,7 @@ Articles, research thoughts, and release announcements.
 | `tags`      | `string[]`   | Array of topic tags                                          |
 | `draft`     | `boolean`    | Set to `true` to hide from listings, sitemaps, and RSS feeds |
 
-### Example
+#### Example
 
 ```markdown
 ---
@@ -227,67 +218,15 @@ draft: false
 Post content with full Markdown, math equations, code blocks, and diagrams.
 ```
 
----
+## Adding a page or changing a URL
 
-## 8. Static Pages (`src/content/pages/`)
+### Create a static page
 
-| Route        | Source                                          | What to edit                                                                     |
-| ------------ | ----------------------------------------------- | -------------------------------------------------------------------------------- |
-| `/`          | [about.mdx](../src/content/pages/about.mdx)     | Biography, interests, recruitment, manually selected papers and academic service |
-| `/students/` | [students.md](../src/content/pages/students.md) | Programs, training, honors and alumni careers                                    |
-| `/contact/`  | [contact.md](../src/content/pages/contact.md)   | Contact details and office location                                              |
-| `/terms/`    | [terms.md](../src/content/pages/terms.md)       | Site information and credits                                                     |
+Add a Markdown file under `src/content/pages/` and a matching route under `src/pages/`. Use the [Contact content](../src/content/pages/contact.md) and [Contact route](../src/pages/contact.astro) as a working pair. The route renders the content and passes its layout settings to the page. To list it in the header, update [navigation](CONFIG.md#navigation-and-appearance)
 
-Use graduation years for alumni, with English and Chinese names for graduates and employers. Keep the introduction independent of the number of rows
+### URLs and breadcrumbs
 
-### Creating Custom Static Pages
-
-1. Create a markdown entry in `src/content/pages/<slug>.md`:
-
-   ```markdown
-   ---
-   title: Research Statement
-   description: Institutional research overview and future directions
-   ---
-
-   Page content with markdown formatting, KaTeX math equations, and diagrams.
-   ```
-
-2. Each page appears in the search index. The production build fails if the indexed URL has no matching HTML page. Create the corresponding Astro route in `src/pages/<slug>.astro`:
-
-   ```astro
-   ---
-   import { getEntry, render } from 'astro:content';
-
-   import PageLayout from '@layouts/PageLayout.astro';
-
-   const entry = await getEntry('pages', '<slug>');
-   if (!entry) throw new Error("Missing '<slug>' page in content/pages");
-
-   const { Content } = await render(entry);
-   ---
-
-   <PageLayout
-     title={entry.data.title}
-     description={entry.data.description}
-     authorProfile={entry.data.author_profile}
-     toc={entry.data.toc}
-     image={entry.data.image}
-   >
-     <Content />
-   </PageLayout>
-   ```
-
----
-
-## 9. Rich Media, Diagrams & Mathematical Formatting
-
-The site supports KaTeX math, interactive Mermaid diagrams, Plotly scientific charts, callouts, and syntax-highlighted code blocks across all markdown entries.
-
-For the comprehensive syntax reference and formatting examples, see [`docs/MARKDOWN.md`](MARKDOWN.md)
-
-## News
-
-Add one Markdown file per announcement under `src/content/news/`. Use a quoted `date` in the frontmatter (`'YYYY'`, `'YYYY-MM'` or `'YYYY-MM-DD'`) and write the announcement in the body. Link to a publication detail page or an official award announcement using Markdown. Use the date the event occurred, at the precision known
-
-The homepage shows the five latest entries, newest first. Starting with the sixth entry, it also links to the year-grouped archive at `/news/`. Restart the development server after adding the first entry
+- **URL Slugs**: The Markdown filename directly determines the route URL (e.g. `src/content/blog/neural-networks.md` $\rightarrow$ `/posts/neural-networks/`)
+- **Permalink Override**: For a post, `permalink: /custom/path/` sets the canonical URL to `/posts/custom/path/`. The filename URL remains accessible but is excluded from the XML sitemap. Both paths must be unique within the collection. Use local paths such as `/research/论文/` without a scheme, query, fragment, whitespace, repeated slashes or dot segments. Write Unicode directly or percent-encode it once
+- **Breadcrumbs Hierarchy**: When `breadcrumbs: true` is enabled in `src/data/siteConfig.ts`, breadcrumbs dynamically parse the URL path (e.g. `Home / Posts / Neural Networks`)
+- **Segment Formatting**: Slug delimiters (hyphens `-` and underscores `_`) are converted to spaces, each word is capitalized in Title Case (`neural-networks` $\rightarrow$ `Neural Networks`), and known acronyms (`API`, `RSS`, `FAQ`, `PDF`, `HTML`, `JSON`, `XML`) are automatically capitalized in uppercase
