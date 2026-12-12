@@ -1,6 +1,6 @@
 ---
 title: Prospective Students
-toc: false
+toc: true
 ---
 
 In the [AIOps group](https://github.com/AHU-AIOps) at Anhui University, students tackle research problems drawn from industry. They learn to take an idea from algorithm design and analysis through to implementation in a working software system. Explore our [research projects](/projects/) and [selected publications](/publications/) for examples.
