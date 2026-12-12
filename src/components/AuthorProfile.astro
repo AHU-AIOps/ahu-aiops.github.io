@@ -385,11 +385,16 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
       <button
         id="author-urls-toggle"
         type="button"
-        class="cursor-pointer rounded-md border border-(--global-dark-border-color) px-3 py-1.5 text-xs font-semibold text-(--global-text-color) hover:bg-(--global-footer-bg-color) focus:outline-none"
+        class="group inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-(--global-dark-border-color) px-3 py-1.5 text-xs font-semibold text-(--global-text-color) hover:bg-(--global-footer-bg-color) focus:outline-none"
         aria-expanded="false"
         aria-controls="author-urls-list"
       >
-        Follow
+        <span class="max-[360px]:sr-only">Details</span>
+        <Icon
+          name="fa6-solid:chevron-down"
+          class="size-3 group-aria-expanded:rotate-180"
+          aria-hidden="true"
+        />
       </button>
     </div>
   </div>
