@@ -21,9 +21,11 @@ test('homepage loads without failed assets or uncaught errors', async ({
 test('keyboard users can skip navigation', async ({ page }) => {
   await page.goto(toUrl('/'));
   const skip = page.getByRole('link', { name: /skip to content/i });
-  await skip.focus();
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await skip.click({ trial: true });
   await page.keyboard.press('Enter');
-  await expect(page.locator(':target')).toBeVisible();
+  await expect(page.locator('#main-content')).toBeFocused();
 });
 
 test('navigation exposes configured links and opens a local page', async ({

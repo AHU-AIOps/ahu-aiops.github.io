@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { navigation } from '@data/navigation';
+import { siteConfig } from '@data/siteConfig';
 
 import { searchIndex, toUrl } from './fixtures/test-utils';
 
@@ -13,6 +14,44 @@ test('theme selection survives reload', async ({ page }) => {
   await expect(html).toHaveAttribute('data-theme', next);
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', next);
+});
+
+test('theme tabs support keyboard navigation in short windows', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!siteConfig.theme?.picker, 'Theme picker disabled');
+  await page.setViewportSize({ width: isMobile ? 667 : 812, height: 320 });
+  await page.goto(toUrl('/'));
+  const trigger = page.locator('.theme-picker-btn:visible');
+  await trigger.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Theme presets' });
+  await expect(dialog.getByRole('button', { name: 'Reset' })).toBeInViewport({
+    ratio: 1,
+  });
+  await page.keyboard.press('Tab');
+  const selected = dialog.getByRole('tab', { selected: true });
+  await expect(selected).toBeFocused();
+  const previous = await selected.getAttribute('id');
+  await page.keyboard.press('ArrowRight');
+  await expect(selected).not.toHaveAttribute('id', previous!);
+  await expect(selected).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
+test('closing topics immediately removes the options from tab order', async ({
+  page,
+}) => {
+  await page.goto(toUrl('/publications/'));
+  const toggle = page.locator('#pub-topic-toggle');
+  const panel = page.locator('#pub-topics');
+  await toggle.press('Enter');
+  await expect(panel).toHaveCSS('opacity', '1');
+  await toggle.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(panel).toHaveJSProperty('inert', true);
+  await expect(panel.locator(':focus')).toHaveCount(0);
 });
 
 test('search opens, clears on Escape and follows a result', async ({
@@ -261,6 +300,7 @@ test('BibTeX can be opened, copied and downloaded', async ({
   test.skip(!(await buttons.count()), 'No BibTeX entries');
   await buttons.first().click();
   const box = page.locator('.bibtex-box:visible').first();
+  await expect(box.locator('pre')).toHaveJSProperty('tabIndex', 0);
   const citation = (await box.locator('code').first().innerText()).trim();
   expect(citation).toMatch(/^@/);
   await box.locator('.copy-bibtex-btn').click();
