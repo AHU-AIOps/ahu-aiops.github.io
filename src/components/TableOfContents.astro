@@ -39,7 +39,7 @@ const { containerSelector = '.prose' } = Astro.props;
     <nav id="toc-nav" class="mt-3">
       <ul
         id="toc-list"
-        class="space-y-1.5 border-l border-(--global-border-color) pl-3 text-xs text-(--global-text-color-light)"
+        class="border-l border-(--global-border-color) pl-3 text-xs text-(--global-text-color-light)"
       ></ul>
     </nav>
   </DisclosurePanel>
@@ -84,7 +84,7 @@ const { containerSelector = '.prose' } = Astro.props;
       const a = document.createElement('a');
       a.href = `#${id}`;
       a.className =
-        'toc-link block transition hover:text-(--global-link-color)';
+        'toc-link block py-1 transition-colors hover:text-(--global-link-color)';
       a.textContent = heading.textContent?.replace(/#$/, '').trim() || '';
       a.setAttribute('data-target', id);
 

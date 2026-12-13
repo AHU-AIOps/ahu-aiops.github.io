@@ -17,6 +17,8 @@
     position: relative;
     min-height: 100%;
     scroll-behavior: smooth;
+    /* Keep focused controls below the sticky masthead. */
+    scroll-padding-top: 5rem;
     scrollbar-gutter: stable;
     background-color: var(--global-bg-color);
     color-scheme: light;
@@ -931,10 +933,6 @@ dialog#search-modal[open]::backdrop {
 }
 
 /* Smooth Target Highlight for Headings & Footnotes */
-:target {
-  scroll-margin-top: 5rem;
-}
-
 .prose h2:target,
 .prose h3:target,
 .prose h4:target {
