@@ -1,6 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
 
+import DisclosureChevron from '@components/DisclosureChevron.astro';
+
 export interface Props {
   containerSelector?: string;
 }
@@ -30,11 +32,7 @@ const { containerSelector = '.prose' } = Astro.props;
         Table of Contents
       </span>
     </div>
-    <Icon
-      name="fa6-solid:chevron-right"
-      id="toc-chevron"
-      class="h-3 w-3 shrink-0 text-(--global-text-color-light) transition-transform duration-200 group-hover:text-(--global-text-color)"
-    />
+    <DisclosureChevron />
   </button>
   <div
     id="toc-collapse-wrapper"
@@ -61,7 +59,6 @@ const { containerSelector = '.prose' } = Astro.props;
     const tocWrapper = document.getElementById('toc-wrapper');
     const tocList = document.getElementById('toc-list');
     const tocToggle = document.getElementById('toc-toggle-btn');
-    const tocChevron = document.getElementById('toc-chevron');
     const tocCollapse = document.getElementById('toc-collapse-wrapper');
 
     if (!tocWrapper || !tocList || !tocToggle) return;
@@ -113,11 +110,6 @@ const { containerSelector = '.prose' } = Astro.props;
       const newExpanded = !isExpanded;
       tocToggle.setAttribute('aria-expanded', String(newExpanded));
 
-      if (tocChevron) {
-        tocChevron.style.transform = newExpanded
-          ? 'rotate(90deg)'
-          : 'rotate(0deg)';
-      }
       if (tocCollapse) {
         if (newExpanded) tocCollapse.classList.remove('hidden');
         else tocCollapse.classList.add('hidden');

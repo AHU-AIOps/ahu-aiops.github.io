@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 
 import ListLayout from '@layouts/ListLayout.astro';
+import DisclosureChevron from '@components/DisclosureChevron.astro';
 import PublicationCard from '@components/PublicationCard.astro';
 
 import { siteConfig } from '@data/siteConfig';
@@ -78,10 +79,12 @@ const categories = siteConfig.publicationCategories;
       id="pub-topic-toggle"
       aria-controls="pub-topics"
       aria-expanded="false"
-      class="cursor-pointer rounded border border-(--global-border-color) px-3 py-2 text-sm font-medium hover:border-(--global-link-color)"
+      class="group inline-flex cursor-pointer items-center gap-1.5 rounded border border-(--global-border-color) px-3 py-2 text-sm font-medium hover:border-(--global-link-color)"
     >
-      Topics<span id="pub-topic-summary"></span>{' '}
-      <span aria-hidden="true">▾</span>
+      <span>
+        Topics<span id="pub-topic-summary"></span>
+      </span>
+      <DisclosureChevron />
     </button>
     <fieldset
       hidden

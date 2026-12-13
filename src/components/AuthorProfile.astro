@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 
 import { Icon } from 'astro-icon/components';
 
+import DisclosureChevron from '@components/DisclosureChevron.astro';
+
 import type { AuthorConfig } from '@data/siteConfig';
 import { siteConfig } from '@data/siteConfig';
 import { parseInline } from '@utils/marked';
@@ -390,11 +392,7 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
         aria-controls="author-urls-list"
       >
         <span class="max-[360px]:sr-only">Details</span>
-        <Icon
-          name="fa6-solid:chevron-down"
-          class="size-3 transition-transform duration-300 group-aria-expanded:rotate-180 motion-reduce:transition-none"
-          aria-hidden="true"
-        />
+        <DisclosureChevron />
       </button>
     </div>
   </div>
