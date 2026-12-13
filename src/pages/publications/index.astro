@@ -73,14 +73,14 @@ const categories = siteConfig.publicationCategories;
       type="search"
       aria-label="Search publications"
       placeholder="Search publications…"
-      class="min-w-0 flex-1 rounded border border-(--global-border-color) bg-(--global-bg-color) px-3 py-2 text-sm"
+      class="min-w-0 flex-1 rounded-md border border-(--global-border-color) bg-(--global-bg-color) px-3 py-2 text-sm placeholder:text-(--global-text-color-light)"
     />
     <button
       type="button"
       id="pub-topic-toggle"
       aria-controls="pub-topics"
       aria-expanded="false"
-      class="group inline-flex cursor-pointer items-center gap-1.5 rounded border border-(--global-border-color) px-3 py-2 text-sm font-medium hover:border-(--global-link-color)"
+      class="group inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-(--global-border-color) px-3 py-2 text-sm font-medium hover:border-(--global-link-color)"
     >
       <span>
         Topics<span id="pub-topic-summary"></span>

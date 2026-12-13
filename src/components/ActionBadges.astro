@@ -37,13 +37,13 @@ const links = [
     url: doi ? doiUrl(doi) : '',
     label: 'DOI',
     icon: 'fa6-solid:link',
-    color: 'text-blue-500',
+    color: 'text-(--global-link-color)',
   },
   {
     url: resolveUrl(paperUrl),
     label: 'Paper',
     icon: 'fa6-solid:file-lines',
-    color: 'text-blue-500',
+    color: 'text-(--global-link-color)',
   },
   {
     url: resolveUrl(pdfUrl),
@@ -91,7 +91,7 @@ const hasBadges = links.length > 0 || Boolean(bibtex);
         >
           <Icon
             name="fa6-solid:quote-right"
-            class="h-3.5 w-3.5 shrink-0 text-blue-500"
+            class="h-3.5 w-3.5 shrink-0 text-(--global-link-color)"
           />
           <span class="leading-none">BibTeX</span>
         </button>
@@ -116,7 +116,7 @@ const hasBadges = links.length > 0 || Boolean(bibtex);
               <button
                 type="button"
                 data-copy-bibtex={id}
-                class="copy-bibtex-btn inline-flex items-center gap-1 rounded bg-(--global-link-color) px-2 py-0.5 text-xs font-medium text-white transition hover:opacity-90 dark:text-(--global-bg-color)"
+                class="copy-bibtex-btn inline-flex items-center gap-1 rounded-md bg-(--global-link-color) px-2 py-0.5 text-xs font-medium text-white transition hover:opacity-90 dark:text-(--global-bg-color)"
               >
                 <Icon name="fa6-solid:copy" class="h-3 w-3" />
                 <span class="copy-label">Copy</span>
