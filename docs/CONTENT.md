@@ -13,6 +13,14 @@ For text changes, edit the body of a file. The settings between the two `---` li
 
 Use graduation years for alumni, with English and Chinese names for graduates and employers. Keep the introduction independent of the number of rows
 
+### Academic service
+
+Edit `AcademicService` in [about.mdx](../src/content/pages/about.mdx). Each group has a `title` and an `entries` array. Groups appear in order and empty groups are hidden
+
+- For appointments, give each entry a `role` and optionally an `organization`, its `url`, a `period` and a list of `items`
+- For a short list grouped by year or category, set `layout: 'compact'` on the group. Each entry takes a `label` and `items`. The label sits above the items on small screens
+- In either layout, each item can be plain text or an object with `title` and `url`
+
 ## News
 
 Add one Markdown file per announcement in [news/](../src/content/news/). Use a quoted `date` in the frontmatter (`'YYYY'`, `'YYYY-MM'` or `'YYYY-MM-DD'`) and write the announcement in the body. Link to a publication detail page or an official award announcement using Markdown. Use the date the event occurred, at the precision known

@@ -1,0 +1,130 @@
+---
+import { resolveUrl } from '@utils/url';
+
+type ServiceItem = string | { title: string; url: string };
+
+interface Appointment {
+  role: string;
+  organization?: string;
+  url?: string;
+  period?: string;
+  items?: ServiceItem[];
+}
+
+interface CompactEntry {
+  label: string;
+  items: ServiceItem[];
+}
+
+type ServiceGroup = { title: string } & (
+  | { layout?: 'default'; entries: Appointment[] }
+  | { layout: 'compact'; entries: CompactEntry[] }
+);
+
+interface Props {
+  groups: ServiceGroup[];
+}
+
+const groups = Astro.props.groups.filter((group) => group.entries.length);
+---
+
+{groups.length > 0 && (
+  <section aria-labelledby="academic-service">
+    <h2 id="academic-service">Academic Service</h2>
+    {groups.map((group) => (
+      <>
+        <h3 id={group.title.toLowerCase().trim().replace(/\s+/g, '-')}>
+          {group.title}
+        </h3>
+        <div class={group.layout === 'compact' ? 'space-y-2' : 'space-y-5'}>
+          {group.entries.map((entry) => {
+            const compact = 'label' in entry;
+
+            return (
+              <div
+                class:list={[
+                  compact &&
+                    'grid items-baseline gap-x-4 gap-y-1 sm:grid-cols-[7rem_minmax(0,1fr)]',
+                ]}
+              >
+                {compact ? (
+                  <span class="text-sm font-medium tabular-nums text-(--global-text-color-light)">
+                    {entry.label}
+                  </span>
+                ) : (
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <p class="my-0! flex flex-col gap-x-2 sm:flex-row sm:flex-wrap sm:items-baseline">
+                      <strong class="font-semibold">{entry.role}</strong>
+                      {entry.organization && (
+                        <span>
+                          <span
+                            aria-hidden="true"
+                            class="mr-2 hidden text-(--global-text-color-light) sm:inline"
+                          >
+                            ·
+                          </span>
+                          {entry.url ? (
+                            <a
+                              href={resolveUrl(entry.url)}
+                              target="_blank"
+                              rel="noopener"
+                            >
+                              {entry.organization}
+                              <span class="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          ) : (
+                            entry.organization
+                          )}
+                        </span>
+                      )}
+                    </p>
+                    {entry.period && (
+                      <span class="text-sm tabular-nums text-(--global-text-color-light) sm:ml-auto">
+                        {entry.period}
+                      </span>
+                    )}
+                  </div>
+                )}
+                {entry.items?.length ? (
+                  <ul
+                    class:list={[
+                      'mb-0!',
+                      compact
+                        ? 'my-0! flex flex-wrap gap-x-3 gap-y-1 list-none! pl-0!'
+                        : 'mt-2! grid gap-1.5 sm:gap-1',
+                    ]}
+                  >
+                    {entry.items.map((item, index) => (
+                      <li class="my-0! text-balance">
+                        {compact && index > 0 && (
+                          <span
+                            aria-hidden="true"
+                            class="mr-3 text-(--global-text-color-light)"
+                          >
+                            ·
+                          </span>
+                        )}
+                        {typeof item === 'string' ? (
+                          item
+                        ) : (
+                          <a
+                            href={resolveUrl(item.url)}
+                            target="_blank"
+                            rel="noopener"
+                          >
+                            {item.title}
+                            <span class="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </>
+    ))}
+  </section>
+)}

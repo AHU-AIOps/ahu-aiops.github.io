@@ -3,6 +3,7 @@ title: About Me
 toc: true
 ---
 
+import AcademicService from '@components/AcademicService.astro';
 import RecentNews from '@components/RecentNews.astro';
 import ResearchInterests from '@components/ResearchInterests.astro';
 import SelectedPublications from '@components/SelectedPublications.astro';
@@ -47,10 +48,31 @@ Prospective master’s students can explore our [degree programs and alumni care
   ]}
 />
 
-## Academic Service
-
-### Professional Service
-
-- Executive Committee Member, CCF Technical Committee on Services Computing
-- Executive Committee Member, CCF Technical Committee on Software Engineering
-- Executive Committee Member, CCF Technical Committee on System Software
+<AcademicService
+  groups={[
+    {
+      title: 'Professional Service',
+      entries: [
+        {
+          role: 'Executive Committee Member',
+          organization: 'China Computer Federation (CCF)',
+          url: 'https://www.ccf.org.cn/',
+          items: [
+            {
+              title: 'Technical Committee on Services Computing',
+              url: 'https://tc.ccf.org.cn/tcsc/',
+            },
+            {
+              title: 'Technical Committee on Software Engineering',
+              url: 'https://tcse.ccf.org.cn/tcse/',
+            },
+            {
+              title: 'Technical Committee on System Software',
+              url: 'https://tc.ccf.org.cn/tcss/',
+            },
+          ],
+        },
+      ],
+    },
+  ]}
+/>
