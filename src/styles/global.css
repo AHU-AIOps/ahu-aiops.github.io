@@ -85,35 +85,43 @@ dialog:focus-visible,
 }
 
 .prose h1 {
-  font-size: 1.75rem;
+  font-size: var(--text-2xl);
   border-bottom: 1px solid var(--global-dark-border-color);
   padding-bottom: 0.3em;
   margin-top: 1.5em;
   margin-bottom: 0.75em;
 }
 
+@media (width >= 40rem) {
+  .prose h1 {
+    font-size: var(--text-3xl);
+  }
+}
+
 .prose h2 {
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
   border-bottom: 1px solid var(--global-border-color);
-  padding-bottom: 0.2em;
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
+  padding-bottom: 0.25rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
 }
 
 .prose h3 {
-  font-size: 1.15rem;
-  margin-top: 1.25em;
-  margin-bottom: 0.4em;
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .prose h4 {
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   margin-top: 1.15em;
   margin-bottom: 0.35em;
 }
 
 .prose h5 {
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   margin-top: 1em;
   margin-bottom: 0.3em;
 }
@@ -146,7 +154,18 @@ dialog:focus-visible,
   text-decoration: none;
 }
 
-.prose a:hover {
+/* Standalone titles following a line break keep their hover underline. */
+.prose :where(p, li, dd, td) a:not(:where(br + a)),
+.news-list a,
+.inline-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.prose a:hover,
+.news-list a:hover,
+.inline-link:hover {
   color: var(--global-link-color-hover);
   text-decoration: underline;
 }
@@ -308,7 +327,7 @@ sup {
   border-collapse: separate;
   border-spacing: 0;
   margin: 1.5rem 0;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--global-border-color);
@@ -322,7 +341,7 @@ sup {
 .prose thead th {
   padding: 0.65rem 1rem;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   text-align: inherit;
   color: var(--global-text-color);
   border-bottom: 2px solid var(--global-border-color);
