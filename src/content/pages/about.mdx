@@ -4,6 +4,7 @@ toc: true
 ---
 
 import RecentNews from '@components/RecentNews.astro';
+import ResearchInterests from '@components/ResearchInterests.astro';
 
 I am an associate professor in the [School of Computer Science and Technology](https://cs.ahu.edu.cn/) at [Anhui University](https://www.ahu.edu.cn/), where I direct the Institute of Data Intelligence and Social Computing. I advise the [AIOps research group](https://github.com/AHU-AIOps). We use AI to improve software performance and reliability.
 
@@ -13,9 +14,24 @@ I have led [projects](/projects/) funded by the National Natural Science Foundat
 
 ## Research Interests
 
-- **Software configuration diagnosis and tuning** — Diagnosing configuration issues and tuning software to improve performance, reduce energy use, and make better use of computing resources
-- **AIOps for microservices** — Detecting anomalies and managing resources in microservice systems
-- **AI agent operations** — Using AI agents to automate operational tasks in software systems
+<ResearchInterests
+  items={[
+    {
+      title: 'Software configuration diagnosis and tuning',
+      description:
+        'We tune settings to improve performance and reduce energy and resource use.',
+    },
+    {
+      title: 'AIOps for microservices',
+      description:
+        'We detect anomalies and manage resources in microservice systems.',
+    },
+    {
+      title: 'AI agent operations',
+      description: 'We use AI agents to automate software operations.',
+    },
+  ]}
+/>
 
 Prospective master’s students can explore our [degree programs and alumni careers](/students/).
 

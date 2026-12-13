@@ -1,0 +1,16 @@
+---
+interface Props {
+  items: { title: string; description: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="space-y-5">
+  {items.map(({ title, description }) => (
+    <div class="border-l-[3px] border-(--global-base-color)/70 pl-3.5">
+      <dt class="leading-[1.4] text-balance">{title}</dt>
+      <dd class="ml-0! text-pretty">{description}</dd>
+    </div>
+  ))}
+</dl>
