@@ -88,11 +88,9 @@ const { containerSelector = '.prose' } = Astro.props;
       a.textContent = heading.textContent?.replace(/#$/, '').trim() || '';
       a.setAttribute('data-target', id);
 
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        heading.scrollIntoView({ behavior: 'smooth' });
-        history.pushState(null, '', `#${id}`);
-      });
+      // Native fragment navigation respects CSS scroll behavior and moves focus.
+      heading.tabIndex = -1;
+      a.setAttribute('data-astro-reload', '');
 
       li.appendChild(a);
       tocList.appendChild(li);

@@ -7,7 +7,7 @@ import { Icon } from 'astro-icon/components';
   inert
   type="button"
   aria-label="Back to top"
-  class="fixed right-6 bottom-6 z-40 flex h-10 w-10 inert:translate-y-12 items-center justify-center rounded-full border border-(--global-border-color) bg-(--global-bg-color)/90 text-(--global-text-color) inert:opacity-0 shadow-lg backdrop-blur-xs transition-all duration-300 hover:scale-105 hover:bg-(--global-footer-bg-color)"
+  class="fixed right-6 bottom-6 z-40 flex h-10 w-10 inert:translate-y-12 items-center justify-center rounded-full border border-(--global-border-color) bg-(--global-bg-color)/90 text-(--global-text-color) inert:opacity-0 shadow-lg backdrop-blur-xs transition-[opacity,translate,scale,background-color] duration-200 hover:scale-105 hover:bg-(--global-footer-bg-color)"
 >
   <Icon name="fa6-solid:arrow-up" class="h-4 w-4" />
 </button>
@@ -39,15 +39,7 @@ import { Icon } from 'astro-icon/components';
       isScrollListenerAttached = true;
     }
 
-    btn.onclick = () => {
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      });
-    };
+    btn.onclick = () => window.scrollTo({ top: 0 });
   }
 
   document.addEventListener('astro:page-load', setupBackToTop);

@@ -725,7 +725,9 @@ sup {
   padding: 0.5rem 1rem;
   border-radius: 4px;
   text-decoration: none !important;
-  transition: all 0.15s ease-in-out;
+  transition:
+    background-color 0.15s ease-in-out,
+    opacity 0.15s ease-in-out;
   cursor: pointer;
   border: 1px solid transparent;
 }
@@ -1037,7 +1039,8 @@ dialog#search-modal[open]::backdrop {
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
-  ::after {
+  ::after,
+  ::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
