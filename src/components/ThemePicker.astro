@@ -40,7 +40,7 @@ const defaultDark =
 
   <FloatingPanel
     id={id}
-    class="theme-picker-popover fixed top-16 right-4 z-50 duration-150 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-(--global-border-color) bg-(--global-bg-color) p-3 shadow-lg sm:absolute sm:top-full sm:right-0 sm:mt-2"
+    class="theme-picker-popover fixed top-16 right-4 z-50 flex max-h-[calc(100dvh-5rem)] flex-col overflow-y-auto duration-150 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-(--global-border-color) bg-(--global-bg-color) p-3 shadow-lg sm:absolute sm:top-full sm:right-0 sm:mt-2"
     role="dialog"
     aria-label="Theme presets"
   >
@@ -52,6 +52,8 @@ const defaultDark =
       <button
         type="button"
         role="tab"
+        id={`${id}-light-tab`}
+        aria-controls={`${id}-light-panel`}
         data-tab-mode="light"
         aria-selected="true"
         class="theme-picker-tab flex-1 cursor-pointer rounded px-2 py-1 text-center transition-colors"
@@ -61,8 +63,11 @@ const defaultDark =
       <button
         type="button"
         role="tab"
+        id={`${id}-dark-tab`}
+        aria-controls={`${id}-dark-panel`}
         data-tab-mode="dark"
         aria-selected="false"
+        tabindex="-1"
         class="theme-picker-tab flex-1 cursor-pointer rounded px-2 py-1 text-center transition-colors"
       >
         Dark ({Object.keys(darkThemes).length})
@@ -70,15 +75,18 @@ const defaultDark =
     </div>
 
     <div
+      id={`${id}-light-panel`}
+      role="tabpanel"
+      aria-labelledby={`${id}-light-tab`}
       data-panel-mode="light"
-      class="theme-picker-panel grid max-h-[65vh] scrollbar-thin [scrollbar-color:var(--global-dark-border-color)_transparent] grid-cols-2 gap-1.5 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--global-dark-border-color) [&::-webkit-scrollbar-track]:bg-transparent"
+      class="theme-picker-panel grid min-h-16 scrollbar-thin [scrollbar-color:var(--global-dark-border-color)_transparent] grid-cols-2 gap-1.5 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--global-dark-border-color) [&::-webkit-scrollbar-track]:bg-transparent"
     >
       {Object.entries(lightThemes).map(([name, p]) => (
         <button
           type="button"
           data-preset-mode="light"
           data-preset-name={name}
-          class="theme-preset-option flex cursor-pointer items-center gap-2 rounded-md border border-(--global-border-color) px-2 py-1.5 text-left text-xs text-(--global-text-color) transition hover:border-(--global-base-color)"
+          class="theme-preset-option focus-visible:outline-offset-[-2px] flex cursor-pointer items-center gap-2 rounded-md border border-(--global-border-color) px-2 py-1.5 text-left text-xs text-(--global-text-color) transition hover:border-(--global-base-color)"
         >
           <span
             class="flex shrink-0 items-center -space-x-1"
@@ -103,15 +111,18 @@ const defaultDark =
     </div>
 
     <div
+      id={`${id}-dark-panel`}
+      role="tabpanel"
+      aria-labelledby={`${id}-dark-tab`}
       data-panel-mode="dark"
-      class="theme-picker-panel hidden max-h-[65vh] scrollbar-thin [scrollbar-color:var(--global-dark-border-color)_transparent] grid-cols-2 gap-1.5 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--global-dark-border-color) [&::-webkit-scrollbar-track]:bg-transparent"
+      class="theme-picker-panel hidden min-h-16 scrollbar-thin [scrollbar-color:var(--global-dark-border-color)_transparent] grid-cols-2 gap-1.5 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--global-dark-border-color) [&::-webkit-scrollbar-track]:bg-transparent"
     >
       {Object.entries(darkThemes).map(([name, p]) => (
         <button
           type="button"
           data-preset-mode="dark"
           data-preset-name={name}
-          class="theme-preset-option flex cursor-pointer items-center gap-2 rounded-md border border-(--global-border-color) px-2 py-1.5 text-left text-xs text-(--global-text-color) transition hover:border-(--global-base-color)"
+          class="theme-preset-option focus-visible:outline-offset-[-2px] flex cursor-pointer items-center gap-2 rounded-md border border-(--global-border-color) px-2 py-1.5 text-left text-xs text-(--global-text-color) transition hover:border-(--global-base-color)"
         >
           <span
             class="flex shrink-0 items-center -space-x-1"
@@ -206,6 +217,7 @@ const defaultDark =
 
         picker.querySelectorAll('.theme-picker-tab').forEach((tab) => {
           const isSelected = tab.dataset.tabMode === tabMode;
+          tab.tabIndex = isSelected ? 0 : -1;
           tab.setAttribute('aria-selected', String(isSelected));
           tab.classList.toggle('bg-(--global-bg-color)', isSelected);
           tab.classList.toggle('text-(--global-text-color)', isSelected);
@@ -243,8 +255,31 @@ const defaultDark =
         const btn = picker.querySelector('.theme-picker-btn');
         btn?.addEventListener('click', () => syncPickerState());
 
-        picker.querySelectorAll('.theme-picker-tab').forEach((tab) => {
+        const tabs = picker.querySelectorAll('.theme-picker-tab');
+        tabs.forEach((tab, index) => {
           tab.onclick = () => syncPickerState(tab.dataset.tabMode);
+          tab.onkeydown = (event) => {
+            let next;
+            switch (event.key) {
+              case 'ArrowLeft':
+                next = (index + tabs.length - 1) % tabs.length;
+                break;
+              case 'ArrowRight':
+                next = (index + 1) % tabs.length;
+                break;
+              case 'Home':
+                next = 0;
+                break;
+              case 'End':
+                next = tabs.length - 1;
+                break;
+              default:
+                return;
+            }
+            event.preventDefault();
+            syncPickerState(tabs[next].dataset.tabMode);
+            tabs[next].focus();
+          };
         });
 
         picker.querySelectorAll('.theme-preset-option').forEach((opt) => {
