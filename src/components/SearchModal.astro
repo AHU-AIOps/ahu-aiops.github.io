@@ -17,19 +17,21 @@ import { Icon } from 'astro-icon/components';
         type="text"
         id="search-input"
         role="combobox"
+        aria-label="Search publications and pages"
         aria-expanded="false"
         aria-autocomplete="list"
         aria-controls="search-list"
         aria-haspopup="listbox"
         placeholder="Search publications and pages..."
-        class="w-full border-none bg-transparent text-sm text-(--global-text-color) placeholder-(--global-text-color-light) outline-none focus:border-none focus:ring-0 focus:outline-none focus-visible:ring-0 focus-visible:outline-none"
+        class="w-full border-none bg-transparent text-sm text-(--global-text-color) placeholder-(--global-text-color-light) rounded-sm"
         autocomplete="off"
       />
       <button
         type="button"
         id="search-close-btn"
         class="rounded p-1 text-(--global-text-color-light) hover:bg-(--global-footer-bg-color) hover:text-(--global-text-color)"
-        aria-label="Close search"
+        aria-label="ESC – Close search"
+        aria-keyshortcuts="Escape"
       >
         <kbd class="text-xs">ESC</kbd>
       </button>
@@ -61,12 +63,13 @@ import { Icon } from 'astro-icon/components';
           Retry
         </button>
       </div>
-      <ul
+      <div id="search-status" role="status" class="sr-only"></div>
+      <div
         id="search-list"
         role="listbox"
         aria-label="Search suggestions"
         class="space-y-1"
-      ></ul>
+      ></div>
     </div>
 
     <div class="flex items-center justify-between border-t border-(--global-border-color) bg-(--global-footer-bg-color) px-4 py-2 text-[11px] text-(--global-text-color-light)">
@@ -87,7 +90,6 @@ import { Icon } from 'astro-icon/components';
 </dialog>
 
 <script>
-  import { announce } from '@utils/a11y';
   import { normalizeDoi } from '@utils/publication';
 
   interface RawSearchItem {
@@ -206,13 +208,14 @@ import { Icon } from 'astro-icon/components';
     ) as HTMLInputElement | null;
     const closeBtn = document.getElementById('search-close-btn');
     const searchList = document.getElementById('search-list');
+    const status = document.getElementById('search-status');
     const placeholder = document.getElementById('search-placeholder');
     let debounceTimer: ReturnType<typeof setTimeout> | undefined;
     let revision = 0;
     const failure = document.getElementById('search-error');
     const noResults = document.getElementById('search-no-results');
 
-    if (!modal || !input || !searchList) return;
+    if (!modal || !input || !searchList || !status) return;
 
     function openModal() {
       if (!modal) return;
@@ -237,6 +240,7 @@ import { Icon } from 'astro-icon/components';
         input.removeAttribute('aria-activedescendant');
       }
       if (searchList) searchList.innerHTML = '';
+      if (status) status.textContent = '';
       if (placeholder) placeholder.classList.remove('hidden');
       if (noResults) noResults.classList.add('hidden');
       selectedIndex = -1;
@@ -279,7 +283,7 @@ import { Icon } from 'astro-icon/components';
           'input, button, a[href], [tabindex="0"]'
         );
         const focusableArr = Array.from(focusable).filter(
-          (el) => el.offsetParent !== null
+          (el) => el.tabIndex >= 0 && el.offsetParent !== null
         );
         if (focusableArr.length === 0) return;
 
@@ -296,19 +300,6 @@ import { Icon } from 'astro-icon/components';
       }
     });
 
-    // Allow direct clicks on markdown links inside result descriptions without triggering item navigation
-    searchList.addEventListener('click', (e) => {
-      const target = e.target as HTMLElement;
-      if (target.closest('.search-result-desc a, .search-result-title')) return;
-
-      const item = target.closest('.search-result-item') as HTMLElement;
-      const titleLink = item?.querySelector(
-        '.search-result-title'
-      ) as HTMLAnchorElement | null;
-      if (titleLink) titleLink.click();
-      else if (item?.dataset.url) window.location.href = item.dataset.url;
-    });
-
     const search = () => {
       clearTimeout(debounceTimer);
       const current = ++revision;
@@ -318,6 +309,7 @@ import { Icon } from 'astro-icon/components';
       input.removeAttribute('aria-activedescendant');
       input.setAttribute('aria-expanded', 'false');
       searchList.replaceChildren();
+      status.textContent = '';
       placeholder?.classList.toggle('hidden', Boolean(rawQuery));
       noResults?.classList.add('hidden');
       failure?.classList.add('hidden');
@@ -353,7 +345,7 @@ import { Icon } from 'astro-icon/components';
         if (matchingItems.length === 0) {
           noResults?.classList.remove('hidden');
           input.setAttribute('aria-expanded', 'false');
-          announce(`No results found for ${rawQuery}`);
+          status.textContent = `No results found for ${rawQuery}`;
 
           return;
         }
@@ -363,36 +355,36 @@ import { Icon } from 'astro-icon/components';
 
         noResults?.classList.add('hidden');
         input.setAttribute('aria-expanded', 'true');
-        announce(`${results.length} results found for ${rawQuery}`);
+        status.textContent = `${results.length} results found for ${rawQuery}`;
 
         searchList.innerHTML = results
           .map(
             (item, idx) => `
-            <li
+            <a
               id="search-result-${idx}"
               role="option"
               aria-selected="false"
-              data-url="${escapeHtml(item.url)}"
+              tabindex="-1"
+              href="${escapeHtml(item.url)}"
               data-index="${idx}"
-              class="search-result-item group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm transition hover:bg-(--global-footer-bg-color)"
+              class="search-result-item group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm text-(--global-text-color) no-underline transition-colors hover:no-underline hover:bg-(--global-footer-bg-color)"
             >
-              <div class="min-w-0 flex-1 pr-3">
-                <a
-                  href="${escapeHtml(item.url)}"
+              <span class="min-w-0 flex-1 pr-3">
+                <span
                   class="search-result-title font-medium text-(--global-text-color) group-hover:text-(--global-link-color) block truncate"
                 >
                   ${item.title.replace(/<\/?a\b[^>]*>/gi, '')}
-                </a>
+                </span>
                 ${
                   item.description
-                    ? `<div class="search-result-desc text-xs text-(--global-text-color-light) truncate mt-0.5 [&_a]:text-(--global-link-color) [&_a]:underline">${item.description}</div>`
+                    ? `<span class="search-result-desc block text-xs text-(--global-text-color-light) truncate mt-0.5">${item.description}</span>`
                     : ''
                 }
-              </div>
+              </span>
               <span class="rounded border border-(--global-border-color) bg-(--global-bg-color) px-2 py-0.5 text-[10px] font-semibold text-(--global-text-color) shrink-0">
                 ${escapeHtml(item.type)}
               </span>
-            </li>
+            </a>
           `
           )
           .join('');
@@ -405,7 +397,9 @@ import { Icon } from 'astro-icon/components';
     });
 
     input.addEventListener('keydown', (e) => {
-      const items = modal.querySelectorAll('.search-result-item');
+      const items = modal.querySelectorAll<HTMLAnchorElement>(
+        '.search-result-item'
+      );
       if (items.length === 0) return;
 
       if (e.key === 'ArrowDown') {
@@ -414,17 +408,12 @@ import { Icon } from 'astro-icon/components';
         updateSelection(items);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+        selectedIndex =
+          selectedIndex <= 0 ? items.length - 1 : selectedIndex - 1;
         updateSelection(items);
       } else if (e.key === 'Enter' && selectedIndex >= 0) {
         e.preventDefault();
-        const activeItem = items[selectedIndex] as HTMLElement;
-        const activeLink = activeItem?.querySelector(
-          '.search-result-title'
-        ) as HTMLAnchorElement;
-        if (activeLink) activeLink.click();
-        else if (activeItem?.dataset.url)
-          window.location.href = activeItem.dataset.url;
+        items[selectedIndex]?.click();
       }
     });
 

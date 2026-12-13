@@ -59,9 +59,7 @@
 dialog:focus,
 dialog:focus-visible,
 #search-modal:focus,
-#search-modal:focus-visible,
-#search-input:focus,
-#search-input:focus-visible {
+#search-modal:focus-visible {
   outline: none !important;
   outline-offset: 0 !important;
   box-shadow: none !important;

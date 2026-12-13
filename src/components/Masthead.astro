@@ -97,10 +97,10 @@ function isSelected(url: string): boolean {
         <button
           type="button"
           class="search-trigger-btn inline-flex items-center gap-1.5 rounded-md border border-(--global-border-color) bg-(--global-bg-color) px-2.5 py-1 text-xs text-(--global-text-color-light) shadow-2xs transition hover:border-(--global-link-color) hover:text-(--global-text-color)"
-          aria-label="Search site"
+          aria-keyshortcuts="Control+k Meta+k"
         >
           <Icon name="fa6-solid:magnifying-glass" class="h-3 w-3" />
-          <span class="hidden lg:inline">Search...</span>
+          <span class="sr-only lg:not-sr-only">Search...</span>
           <kbd class="hidden rounded border border-(--global-border-color) bg-(--global-footer-bg-color) px-1 py-0.5 font-mono text-[10px] text-(--global-text-color-light) lg:inline-block">
             ⌘K
           </kbd>

@@ -44,7 +44,10 @@ test('search opens, clears on Escape and follows a result', async ({
   await expect(input).toHaveValue('');
   await input.fill(title);
   await expect(first).toContainText(title);
-  const target = await first.getAttribute('data-url');
+  await expect(first).toHaveAttribute('role', 'option');
+  await expect(first).toHaveAttribute('tabindex', '-1');
+  await expect(first.locator('a, button')).toHaveCount(0);
+  const target = await first.getAttribute('href');
   expect(target).toBeTruthy();
   if (isMobile) await first.click();
   else {
