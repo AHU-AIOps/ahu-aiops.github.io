@@ -298,7 +298,10 @@ test('BibTeX can be opened, copied and downloaded', async ({
   await page.goto(toUrl('/publications/'));
   const buttons = page.locator('.bibtex-toggle-btn');
   test.skip(!(await buttons.count()), 'No BibTeX entries');
-  await buttons.first().click();
+  const toggle = buttons.first();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   const box = page.locator('.bibtex-box:visible').first();
   await expect(box.locator('pre')).toHaveJSProperty('tabIndex', 0);
   const citation = (await box.locator('code').first().innerText()).trim();
@@ -310,6 +313,9 @@ test('BibTeX can be opened, copied and downloaded', async ({
     )
     .toBe(citation);
   await expect(box.locator('a[download]')).toBeVisible();
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(box).toBeHidden();
 });
 
 const mockIndex = [{ title: 'Probe title', type: 'Blog', url: toUrl('/') }];

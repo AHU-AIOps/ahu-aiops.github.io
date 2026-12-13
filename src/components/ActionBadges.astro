@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 
 import { Icon } from 'astro-icon/components';
 
+import DisclosureChevron from '@components/DisclosureChevron.astro';
 import DisclosurePanel from '@components/DisclosurePanel.astro';
 
 import { doiUrl } from '@utils/publication';
@@ -85,15 +86,12 @@ const hasBadges = links.length > 0 || Boolean(bibtex);
       {bibtex && (
         <button
           type="button"
-          class="bibtex-toggle-btn inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-(--global-border-color) bg-(--global-bg-color) px-2.5 py-1 text-xs leading-none font-medium text-(--global-text-color) shadow-xs transition hover:border-(--global-link-color) hover:text-(--global-link-color)"
+          class="bibtex-toggle-btn group inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-(--global-border-color) bg-(--global-bg-color) px-2.5 py-1 text-xs leading-none font-medium text-(--global-text-color) shadow-xs transition hover:border-(--global-link-color) hover:text-(--global-link-color) aria-expanded:border-(--global-link-color) aria-expanded:bg-(--global-link-color)/10 aria-expanded:text-(--global-link-color)"
           aria-expanded="false"
           aria-controls={`bibtex-box-${id}`}
         >
-          <Icon
-            name="fa6-solid:quote-right"
-            class="h-3.5 w-3.5 shrink-0 text-(--global-link-color)"
-          />
           <span class="leading-none">BibTeX</span>
+          <DisclosureChevron />
         </button>
       )}
     </div>
