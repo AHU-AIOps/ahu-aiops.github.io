@@ -1,4 +1,6 @@
 ---
+import VenueBadge from '@components/VenueBadge.astro';
+
 interface Props {
   venueShort: string;
   venue?: string;
@@ -8,9 +10,7 @@ const { venueShort, venue, year } = Astro.props;
 ---
 
 <p class="mt-2 text-sm text-(--global-text-color-light)">
-  <span class="inline-block rounded bg-[color-mix(in_srgb,var(--global-link-color)_10%,transparent)] px-2 py-0.5 align-baseline text-sm font-semibold tracking-normal whitespace-nowrap text-(--global-link-color)">
-    {venueShort}
-  </span>
+  <VenueBadge venueShort={venueShort} />
   {venue && <em class="ml-2">{venue}</em>}
   {year && (venue ? `,\u00a0${year}` : ` ${year}`)}
 </p>

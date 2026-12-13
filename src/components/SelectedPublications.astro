@@ -1,0 +1,76 @@
+---
+import { getEntry } from 'astro:content';
+
+import VenueBadge from '@components/VenueBadge.astro';
+
+import { formatYear } from '@utils/date';
+import { parseInline } from '@utils/marked';
+import { doiUrl } from '@utils/publication';
+import { getPublicationUrl, resolveUrl } from '@utils/url';
+
+interface Props {
+  ids: string[];
+}
+
+const { ids } = Astro.props;
+if (new Set(ids).size !== ids.length)
+  throw new Error('Duplicate publication in homepage selection');
+
+const papers = await Promise.all(
+  ids.map(async (id) => {
+    const paper = await getEntry('publications', id);
+    if (!paper) throw new Error(`Unknown homepage publication: ${id}`);
+
+    return paper;
+  })
+);
+---
+
+{papers.length > 0 && (
+  <section aria-labelledby="selected-publications">
+    <h2 id="selected-publications">Selected Publications</h2>
+    <div role="list" class="divide-y divide-(--global-border-color)">
+      {papers.map((paper) => {
+        const { title, venueShort, date, doi } = paper.data;
+        const year = formatYear(date);
+
+        return (
+          <div
+            role="listitem"
+            class="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-2 py-4 first:pt-1 sm:grid-cols-[7rem_minmax(0,1fr)_auto]"
+          >
+            <div class="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-1">
+              <VenueBadge venueShort={venueShort} />
+              <time
+                datetime={year}
+                class="text-sm tabular-nums text-(--global-text-color-light)"
+              >
+                {year}
+              </time>
+            </div>
+            <a
+              class="col-span-full text-base font-medium leading-snug text-pretty sm:col-span-1"
+              href={getPublicationUrl(paper)}
+              set:html={parseInline(title, { links: false })}
+            />
+            {doi && (
+              <a
+                class="col-start-2 row-start-1 inline-flex min-h-6 items-center gap-1 text-sm sm:col-start-3"
+                href={doiUrl(doi)}
+              >
+                DOI<span aria-hidden="true">↗</span>
+                <span class="sr-only"> for {title}</span>
+              </a>
+            )}
+          </div>
+        );
+      })}
+    </div>
+    <a
+      class="inline-flex items-center gap-1 text-sm font-medium"
+      href={resolveUrl('/publications/')}
+    >
+      Browse publications <span aria-hidden="true">→</span>
+    </a>
+  </section>
+)}

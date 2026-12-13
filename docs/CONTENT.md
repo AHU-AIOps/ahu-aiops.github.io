@@ -25,7 +25,15 @@ Add one Markdown file per grant in [projects/](../src/content/projects/), with `
 
 ## Publications
 
-Add one Markdown file per paper in [publications/](../src/content/publications/). The publication list updates automatically. Edit the [homepage selection](../src/content/pages/about.mdx) separately when a featured paper changes
+Add one Markdown file per paper in [publications/](../src/content/publications/). The publication list updates automatically.
+
+### Selected publications on the homepage
+
+Edit the `ids` array in `SelectedPublications` in [about.mdx](../src/content/pages/about.mdx). Each ID is the publication filename without `.md`. For example, use `causalconf` for `causalconf.md`. Papers appear in array order
+
+- Edit titles, dates, venues and DOIs in the publication files only
+- Update the ID when renaming a file and remove it when deleting a paper. Duplicate or unknown IDs fail the build
+- Set `ids={[]}` to hide the homepage section without changing the publications page
 
 ### Publication fields
 

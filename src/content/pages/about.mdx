@@ -5,6 +5,7 @@ toc: true
 
 import RecentNews from '@components/RecentNews.astro';
 import ResearchInterests from '@components/ResearchInterests.astro';
+import SelectedPublications from '@components/SelectedPublications.astro';
 
 I am an associate professor in the [School of Computer Science and Technology](https://cs.ahu.edu.cn/) at [Anhui University](https://www.ahu.edu.cn/), where I direct the Institute of Data Intelligence and Social Computing. I advise the [AIOps research group](https://github.com/AHU-AIOps). We use AI to improve software performance and reliability.
 
@@ -37,18 +38,14 @@ Prospective master’s students can explore our [degree programs and alumni care
 
 <RecentNews />
 
-## Selected Publications
-
-**IEEE TSC 2026**\
-[Uncertainty-Aware Multimodal Anomaly Detection for Microservice Systems With Active Learning](https://doi.org/10.1109/TSC.2026.3672587)
-
-**IEEE TPDS 2025**\
-[CausalConf: Datasize-Aware Configuration Auto-Tuning for Recurring Big Data Processing Jobs via Adaptive Causal Structure Learning](https://doi.org/10.1109/TPDS.2025.3560304)
-
-**ASE 2024**\
-[FaaSConf: QoS-aware Hybrid Resources Configuration for Serverless Workflows](https://doi.org/10.1145/3691620.3695477)
-
-[View selected publications →](/publications/)
+<SelectedPublications
+  ids={[
+    // Publication filenames without .md, in display order
+    'multimodal-anomaly-detection',
+    'causalconf',
+    'faasconf',
+  ]}
+/>
 
 ## Academic Service
 
