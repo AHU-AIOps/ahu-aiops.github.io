@@ -57,7 +57,7 @@ const {
   <body class="flex min-h-screen flex-col bg-(--global-bg-color) text-(--global-text-color) antialiased transition-colors duration-200">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-(--global-base-color) focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none dark:focus:text-(--global-bg-color)"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-70 focus:rounded-md focus:bg-(--global-base-color) focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none dark:focus:text-(--global-bg-color)"
     >
       Skip to content
     </a>
@@ -67,7 +67,7 @@ const {
       aria-hidden="true"
     ></div>
     <Masthead />
-    <div id="main-content" class="flex-1">
+    <div id="main-content" tabindex="-1" class="flex-1 scroll-mt-16">
       <slot />
     </div>
     <Footer />

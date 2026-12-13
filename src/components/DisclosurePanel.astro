@@ -11,6 +11,8 @@ const { id, class: className, alwaysOpenOnDesktop = false } = Astro.props;
 <div
   id={id}
   data-disclosure-panel
+  data-desktop-open={alwaysOpenOnDesktop || undefined}
+  inert={!alwaysOpenOnDesktop}
   class:list={[
     'invisible grid min-w-0 grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] duration-300 ease-in-out data-open:visible data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none',
     alwaysOpenOnDesktop &&
@@ -29,6 +31,19 @@ const { id, class: className, alwaysOpenOnDesktop = false } = Astro.props;
 </div>
 
 <script>
+  const desktop = window.matchMedia('(min-width: 64rem)');
+
+  function syncDesktopPanels() {
+    document
+      .querySelectorAll<HTMLElement>('[data-desktop-open]')
+      .forEach((panel) => {
+        panel.inert = !desktop.matches && !panel.hasAttribute('data-open');
+      });
+  }
+
+  desktop.addEventListener('change', syncDesktopPanels);
+  document.addEventListener('astro:page-load', syncDesktopPanels);
+
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest('button[aria-controls]');
@@ -41,5 +56,6 @@ const { id, class: className, alwaysOpenOnDesktop = false } = Astro.props;
     const expanded = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', String(expanded));
     panel.toggleAttribute('data-open', expanded);
+    panel.inert = !expanded;
   });
 </script>
