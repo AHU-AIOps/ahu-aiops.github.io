@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
 import DisclosureChevron from '@components/DisclosureChevron.astro';
+import DisclosurePanel from '@components/DisclosurePanel.astro';
 
 import type { AuthorConfig } from '@data/siteConfig';
 import { siteConfig } from '@data/siteConfig';
@@ -350,7 +351,7 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
   itemscope
   itemtype="http://schema.org/Person"
 >
-  <div class="peer flex flex-row items-center gap-4 lg:flex-col lg:items-start lg:gap-0">
+  <div class="flex flex-row items-center gap-4 lg:flex-col lg:items-start lg:gap-0">
     <div class="author__avatar shrink-0">
       <Image
         src={resolvePath(author.avatar)}
@@ -397,113 +398,98 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
     </div>
   </div>
 
-  <div
+  <DisclosurePanel
     id="author-urls-list"
-    class="author__urls invisible grid grid-rows-[0fr] text-sm opacity-0 transition-[grid-template-rows,opacity,visibility] duration-300 peer-has-aria-expanded:visible peer-has-aria-expanded:grid-rows-[1fr] peer-has-aria-expanded:opacity-100 motion-reduce:transition-none lg:visible lg:block lg:opacity-100 lg:transition-none"
+    class="author__urls text-sm"
+    alwaysOpenOnDesktop
   >
-    <div class="min-h-0 overflow-clip lg:overflow-visible">
-      <ul class="space-y-2 pt-4 text-sm text-(--global-text-color)">
-        {author.location && (
-          <li class="flex items-center gap-2.5">
-            <Icon
-              name="fa6-solid:location-dot"
-              class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
-            />
-            <span itemprop="address">{author.location}</span>
-          </li>
-        )}
-        {author.employer && (
-          <li class="flex items-center gap-2.5">
-            <Icon
-              name="fa6-solid:building-columns"
-              class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
-            />
-            {author.employerUrl ? (
-              <a
-                href={author.employerUrl}
-                target="_blank"
-                rel="noopener"
-                class="truncate hover:text-(--global-base-color)"
-              >
-                <span itemprop="worksFor">{author.employer}</span>
-              </a>
-            ) : (
-              <span itemprop="worksFor">{author.employer}</span>
-            )}
-          </li>
-        )}
-        {author.website && (
-          <li class="flex items-center gap-2.5">
-            <Icon
-              name="fa6-solid:link"
-              class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
-            />
+    <ul class="space-y-2 pt-4 text-sm text-(--global-text-color)">
+      {author.location && (
+        <li class="flex items-center gap-2.5">
+          <Icon
+            name="fa6-solid:location-dot"
+            class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
+          />
+          <span itemprop="address">{author.location}</span>
+        </li>
+      )}
+      {author.employer && (
+        <li class="flex items-center gap-2.5">
+          <Icon
+            name="fa6-solid:building-columns"
+            class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
+          />
+          {author.employerUrl ? (
             <a
-              href={author.website}
+              href={author.employerUrl}
               target="_blank"
+              rel="noopener"
               class="truncate hover:text-(--global-base-color)"
             >
-              Faculty profile
+              <span itemprop="worksFor">{author.employer}</span>
             </a>
-          </li>
-        )}
-        {author.email && (
+          ) : (
+            <span itemprop="worksFor">{author.employer}</span>
+          )}
+        </li>
+      )}
+      {author.website && (
+        <li class="flex items-center gap-2.5">
+          <Icon
+            name="fa6-solid:link"
+            class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
+          />
+          <a
+            href={author.website}
+            target="_blank"
+            class="truncate hover:text-(--global-base-color)"
+          >
+            Faculty profile
+          </a>
+        </li>
+      )}
+      {author.email && (
+        <li class="flex items-center gap-2.5">
+          <Icon
+            name="fa6-solid:envelope"
+            class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
+          />
+          <a
+            href={`mailto:${author.email}`}
+            class="truncate hover:text-(--global-base-color)"
+          >
+            Email
+          </a>
+        </li>
+      )}
+
+      {AUTHOR_SERVICES.map(({ key, label, icon, emoji, prefix, suffix }) => {
+        const val = author[key];
+        if (!val || typeof val !== 'string') return null;
+        const href = prefix ? resolveUrl(val, prefix, suffix) : val;
+
+        return (
           <li class="flex items-center gap-2.5">
-            <Icon
-              name="fa6-solid:envelope"
-              class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
-            />
+            {icon ? (
+              <Icon
+                name={icon}
+                class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
+              />
+            ) : emoji ? (
+              <span class="inline-flex h-4 w-4 shrink-0 items-center justify-center text-xs">
+                {emoji}
+              </span>
+            ) : null}
             <a
-              href={`mailto:${author.email}`}
-              class="truncate hover:text-(--global-base-color)"
+              href={href}
+              target="_blank"
+              class="hover:text-(--global-base-color)"
             >
-              Email
+              {label}
             </a>
           </li>
-        )}
-
-        {AUTHOR_SERVICES.map(({ key, label, icon, emoji, prefix, suffix }) => {
-          const val = author[key];
-          if (!val || typeof val !== 'string') return null;
-          const href = prefix ? resolveUrl(val, prefix, suffix) : val;
-
-          return (
-            <li class="flex items-center gap-2.5">
-              {icon ? (
-                <Icon
-                  name={icon}
-                  class="h-4 w-4 shrink-0 text-(--global-text-color-light)"
-                />
-              ) : emoji ? (
-                <span class="inline-flex h-4 w-4 shrink-0 items-center justify-center text-xs">
-                  {emoji}
-                </span>
-              ) : null}
-              <a
-                href={href}
-                target="_blank"
-                class="hover:text-(--global-base-color)"
-              >
-                {label}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </div>
+        );
+      })}
+    </ul>
+  </DisclosurePanel>
 </div>
-
-<script>
-  function setupAuthorToggle() {
-    const toggleBtn = document.getElementById('author-urls-toggle');
-    if (!toggleBtn) return;
-
-    toggleBtn.addEventListener('click', () => {
-      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', (!isExpanded).toString());
-    });
-  }
-
-  document.addEventListener('astro:page-load', setupAuthorToggle);
-</script>

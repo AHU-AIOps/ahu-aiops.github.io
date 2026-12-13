@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 
 import DisclosureChevron from '@components/DisclosureChevron.astro';
+import DisclosurePanel from '@components/DisclosurePanel.astro';
 
 export interface Props {
   containerSelector?: string;
@@ -34,17 +35,14 @@ const { containerSelector = '.prose' } = Astro.props;
     </div>
     <DisclosureChevron />
   </button>
-  <div
-    id="toc-collapse-wrapper"
-    class="hidden transition-all duration-300 ease-in-out"
-  >
+  <DisclosurePanel id="toc-collapse-wrapper">
     <nav id="toc-nav" class="mt-3">
       <ul
         id="toc-list"
         class="space-y-1.5 border-l border-(--global-border-color) pl-3 text-xs text-(--global-text-color-light)"
       ></ul>
     </nav>
-  </div>
+  </DisclosurePanel>
 </div>
 
 <script>
@@ -58,10 +56,7 @@ const { containerSelector = '.prose' } = Astro.props;
 
     const tocWrapper = document.getElementById('toc-wrapper');
     const tocList = document.getElementById('toc-list');
-    const tocToggle = document.getElementById('toc-toggle-btn');
-    const tocCollapse = document.getElementById('toc-collapse-wrapper');
-
-    if (!tocWrapper || !tocList || !tocToggle) return;
+    if (!tocWrapper || !tocList) return;
 
     const selector = tocWrapper.getAttribute('data-container') || '.prose';
     const container = document.querySelector(selector);
@@ -104,17 +99,6 @@ const { containerSelector = '.prose' } = Astro.props;
     });
 
     tocWrapper.classList.remove('hidden');
-
-    tocToggle.onclick = () => {
-      const isExpanded = tocToggle.getAttribute('aria-expanded') === 'true';
-      const newExpanded = !isExpanded;
-      tocToggle.setAttribute('aria-expanded', String(newExpanded));
-
-      if (tocCollapse) {
-        if (newExpanded) tocCollapse.classList.remove('hidden');
-        else tocCollapse.classList.add('hidden');
-      }
-    };
 
     activeTocObserver = new IntersectionObserver(
       (entries) => {

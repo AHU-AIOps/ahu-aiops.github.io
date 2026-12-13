@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 
 import { Icon } from 'astro-icon/components';
 
+import DisclosurePanel from '@components/DisclosurePanel.astro';
+
 import { doiUrl } from '@utils/publication';
 import { resolveUrl } from '@utils/url';
 
@@ -83,7 +85,6 @@ const hasBadges = links.length > 0 || Boolean(bibtex);
       {bibtex && (
         <button
           type="button"
-          data-bibtex-trigger={id}
           class="bibtex-toggle-btn inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-(--global-border-color) bg-(--global-bg-color) px-2.5 py-1 text-xs leading-none font-medium text-(--global-text-color) shadow-xs transition hover:border-(--global-link-color) hover:text-(--global-link-color)"
           aria-expanded="false"
           aria-controls={`bibtex-box-${id}`}
@@ -98,35 +99,34 @@ const hasBadges = links.length > 0 || Boolean(bibtex);
     </div>
 
     {bibtex && (
-      <div
-        id={`bibtex-box-${id}`}
-        class="bibtex-box mt-3 hidden rounded-md border border-(--global-border-color) bg-(--global-footer-bg-color) p-3"
-      >
-        <div class="mb-2 flex items-center justify-between">
-          <span class="text-xs font-semibold text-(--global-text-color-light)">
-            BibTeX Citation
-          </span>
-          <div class="flex items-center gap-2">
-            <a
-              href={`data:text/plain;charset=utf-8,${encodeURIComponent(bibtex.trim())}`}
-              download="citation.bib"
-              class="text-xs text-(--global-link-color) hover:underline"
-            >
-              Download .bib
-            </a>
-            <button
-              type="button"
-              data-copy-bibtex={id}
-              class="copy-bibtex-btn inline-flex items-center gap-1 rounded bg-(--global-link-color) px-2 py-0.5 text-xs font-medium text-white transition hover:opacity-90 dark:text-(--global-bg-color)"
-            >
-              <Icon name="fa6-solid:copy" class="h-3 w-3" />
-              <span class="copy-label">Copy</span>
-            </button>
+      <DisclosurePanel id={`bibtex-box-${id}`}>
+        <div class="bibtex-box mt-3 rounded-md border border-(--global-border-color) bg-(--global-footer-bg-color) p-3">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-xs font-semibold text-(--global-text-color-light)">
+              BibTeX Citation
+            </span>
+            <div class="flex items-center gap-2">
+              <a
+                href={`data:text/plain;charset=utf-8,${encodeURIComponent(bibtex.trim())}`}
+                download="citation.bib"
+                class="text-xs text-(--global-link-color) hover:underline"
+              >
+                Download .bib
+              </a>
+              <button
+                type="button"
+                data-copy-bibtex={id}
+                class="copy-bibtex-btn inline-flex items-center gap-1 rounded bg-(--global-link-color) px-2 py-0.5 text-xs font-medium text-white transition hover:opacity-90 dark:text-(--global-bg-color)"
+              >
+                <Icon name="fa6-solid:copy" class="h-3 w-3" />
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
           </div>
+          {/* prettier-ignore */}
+          <pre class="overflow-x-auto rounded border border-(--global-border-color) bg-(--global-code-background-color) p-2.5 font-mono text-xs text-(--global-code-text-color)"><code id={`bibtex-code-${id}`}>{bibtex.trim()}</code></pre>
         </div>
-        {/* prettier-ignore */}
-        <pre class="overflow-x-auto rounded border border-(--global-border-color) bg-(--global-code-background-color) p-2.5 font-mono text-xs text-(--global-code-text-color)"><code id={`bibtex-code-${id}`}>{bibtex.trim()}</code></pre>
-      </div>
+      </DisclosurePanel>
     )}
   </div>
 )}
@@ -134,26 +134,11 @@ const hasBadges = links.length > 0 || Boolean(bibtex);
 <script>
   import { announce, copyToClipboard } from '@utils/a11y';
 
-  function setupBibtexToggles() {
-    document.querySelectorAll('.bibtex-toggle-btn').forEach((btn) => {
-      btn.removeEventListener('click', handleBibtexToggle);
-      btn.addEventListener('click', handleBibtexToggle);
-    });
-
+  function setupBibtexCopy() {
     document.querySelectorAll('.copy-bibtex-btn').forEach((btn) => {
       btn.removeEventListener('click', handleBibtexCopy);
       btn.addEventListener('click', handleBibtexCopy);
     });
-  }
-
-  function handleBibtexToggle(this: HTMLElement, e: Event) {
-    e.preventDefault();
-    const id = this.getAttribute('data-bibtex-trigger');
-    if (!id) return;
-    const box = document.getElementById(`bibtex-box-${id}`);
-    if (!box) return;
-    const isHidden = box.classList.toggle('hidden');
-    this.setAttribute('aria-expanded', String(!isHidden));
   }
 
   async function handleBibtexCopy(this: HTMLElement, e: Event) {
@@ -178,5 +163,5 @@ const hasBadges = links.length > 0 || Boolean(bibtex);
     }
   }
 
-  document.addEventListener('astro:page-load', setupBibtexToggles);
+  document.addEventListener('astro:page-load', setupBibtexCopy);
 </script>

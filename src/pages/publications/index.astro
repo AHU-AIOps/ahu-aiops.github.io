@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 
 import ListLayout from '@layouts/ListLayout.astro';
 import DisclosureChevron from '@components/DisclosureChevron.astro';
+import DisclosurePanel from '@components/DisclosurePanel.astro';
 import PublicationCard from '@components/PublicationCard.astro';
 
 import { siteConfig } from '@data/siteConfig';
@@ -66,7 +67,7 @@ const categories = siteConfig.publicationCategories;
     })}
   </div>
 
-  <div class="mb-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+  <div class="mb-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-2">
     <input
       id="pub-query"
       type="search"
@@ -86,20 +87,18 @@ const categories = siteConfig.publicationCategories;
       </span>
       <DisclosureChevron />
     </button>
-    <fieldset
-      hidden
-      id="pub-topics"
-      class="col-span-2 min-w-0 rounded border border-(--global-border-color) px-3 pb-2"
-    >
-      <legend class="px-1 text-xs">Match all selected topics</legend>
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-x-3">
-        {usedTopics.map((topic) => (
-          <label class="flex cursor-pointer items-center gap-2 py-2 text-sm">
-            <input type="checkbox" value={topicSlug(topic)} /> {topic}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <DisclosurePanel id="pub-topics" class="col-span-2">
+      <fieldset class="mt-2 min-w-0 rounded border border-(--global-border-color) px-3 pb-2">
+        <legend class="px-1 text-xs">Match all selected topics</legend>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-x-3">
+          {usedTopics.map((topic) => (
+            <label class="flex cursor-pointer items-center gap-2 py-2 text-sm">
+              <input type="checkbox" value={topicSlug(topic)} /> {topic}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </DisclosurePanel>
   </div>
   <div
     id="pub-active"
@@ -201,16 +200,11 @@ const categories = siteConfig.publicationCategories;
     const clear = document.querySelector<HTMLButtonElement>('#pub-clear');
     const toggle =
       document.querySelector<HTMLButtonElement>('#pub-topic-toggle');
-    const panel = document.querySelector<HTMLFieldSetElement>('#pub-topics');
     const activeRow = document.querySelector<HTMLElement>('#pub-active');
     const chips = Array.from(
       document.querySelectorAll<HTMLButtonElement>('[data-remove-topic]')
     );
-    if (!toggle || !panel || !activeRow) return;
-    toggle.addEventListener('click', () => {
-      panel.hidden = !panel.hidden;
-      toggle.setAttribute('aria-expanded', String(!panel.hidden));
-    });
+    if (!toggle || !activeRow) return;
     if (!query || !summary || !status || !clear || !sections.length) return;
 
     const groups = Array.from(sections, (section) => ({
