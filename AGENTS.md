@@ -1,6 +1,6 @@
 # AHU AIOps website
 
-Use the [README](README.md) for the maintenance guides. Follow [CONTRIBUTING](CONTRIBUTING.md) for local setup, verification, commits and pull requests
+Use the [README](README.md) for the maintenance guides. Follow [CONTRIBUTING](CONTRIBUTING.md) for local setup and verification
 
 ## Content tasks
 
@@ -19,6 +19,16 @@ The [content guide](docs/CONTENT.md) maps each page to its source. Keep the home
 - Markdown bodies use remark and rehype plugins. Titles and citations use [marked.ts](src/utils/marked.ts) separately
 - Keep semantic HTML landmarks and use Tailwind v4 syntax such as `border-(--global-border-color)`
 - Omit trailing periods on standalone lines, list items and table cells
+
+## Commits and pull requests
+
+Before every commit (including amendments) and when preparing a pull request, complete these steps:
+
+1. Re-read [Commits and pull requests](CONTRIBUTING.md#commits-and-pull-requests) in CONTRIBUTING.md
+2. Review the full diff for the proposed commit or pull request and check how the changes are grouped
+3. Choose the type based on the primary outcome and verify the message or PR title against the documented conventions
+
+If past commits or general conventions conflict with CONTRIBUTING.md, follow CONTRIBUTING.md
 
 ## Agent sessions
 
