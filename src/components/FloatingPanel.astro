@@ -1,0 +1,80 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  id: string;
+}
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<div
+  {...attrs}
+  data-floating-panel
+  inert
+  class:list={[
+    'transition-[opacity,translate,visibility] ease-out inert:invisible inert:-translate-y-1 inert:opacity-0 inert:ease-in motion-reduce:transition-none',
+    className,
+  ]}
+>
+  <slot />
+</div>
+
+<script>
+  let active: { button: HTMLButtonElement; panel: HTMLElement } | undefined;
+
+  function closePanel() {
+    if (!active) return;
+    active.button.setAttribute('aria-expanded', 'false');
+    active.panel.inert = true;
+    active = undefined;
+  }
+
+  function closeIfOutside(event: Event) {
+    if (!active || !(event.target instanceof Node)) return;
+    if (
+      !active.button.contains(event.target) &&
+      !active.panel.contains(event.target)
+    )
+      closePanel();
+  }
+
+  document.addEventListener('focusin', closeIfOutside);
+  document.addEventListener(
+    'click',
+    (event) => {
+      closeIfOutside(event);
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>(
+        'button[aria-controls]'
+      );
+      const id = button?.getAttribute('aria-controls');
+      if (!button || !id) return;
+      const panel = document.getElementById(id);
+      if (!panel?.hasAttribute('data-floating-panel')) return;
+
+      if (active?.button === button) {
+        closePanel();
+
+        return;
+      }
+
+      button.setAttribute('aria-expanded', 'true');
+      panel.inert = false;
+      active = { button, panel };
+    },
+    true
+  );
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !active) return;
+    const { button } = active;
+    closePanel();
+    button.focus({ preventScroll: true });
+  });
+
+  window
+    .matchMedia('(min-width: 48rem)')
+    .addEventListener('change', closePanel);
+  document.addEventListener('astro:before-swap', closePanel);
+</script>

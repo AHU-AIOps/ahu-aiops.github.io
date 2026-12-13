@@ -1,8 +1,15 @@
 ---
 import { Icon } from 'astro-icon/components';
 
+import FloatingPanel from '@components/FloatingPanel.astro';
+
 import { siteConfig } from '@data/siteConfig';
 import { darkThemes, lightThemes } from '@data/themes';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
 
 const defaultLight =
   typeof siteConfig.theme?.light === 'string'
@@ -25,13 +32,15 @@ const defaultDark =
     aria-label="Customize color theme"
     aria-expanded="false"
     aria-haspopup="dialog"
+    aria-controls={id}
     title="Customize color theme"
   >
     <Icon name="fa6-solid:palette" class="h-4 w-4" aria-hidden="true" />
   </button>
 
-  <div
-    class="theme-picker-popover fixed top-16 right-4 z-50 hidden w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-(--global-border-color) bg-(--global-bg-color) p-3 shadow-lg sm:absolute sm:top-full sm:right-0 sm:mt-2"
+  <FloatingPanel
+    id={id}
+    class="theme-picker-popover fixed top-16 right-4 z-50 duration-150 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-(--global-border-color) bg-(--global-bg-color) p-3 shadow-lg sm:absolute sm:top-full sm:right-0 sm:mt-2"
     role="dialog"
     aria-label="Theme presets"
   >
@@ -143,7 +152,7 @@ const defaultDark =
         </button>
       </div>
     </div>
-  </div>
+  </FloatingPanel>
 </div>
 
 <script is:inline>
@@ -227,35 +236,12 @@ const defaultDark =
       });
     };
 
-    const closeAllPickers = () => {
-      document.querySelectorAll('.theme-picker').forEach((picker) => {
-        picker.querySelector('.theme-picker-popover')?.classList.add('hidden');
-        picker
-          .querySelector('.theme-picker-btn')
-          ?.setAttribute('aria-expanded', 'false');
-      });
-    };
-
     const setupThemePicker = () => {
       syncPickerState();
 
       document.querySelectorAll('.theme-picker').forEach((picker) => {
         const btn = picker.querySelector('.theme-picker-btn');
-        const popover = picker.querySelector('.theme-picker-popover');
-        if (!btn || !popover) return;
-
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          const isHidden = popover.classList.contains('hidden');
-          closeAllPickers();
-          if (isHidden) {
-            syncPickerState();
-            popover.classList.remove('hidden');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        };
-
-        popover.onclick = (e) => e.stopPropagation();
+        btn?.addEventListener('click', () => syncPickerState());
 
         picker.querySelectorAll('.theme-picker-tab').forEach((tab) => {
           tab.onclick = () => syncPickerState(tab.dataset.tabMode);
@@ -304,10 +290,6 @@ const defaultDark =
       });
     };
 
-    document.addEventListener('click', closeAllPickers);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllPickers();
-    });
     document.addEventListener('theme-change', () => syncPickerState());
     document.addEventListener('astro:page-load', setupThemePicker);
   }

@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 
+import FloatingPanel from '@components/FloatingPanel.astro';
 import ThemePicker from '@components/ThemePicker.astro';
 import ThemeToggle from '@components/ThemeToggle.astro';
 
@@ -104,7 +105,7 @@ function isSelected(url: string): boolean {
             ⌘K
           </kbd>
         </button>
-        {siteConfig.theme?.picker && <ThemePicker />}
+        {siteConfig.theme?.picker && <ThemePicker id="desktop-theme-picker" />}
         <ThemeToggle />
       </div>
     </nav>
@@ -117,7 +118,7 @@ function isSelected(url: string): boolean {
       >
         <Icon name="fa6-solid:magnifying-glass" class="h-4 w-4" />
       </button>
-      {siteConfig.theme?.picker && <ThemePicker />}
+      {siteConfig.theme?.picker && <ThemePicker id="mobile-theme-picker" />}
       <ThemeToggle />
       <button
         id="mobile-nav-toggle"
@@ -144,9 +145,9 @@ function isSelected(url: string): boolean {
     </div>
   </div>
 
-  <div
+  <FloatingPanel
     id="mobile-menu"
-    class="hidden border-t border-(--global-border-color) bg-(--global-bg-color) px-4 pt-2 pb-4 shadow-md md:hidden"
+    class="duration-200 border-t border-(--global-border-color) bg-(--global-bg-color) px-4 pt-2 pb-4 shadow-md md:hidden"
   >
     <ul class="flex flex-col space-y-2">
       {navigation.map((item) => {
@@ -170,31 +171,5 @@ function isSelected(url: string): boolean {
         );
       })}
     </ul>
-  </div>
+  </FloatingPanel>
 </header>
-
-<script>
-  function setupMobileMenu() {
-    const toggleBtn = document.getElementById('mobile-nav-toggle');
-    const menu = document.getElementById('mobile-menu');
-
-    if (!toggleBtn || !menu) return;
-
-    toggleBtn.onclick = () => {
-      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', (!isExpanded).toString());
-      menu.classList.toggle('hidden');
-    };
-  }
-
-  document.addEventListener('astro:before-swap', () => {
-    const toggleBtn = document.getElementById('mobile-nav-toggle');
-    const menu = document.getElementById('mobile-menu');
-    if (toggleBtn && menu) {
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      menu.classList.add('hidden');
-    }
-  });
-
-  document.addEventListener('astro:page-load', setupMobileMenu);
-</script>
