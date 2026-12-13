@@ -88,12 +88,19 @@ const categories = siteConfig.publicationCategories;
       <DisclosureChevron />
     </button>
     <DisclosurePanel id="pub-topics" class="col-span-2">
-      <fieldset class="mt-2 min-w-0 rounded border border-(--global-border-color) px-3 pb-2">
-        <legend class="px-1 text-xs">Match all selected topics</legend>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-x-3">
+      <fieldset class="mt-2 min-w-0 rounded-md border-(--global-border-color) sm:border sm:px-3 sm:pb-2">
+        <legend class="text-xs max-sm:mb-2 sm:px-1">
+          Match all selected topics
+        </legend>
+        <div class="flex flex-wrap gap-1.5 sm:grid sm:grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] sm:gap-x-3 sm:gap-y-0">
           {usedTopics.map((topic) => (
-            <label class="flex cursor-pointer items-center gap-2 py-2 text-sm">
-              <input type="checkbox" value={topicSlug(topic)} /> {topic}
+            <label class="flex cursor-pointer items-center gap-1.5 text-xs max-sm:rounded-full max-sm:border max-sm:border-(--global-dark-border-color) max-sm:px-2 max-sm:py-1.5 max-sm:has-checked:border-(--global-link-color) max-sm:has-checked:bg-(--global-link-color)/10 sm:gap-2 sm:py-2 sm:text-sm">
+              <input
+                type="checkbox"
+                class="accent-(--global-link-color)"
+                value={topicSlug(topic)}
+              />{' '}
+              {topic}
             </label>
           ))}
         </div>
