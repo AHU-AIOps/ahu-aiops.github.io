@@ -28,16 +28,16 @@ export interface ThemePalette {
 
 export const lightThemes = {
   default: {
-    base: '#2f7f93',
+    base: '#287386',
     bg: '#ffffff',
     surface: '#f2f3f3',
     text: '#494e52',
-    textLight: '#7a8288',
+    textLight: '#626b72',
     border: '#f2f3f3',
     darkBorder: '#bdc1c4',
     codeBg: '#fafafa',
     codeText: '#313436',
-    link: '#2b7c91',
+    link: '#246f82',
     linkHover: '#235f6e',
   },
   'github-light': {
@@ -158,7 +158,7 @@ export const darkThemes = {
     darkBorder: '#4b5263',
     codeBg: '#21252b',
     codeText: '#abb2bf',
-    link: '#0ea1c5',
+    link: '#22afd1',
     linkHover: '#61afef',
   },
   'github-dark': {
