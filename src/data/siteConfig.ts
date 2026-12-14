@@ -12,6 +12,7 @@ export interface AuthorConfig {
   name: string;
   /** Name highlighted in publication bylines and used for the footer copyright */
   publicationName?: string;
+  alternateName?: string;
   /** Avatar image path located in /public (e.g. '/images/hui-dou.jpg') */
   avatar: string;
   /** Optional pronouns (e.g. 'they/them' or 'she/her') */
@@ -196,6 +197,7 @@ export const siteConfig: SiteConfig = {
     avatar: '/images/hui-dou.jpg',
     name: 'Hui Dou · 窦晖',
     publicationName: 'Hui Dou',
+    alternateName: '窦晖',
     jobTitle: 'Associate Professor',
     location: 'Hefei, China',
     employer: 'Anhui University',

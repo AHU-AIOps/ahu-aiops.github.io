@@ -22,7 +22,11 @@ const usedTopics = uniquePublicationTopics(
 const categories = siteConfig.publicationCategories;
 ---
 
-<ListLayout title="Selected Publications" seoTitle="Publications">
+<ListLayout
+  title="Selected Publications"
+  seoTitle="Publications"
+  seoDescription="Browse papers by Hui Dou and collaborators on software configuration, microservices and AIOps. Filter by topic to find abstracts, code and citations."
+>
   {siteConfig.author.googlescholar && (
     <div class="mb-4 text-sm text-(--global-text-color)">
       You can also find my articles on{' '}

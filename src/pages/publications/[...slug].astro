@@ -9,6 +9,7 @@ import PublicationAuthors from '@components/PublicationAuthors.astro';
 import PublicationVenue from '@components/PublicationVenue.astro';
 
 import { formatYear } from '@utils/date';
+import { toPlainText } from '@utils/inline';
 import { parseInline } from '@utils/marked';
 import {
   assertUniqueDois,
@@ -61,6 +62,16 @@ function scholarPdfUrl() {
 const citationMetadata = {
   title: pub.data.title,
   authors: publicationAuthors(pub.data),
+  // Only the abstract paragraph belongs in JSON-LD, not a following credit or section.
+  abstract:
+    toPlainText(
+      pub.body
+        ?.split(/^## Abstract\s*$/im)[1]
+        ?.trim()
+        .split(/\r?\n\s*\r?\n/)[0]
+    ) || undefined,
+  keywords: pub.data.topics,
+  language: pub.data.language,
   doi,
   publicationDate: pub.data.publicationDate,
   ...citationDetails(pub.data.bibtex),

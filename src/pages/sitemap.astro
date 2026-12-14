@@ -25,7 +25,10 @@ const teaching = sortTeaching(await getOptionalCollection('teaching'));
 const portfolio = sortByDateDesc(await getOptionalCollection('portfolio'));
 ---
 
-<PageLayout title="Sitemap">
+<PageLayout
+  title="Sitemap"
+  description="Find Hui Dou’s publications, research projects, graduate programs and contact information at Anhui University."
+>
   <div class="sitemap-content space-y-6">
     <section>
       <h2 class="mb-3 border-b border-(--global-border-color) pb-1 text-xl font-bold text-(--global-text-color)">

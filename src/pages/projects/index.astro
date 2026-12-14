@@ -8,7 +8,11 @@ const projects = (await getCollection('projects')).toSorted(
 );
 ---
 
-<ListLayout title="Research Projects" seoTitle="Projects">
+<ListLayout
+  title="Research Projects"
+  seoTitle="Projects"
+  seoDescription="Explore research projects led by Hui Dou at Anhui University, from cloud-native software tuning to industrial applications of machine learning."
+>
   {projects.length > 0 ? (
     <ul
       class="not-prose m-0 list-none divide-y divide-(--global-border-color) p-0"

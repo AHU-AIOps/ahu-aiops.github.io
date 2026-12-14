@@ -68,6 +68,7 @@ export const publicationSchema = baseContentSchema
       partialDate,
       z.number().int().min(1000).max(9999).transform(String),
     ]),
+    language: z.string().trim().min(1).default('en'),
     category: categorySchema,
     topics: z.array(z.string()).default([]).transform(uniquePublicationTopics),
     authors: z.array(z.string().trim().min(1)).optional(),

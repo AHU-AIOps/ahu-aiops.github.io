@@ -1,5 +1,6 @@
 ---
 title: Site Information
+description: 'Find website credits, information about publication links and contact details for the AIOps research group at Anhui University.'
 toc: false
 ---
 

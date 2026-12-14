@@ -1,5 +1,6 @@
 ---
 title: Prospective Students
+description: "Explore master's programs, research training and graduate career paths in Hui Dou’s AIOps group at Anhui University."
 toc: true
 ---
 

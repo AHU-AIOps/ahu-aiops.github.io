@@ -1,5 +1,6 @@
 ---
 title: Contact
+description: 'Contact Hui Dou at Anhui University about research collaborations or graduate supervision. Find his email, office location and mailing address.'
 toc: false
 ---
 

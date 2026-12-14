@@ -40,6 +40,7 @@ Add one Markdown file per paper in [publications/](../src/content/publications/)
 ### Summaries and abstracts
 
 - Write a one-sentence summary in `description` for the publication list, search results, page metadata and RSS
+- Use one paragraph for the abstract so the page can reuse it in structured data. For a non-English paper set the `language` field to its language code (e.g. `zh`)
 - Copy the published abstract under `## Abstract` in the Markdown body. Check the title, authors and DOI against the publisher page or final PDF. Preserve the wording and correct only extraction artifacts such as broken lines, split words and ligatures
 - Set `toc: false` when the abstract is the only section. If the abstract is unavailable, leave the body empty and the detail page will display `description`
 

@@ -250,6 +250,18 @@ test('citation metadata matches each populated publication category', async ({
           await journal.getAttribute('content')
         );
       }
+      const conference = page.locator('meta[name="citation_conference_title"]');
+      if (await conference.count()) {
+        expect(article.isPartOf?.name).toBe(
+          await conference.getAttribute('content')
+        );
+      }
+      const abstract = page.locator('#abstract + p');
+      if (await abstract.count()) {
+        expect(article.abstract).toBe(
+          (await abstract.innerText()).replace(/\s+/g, ' ').trim()
+        );
+      }
       const names = await page
         .locator('meta[name="citation_author"]')
         .evaluateAll((nodes) =>

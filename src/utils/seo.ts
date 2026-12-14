@@ -12,6 +12,9 @@ export interface CitationMetadata {
   authors?: PublicationAuthor[];
   doi?: string;
   publicationDate?: string;
+  abstract?: string;
+  keywords?: string[];
+  language?: string;
   volume?: string;
   issue?: string;
   firstPage?: string;
@@ -86,7 +89,8 @@ export function buildPersonSchema(
   return {
     '@type': 'Person',
     '@id': `${siteBase}#author`,
-    name: author.name,
+    name: author.publicationName || author.name,
+    alternateName: author.alternateName,
     url: siteUrl,
     image: resolveSchemaImage(siteBase, avatarUrl),
     jobTitle: author.jobTitle,
@@ -97,7 +101,7 @@ export function buildPersonSchema(
           url: author.employerUrl,
         }
       : undefined,
-    description: toPlainText(author.bio),
+    description: toPlainText(author.bio) || undefined,
     sameAs: sameAsLinks.length > 0 ? sameAsLinks : undefined,
   };
 }
@@ -154,7 +158,17 @@ export function buildPublicationSchema(
     '@id': `${canonicalUrl}#${citation.isBook ? 'book' : 'article'}`,
     headline: citation.isBook ? undefined : citation.title,
     name: citation.title,
-    author: citation.authors?.length ? citation.authors : undefined,
+    author: citation.authors?.length
+      ? citation.authors.map((author) =>
+          author['@type'] === 'Person' &&
+          author.name === siteConfig.author.publicationName
+            ? { ...author, '@id': siteBase + '#author' }
+            : author
+        )
+      : undefined,
+    abstract: citation.abstract,
+    keywords: citation.keywords?.length ? citation.keywords : undefined,
+    inLanguage: citation.language,
     identifier: citation.doi ? doiUrl(citation.doi) : undefined,
     datePublished: citation.publicationDate,
     pageStart: citation.firstPage,
@@ -167,7 +181,9 @@ export function buildPublicationSchema(
       : undefined,
     isPartOf: citation.journalTitle
       ? { '@type': 'Periodical', name: citation.journalTitle }
-      : undefined,
+      : citation.conferenceTitle
+        ? { '@type': 'CreativeWork', name: citation.conferenceTitle }
+        : undefined,
     mainEntityOfPage: canonicalUrl,
   };
 }

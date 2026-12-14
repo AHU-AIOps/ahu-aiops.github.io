@@ -93,8 +93,10 @@ const {
 
         <article
           class="page"
-          itemscope
-          itemtype="http://schema.org/CreativeWork"
+          itemscope={!citationMetadata}
+          itemtype={
+            citationMetadata ? undefined : 'http://schema.org/CreativeWork'
+          }
         >
           {image && (
             <div class="page__hero mb-6 overflow-hidden rounded-lg">
@@ -113,7 +115,7 @@ const {
           <header class="mb-6">
             <h1
               class="text-2xl font-bold tracking-tight text-(--global-text-color) sm:text-3xl"
-              itemprop="headline"
+              itemprop={citationMetadata ? undefined : 'headline'}
               set:html={parseInline(title)}
             />
             <slot name="header-metadata" />
