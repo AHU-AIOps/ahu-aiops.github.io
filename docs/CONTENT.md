@@ -80,7 +80,7 @@ DOIs must be unique across publications. Matching DOI values in `doi` and `paper
 
 For institutional authors, omit `authors` and wrap each full organization name in braces in BibTeX, e.g. `author = {{Research and Development Group} and Smith, Jane}`
 
-Use one name per author in publication order, e.g. `authors: ["Jane Doe", "Alex Smith"]`. Supply only verified values. Without authors or a usable BibTeX author list, author tags are omitted. Only `pdf_url` generates a PDF badge and `citation_pdf_url`
+Use one name per author in publication order, e.g. `authors: ["Jane Doe", "Alex Smith"]`. Supply only verified values. Without authors or a usable BibTeX author list, author tags are omitted. The PDF button links to any configured PDF. Google Scholar metadata includes only a PDF in the same directory as the abstract, served from `public/` and no larger than 5 MB
 
 ### Example
 
@@ -98,7 +98,7 @@ description: 'TurBO tunes configuration settings for cluster-based big data fram
 toc: false
 ```
 
-The list and detail pages place `venueShort` before the full venue and year. Citation metadata uses the full venue and preserves the precision of quoted dates. BibTeX fields `volume`, `number` and numeric `pages` ranges supply the citation tags. The author highlight follows `author.publicationName`
+The list and detail pages place `venueShort` before the full venue and year. JSON-LD preserves the precision of quoted dates. Scholar tags use YYYY/MM/DD for complete dates and the year otherwise. BibTeX fields `volume`, `number` and numeric `pages` ranges supply the citation tags. The author highlight follows `author.publicationName`
 
 ## Shared fields
 

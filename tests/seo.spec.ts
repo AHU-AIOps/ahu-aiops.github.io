@@ -268,7 +268,22 @@ test('citation metadata matches each populated publication category', async ({
       const button = page
         .getByRole('main')
         .getByRole('link', { name: 'PDF', exact: true });
-      await expect(pdf).toHaveCount(await button.count());
+      await expect(
+        page.locator('meta[name="citation_publication_date"]')
+      ).toHaveAttribute('content', /^\d{4}(?:\/\d{2}\/\d{2})?$/);
+      const crumb = page.locator(
+        'nav[aria-label="Breadcrumbs"] [aria-current="page"]'
+      );
+      if (await crumb.count())
+        await expect(crumb).toHaveAttribute('itemprop', 'name');
+      const href = (await button.count())
+        ? await button.getAttribute('href')
+        : null;
+      const canonical = await page
+        .locator('link[rel="canonical"]')
+        .getAttribute('href');
+      if (!href || new URL('.', new URL(href, rawUrl)).href !== canonical)
+        await expect(pdf).toHaveCount(0);
       if (await pdf.count()) {
         expect(await pdf.getAttribute('content')).toBe(
           new URL((await button.getAttribute('href'))!, rawUrl).href

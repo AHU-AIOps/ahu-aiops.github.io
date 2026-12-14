@@ -3,6 +3,7 @@ import { siteConfig } from '@data/siteConfig';
 import { resolveUrl, stripBasePath } from '@utils/url';
 
 export interface Props {
+  currentTitle?: string;
   crumbs?: { title: string; href?: string }[];
 }
 
@@ -70,8 +71,9 @@ const breadcrumbs =
               <span
                 class="font-medium text-(--global-text-color)"
                 aria-current="page"
+                itemprop="name"
               >
-                {crumb.title}
+                {Astro.props.currentTitle ?? crumb.title}
               </span>
             ) : (
               <a

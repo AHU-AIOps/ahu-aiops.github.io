@@ -172,7 +172,14 @@ const {
 ))}
 {citation?.doi && <meta name="citation_doi" content={citation.doi} />}
 {citation?.publicationDate && (
-  <meta name="citation_publication_date" content={citation.publicationDate} />
+  <meta
+    name="citation_publication_date"
+    content={
+      citation.publicationDate.length === 10
+        ? citation.publicationDate.replaceAll('-', '/')
+        : citation.publicationDate.slice(0, 4)
+    }
+  />
 )}
 {citation?.volume && <meta name="citation_volume" content={citation.volume} />}
 {citation?.issue && <meta name="citation_issue" content={citation.issue} />}

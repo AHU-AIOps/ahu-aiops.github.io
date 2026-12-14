@@ -87,7 +87,9 @@ const {
         ]}
         transition:animate={fade({ duration: '0.08s' })}
       >
-        <Breadcrumbs />
+        <Breadcrumbs
+          currentTitle={citationMetadata?.title?.match(/^([\w⁺+.-]+):\s/)?.[1]}
+        />
 
         <article
           class="page"

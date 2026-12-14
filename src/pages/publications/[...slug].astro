@@ -1,4 +1,7 @@
 ---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { getCollection, render } from 'astro:content';
 
 import PageLayout from '@layouts/PageLayout.astro';
@@ -18,6 +21,7 @@ import {
   getPublicationUrl,
   getSiteUrls,
   resolveUrl,
+  stripBasePath,
 } from '@utils/url';
 
 export async function getStaticPaths() {
@@ -34,11 +38,25 @@ const { Content } = await render(pub);
 const formattedYear = formatYear(pub.data.date);
 const { pdf_url: pdfUrl, authors, doi, paper_url: paperUrl } = pub.data;
 
-const { siteBase, canonicalUrl } = getSiteUrls(
+const { canonicalUrl } = getSiteUrls(
   Astro.url,
   Astro.site,
   getPublicationUrl(pub)
 );
+
+// Scholar only associates a PDF hosted alongside its abstract.
+function scholarPdfUrl() {
+  if (!pdfUrl) return;
+  const pdf = new URL(resolveUrl(pdfUrl), canonicalUrl);
+  if (new URL('.', pdf).href !== canonicalUrl || !/\.pdf$/i.test(pdf.pathname))
+    return;
+  const path = decodeURI(stripBasePath(pdf.pathname));
+  const file = statSync(join('public', path), { throwIfNoEntry: false });
+
+  return file?.isFile() && file.size > 0 && file.size <= 5_000_000
+    ? pdf.href
+    : undefined;
+}
 
 const citationMetadata = {
   title: pub.data.title,
@@ -47,11 +65,7 @@ const citationMetadata = {
   publicationDate: pub.data.publicationDate,
   ...citationDetails(pub.data.bibtex),
   ...publicationVenue(pub.data.category, pub.data.venue),
-  pdfUrl: pdfUrl
-    ? pdfUrl.startsWith('http')
-      ? pdfUrl
-      : new URL(resolveUrl(pdfUrl), siteBase).toString()
-    : undefined,
+  pdfUrl: scholarPdfUrl(),
 };
 ---
 
