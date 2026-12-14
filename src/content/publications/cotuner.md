@@ -26,4 +26,9 @@ bibtex: |
     pages = {87--96},
     doi = {10.1109/CCGRID59990.2024.00019}
   }
+toc: false
 ---
+
+## Abstract
+
+Considering the operational efficiency and cost-effectiveness, big data pipelines are increasingly deployed on the cloud. Since streaming jobs often recur at specific intervals, selecting appropriate resource configuration and software parameters for these recurring jobs can significantly reduce resource costs. However, the high-dimensional configuration space and the time and cost-consuming configuration evaluation together makes this joint optimization problem quite difficult if not impossible. To address this challenging problem, this paper introduces a framework called COTuner which is able jointly auto-tune the resource configuration and software parameters for recurring streaming jobs deployed on the cloud. Specifically, COTuner first introduces a pseudo-point mechanism into the BO dropout algorithm to address the formulated high-dimensional black-box optimization problem while improving the convergence rate. Besides, COTuner is also able to be quick adaptive to different scenarios via the ability to adaptively adjusting its hyperparameters. We evaluated the effectiveness and efficiency of COTuner with three different stream processing jobs from Hibench under a local streaming pipeline consisting of Kafka and Flink. Experimental results show that COTuner can achieve better resource costs than all the other four baseline methods under the same performance constraint. In addition, we also leverage ablation experiments to analyze and illustrate the function of each proposed techniques in COTuner.
