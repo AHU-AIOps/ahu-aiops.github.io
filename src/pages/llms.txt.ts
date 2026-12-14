@@ -129,7 +129,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Sitemap](${origin}${resolveUrl('/sitemap/')}): Full site index`
   );
   lines.push(
-    `- [RSS Feed](${origin}${resolveUrl('/rss.xml')}): RSS publication and article feed`
+    `- [RSS Feed](${origin}${resolveUrl('/rss.xml')}): News, publications and blog posts`
   );
 
   if (siteConfig.author.googlescholar) {

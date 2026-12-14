@@ -45,6 +45,6 @@ Run `pnpm build` again without the override before previewing the root deploymen
 
 ## Footer and credits
 
-The [footer](../src/components/Footer.astro) shows the copyright name, UTC build date, RSS, Sitemap and Site Information. The name falls back from `author.publicationName` to `author.name` and then `title`. The [RSS feed](../src/pages/rss.xml.ts) includes publications and published blog posts
+The [footer](../src/components/Footer.astro) shows the copyright name, UTC build date, RSS, Sitemap and Site Information. The name falls back from `author.publicationName` to `author.name` and then `title`. The [RSS feed](../src/pages/rss.xml.ts) includes news, publications and published blog posts. Items include a publication date only when the exact day is known
 
 Maintain public credits on the [Site Information page](../src/content/pages/terms.md). Keep the [README credits](../README.md#credits) and the copyright and permission notices in [LICENSE](../LICENSE)
