@@ -43,6 +43,26 @@ test('homepage canonical and social metadata identify the deployed site', async 
     .locator('meta[property="og:image"]')
     .getAttribute('content');
   expect(image).toBeTruthy();
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image'
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    'content',
+    image!
+  );
+  await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute(
+    'content',
+    /\S/
+  );
+  if (image?.endsWith('/og/default.png')) {
+    await expect(
+      page.locator('meta[property="og:image:width"]')
+    ).toHaveAttribute('content', '1200');
+    await expect(
+      page.locator('meta[property="og:image:height"]')
+    ).toHaveAttribute('content', '630');
+  }
   const url = new URL(image!, expected);
   if (url.origin === new URL(expected).origin)
     expect((await request.get(url.pathname)).ok()).toBe(true);

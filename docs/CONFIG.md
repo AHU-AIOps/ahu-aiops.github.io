@@ -49,3 +49,7 @@ Run `pnpm build` again without the override before previewing the root deploymen
 The [footer](../src/components/Footer.astro) shows the copyright name, UTC build date, RSS, Sitemap and Site Information. The name falls back from `author.publicationName` to `author.name` and then `title`. The [RSS feed](../src/pages/rss.xml.ts) includes news, publications and published blog posts. Items include a publication date only when the exact day is known
 
 Maintain public credits on the [Site Information page](../src/content/pages/terms.md). Keep the [README credits](../README.md#credits) and the copyright and permission notices in [LICENSE](../LICENSE)
+
+## Social previews
+
+The build generates 1200 × 630 PNGs from page titles and the author profile. On Debian or Ubuntu, install `fonts-dejavu-core` and `fonts-noto-cjk` before building to render both English and Chinese as in CI. Check `dist/og/` after changing titles or fonts.

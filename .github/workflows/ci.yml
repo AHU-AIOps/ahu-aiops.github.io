@@ -37,6 +37,9 @@ jobs:
       - name: Run verification
         run: pnpm verify
 
+      - name: Install fonts for social previews
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-noto-cjk
+
       - name: Build site
         env:
           ASTRO_URL: ${{ steps.pages.outputs.base_url }}
