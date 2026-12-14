@@ -309,18 +309,25 @@ test('the sitemap lists canonical pages without their aliases', async ({
   }
   expect(urls.size).toBeGreaterThan(0);
   for (const file of globSync('dist/**/index.html')) {
-    const canonical = await page.evaluate(
-      (html) =>
-        new DOMParser()
-          .parseFromString(html, 'text/html')
-          .querySelector('link[rel="canonical"]')
-          ?.getAttribute('href'),
+    const { canonical, noindex } = await page.evaluate(
+      (html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+
+        return {
+          canonical: doc
+            .querySelector('link[rel="canonical"]')
+            ?.getAttribute('href'),
+          noindex: !!doc.querySelector(
+            'meta[name="robots"][content~="noindex"]'
+          ),
+        };
+      },
       readFileSync(file, 'utf8')
     );
-    if (!canonical) continue;
+    if (!noindex && !canonical) continue;
     const url = new URL(toUrl(file.slice(5, -'index.html'.length)), rawUrl)
       .href;
-    expect(urls.has(url), url).toBe(url === canonical);
+    expect(urls.has(url), url).toBe(!noindex && url === canonical);
   }
 });
 

@@ -9,7 +9,7 @@ import { getTeachingUrl } from '@utils/url';
 const allTeaching = sortTeaching(await getOptionalCollection('teaching'));
 ---
 
-<ListLayout title="Teaching">
+<ListLayout noindex={allTeaching.length === 0} title="Teaching">
   <div class="space-y-2">
     {allTeaching.length > 0 ? (
       allTeaching.map((item) => (

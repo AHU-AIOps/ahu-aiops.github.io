@@ -9,7 +9,7 @@ import { getTalkUrl } from '@utils/url';
 const allTalks = sortByDateDesc(await getOptionalCollection('talks'));
 ---
 
-<ListLayout title="Talks and Presentations">
+<ListLayout noindex={allTalks.length === 0} title="Talks and Presentations">
   <div class="space-y-2">
     {allTalks.length > 0 ? (
       allTalks.map((talk) => (

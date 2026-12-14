@@ -23,7 +23,7 @@ const postsByYear = allPosts.reduce<Record<string, typeof allPosts>>(
 const years = Object.keys(postsByYear).sort((a, b) => Number(b) - Number(a));
 ---
 
-<ListLayout title="Blog Posts">
+<ListLayout noindex={allPosts.length === 0} title="Blog Posts">
   <div class="space-y-8">
     {years.length > 0 ? (
       years.map((year) => (

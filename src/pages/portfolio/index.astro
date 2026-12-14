@@ -9,7 +9,7 @@ import { getPortfolioUrl } from '@utils/url';
 const allPortfolio = sortByDateDesc(await getOptionalCollection('portfolio'));
 ---
 
-<ListLayout title="Portfolio">
+<ListLayout noindex={allPortfolio.length === 0} title="Portfolio">
   <div class="space-y-2">
     {allPortfolio.length > 0 ? (
       allPortfolio.map((item) => (
