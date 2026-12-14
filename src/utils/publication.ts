@@ -15,6 +15,29 @@ export function doiUrl(doi: string): string {
   return 'https://doi.org/' + doi.split('/').map(encodeURIComponent).join('/');
 }
 
+/** Extract simple citation fields from one BibTeX entry. Keep article IDs out of page ranges. */
+export function citationDetails(bibtex = '') {
+  const fields = Object.fromEntries(
+    Array.from(
+      bibtex.matchAll(
+        /(?:^|,)\s*(volume|number|pages)\s*=\s*(?:\{([^{}]+)\}|"([^"]+)"|(\d+))/gi
+      ),
+      ([, key, braced, quoted, numeric]) => [
+        key.toLowerCase(),
+        (braced ?? quoted ?? numeric).trim(),
+      ]
+    )
+  );
+  const range = fields.pages?.match(/^(\d+)\s*(?:--?|–)\s*(\d+)$/);
+
+  return {
+    volume: fields.volume,
+    issue: fields.number,
+    firstPage: range?.[1],
+    lastPage: range?.[2],
+  };
+}
+
 export type PublicationAuthor = {
   '@type': 'Person' | 'Organization';
   name: string;

@@ -9,6 +9,7 @@ import { formatYear } from '@utils/date';
 import { parseInline } from '@utils/marked';
 import {
   assertUniqueDois,
+  citationDetails,
   publicationAuthors,
   publicationVenue,
 } from '@utils/publication';
@@ -43,7 +44,8 @@ const citationMetadata = {
   title: pub.data.title,
   authors: publicationAuthors(pub.data),
   doi,
-  publicationDate: formattedYear,
+  publicationDate: pub.data.publicationDate,
+  ...citationDetails(pub.data.bibtex),
   ...publicationVenue(pub.data.category, pub.data.venue),
   pdfUrl: pdfUrl
     ? pdfUrl.startsWith('http')

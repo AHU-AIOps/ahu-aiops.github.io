@@ -12,6 +12,10 @@ export interface CitationMetadata {
   authors?: PublicationAuthor[];
   doi?: string;
   publicationDate?: string;
+  volume?: string;
+  issue?: string;
+  firstPage?: string;
+  lastPage?: string;
   journalTitle?: string;
   conferenceTitle?: string;
   pdfUrl?: string;
@@ -153,6 +157,8 @@ export function buildPublicationSchema(
     author: citation.authors?.length ? citation.authors : undefined,
     identifier: citation.doi ? doiUrl(citation.doi) : undefined,
     datePublished: citation.publicationDate,
+    pageStart: citation.firstPage,
+    pageEnd: citation.lastPage,
     description,
     image: resolveSchemaImage(siteBase, imageUrl),
     url: canonicalUrl,

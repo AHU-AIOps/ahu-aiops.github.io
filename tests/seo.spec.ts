@@ -8,6 +8,7 @@ import { contentTitle, permalink, resourceUrl } from '@utils/content-fields';
 import { formatInline, toPlainText } from '@utils/inline';
 import {
   assertUniqueDois,
+  citationDetails,
   doiUrl,
   normalizeDoi,
   publicationAuthors,
@@ -62,6 +63,15 @@ test('search index has usable entries', async ({ request }) => {
     expect(response.headers()['content-type'], item.url).toContain('text/html');
     await response.dispose();
   }
+});
+
+test('citation metadata uses page ranges and preserves article identifiers in BibTeX only', () => {
+  expect(
+    citationDetails(
+      '@article{example, volume={34}, number="12", pages={15--28}}'
+    )
+  ).toEqual({ volume: '34', issue: '12', firstPage: '15', lastPage: '28' });
+  expect(citationDetails('pages={e2495}').firstPage).toBeUndefined();
 });
 
 test('publication authors preserve order and omit unknown names', () => {

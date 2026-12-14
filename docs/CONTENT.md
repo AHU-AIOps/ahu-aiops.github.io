@@ -88,7 +88,7 @@ venueShort: 'JPDC'
 doi: '10.1016/j.jpdc.2023.03.002'
 ```
 
-The list and detail pages place `venueShort` before the full venue and year. Citation metadata uses the full venue. The author highlight follows `author.publicationName`
+The list and detail pages place `venueShort` before the full venue and year. Citation metadata uses the full venue and preserves the precision of quoted dates. BibTeX fields `volume`, `number` and numeric `pages` ranges supply the citation tags. The author highlight follows `author.publicationName`
 
 ## Shared fields
 

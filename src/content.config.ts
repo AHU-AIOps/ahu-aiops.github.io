@@ -56,8 +56,18 @@ export const blogSchema = datedContentSchema
   })
   .extend(layoutSchema.shape);
 
-export const publicationSchema = datedContentSchema
+const partialDate = z.union([
+  z.string().regex(/^\d{4}(-(?:0[1-9]|1[0-2]))?$/),
+  z.iso.date(),
+  z.date().transform((date) => date.toISOString().slice(0, 10)),
+]);
+
+export const publicationSchema = baseContentSchema
   .extend({
+    date: z.union([
+      partialDate,
+      z.number().int().min(1000).max(9999).transform(String),
+    ]),
     category: categorySchema,
     topics: z.array(z.string()).default([]).transform(uniquePublicationTopics),
     authors: z.array(z.string().trim().min(1)).optional(),
@@ -80,7 +90,12 @@ export const publicationSchema = datedContentSchema
       return z.NEVER;
     }
 
-    return { ...data, ...links };
+    return {
+      ...data,
+      ...links,
+      publicationDate: data.date,
+      date: new Date(data.date),
+    };
   });
 
 export const talkSchema = datedContentSchema
@@ -156,13 +171,7 @@ const pages = defineCollection({
 
 const news = defineCollection({
   loader: optionalContent('news'),
-  schema: z.object({
-    date: z.union([
-      z.string().regex(/^\d{4}(-(?:0[1-9]|1[0-2]))?$/),
-      z.iso.date(),
-      z.date().transform((date) => date.toISOString().slice(0, 10)),
-    ]),
-  }),
+  schema: z.object({ date: partialDate }),
 });
 
 const projects = defineCollection({
