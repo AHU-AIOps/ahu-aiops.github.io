@@ -18,6 +18,7 @@ export interface AuthorConfig {
   pronouns?: string;
   /** Short biography or research focus */
   bio?: string;
+  jobTitle?: string;
   /** Physical location, city, or institution */
   location?: string;
   /** Primary university, institute, or employer */
@@ -195,7 +196,7 @@ export const siteConfig: SiteConfig = {
     avatar: '/images/hui-dou.jpg',
     name: 'Hui Dou · 窦晖',
     publicationName: 'Hui Dou',
-    bio: 'Associate Professor',
+    jobTitle: 'Associate Professor',
     location: 'Hefei, China',
     employer: 'Anhui University',
     employerUrl: 'https://www.ahu.edu.cn/',

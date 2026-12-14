@@ -44,6 +44,8 @@ export const GET: APIRoute = async ({ site }) => {
     `Author: ${siteConfig.author.name}`,
   ];
 
+  if (siteConfig.author.jobTitle)
+    lines.push(`Position: ${siteConfig.author.jobTitle}`);
   if (siteConfig.author.bio) lines.push(`Bio: ${siteConfig.author.bio}`);
 
   if (siteConfig.author.location)

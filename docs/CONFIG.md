@@ -4,20 +4,20 @@
 
 Edit [siteConfig.ts](../src/data/siteConfig.ts). The `SiteConfig` and `AuthorConfig` interfaces list all supported fields
 
-| Field                                   | Where it appears                                                       |
-| --------------------------------------- | ---------------------------------------------------------------------- |
-| `title`                                 | Homepage browser title and site name in social metadata                |
-| `shortTitle`, `titleSeparator`          | Inner page titles such as `Publications \| Hui Dou`                    |
-| `description`, `locale`                 | Site description and language                                          |
-| `author.name`                           | Bilingual name in the masthead and sidebar                             |
-| `author.publicationName`                | English name highlighted in publication bylines and used in the footer |
-| `author.avatar`                         | Portrait under `public/images/`, referenced as `/images/hui-dou.jpg`   |
-| `author.bio`, `author.location`         | Position and location in the sidebar                                   |
-| `author.employer`, `author.employerUrl` | Affiliation and optional link to the institution                       |
-| `author.website`                        | Separate faculty profile link                                          |
-| `author.email`                          | Sidebar email address                                                  |
-| `author.googlescholar`, `author.orcid`  | Researcher profile identifiers                                         |
-| `author.githubOrganization`             | GitHub organization linked from the sidebar                            |
+| Field                                              | Where it appears                                                       |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `title`                                            | Homepage browser title and site name in social metadata                |
+| `shortTitle`, `titleSeparator`                     | Inner page titles such as `Publications \| Hui Dou`                    |
+| `description`, `locale`                            | Site description and language                                          |
+| `author.name`                                      | Bilingual name in the masthead and sidebar                             |
+| `author.publicationName`                           | English name highlighted in publication bylines and used in the footer |
+| `author.avatar`                                    | Portrait under `public/images/`, referenced as `/images/hui-dou.jpg`   |
+| `author.jobTitle`, `author.bio`, `author.location` | Position, optional biography and location in the sidebar               |
+| `author.employer`, `author.employerUrl`            | Affiliation and optional link to the institution                       |
+| `author.website`                                   | Separate faculty profile link                                          |
+| `author.email`                                     | Sidebar email address                                                  |
+| `author.googlescholar`, `author.orcid`             | Researcher profile identifiers                                         |
+| `author.githubOrganization`                        | GitHub organization linked from the sidebar                            |
 
 When the email address changes, update both `author.email` and the [Contact page](../src/content/pages/contact.md)
 

@@ -376,6 +376,14 @@ const AUTHOR_SERVICES: AuthorServiceDef[] = [
           {author.pronouns}
         </p>
       )}
+      {author.jobTitle && (
+        <p
+          itemprop="jobTitle"
+          class="mt-1 text-sm text-(--global-text-color-light) lg:mt-2"
+        >
+          {author.jobTitle}
+        </p>
+      )}
       {author.bio && (
         <p
           class="mt-1 text-sm text-(--global-text-color-light) lg:mt-2"

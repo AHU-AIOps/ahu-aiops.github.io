@@ -85,7 +85,14 @@ export function buildPersonSchema(
     name: author.name,
     url: siteUrl,
     image: resolveSchemaImage(siteBase, avatarUrl),
-    jobTitle: author.employer,
+    jobTitle: author.jobTitle,
+    worksFor: author.employer
+      ? {
+          '@type': 'Organization',
+          name: author.employer,
+          url: author.employerUrl,
+        }
+      : undefined,
     description: toPlainText(author.bio),
     sameAs: sameAsLinks.length > 0 ? sameAsLinks : undefined,
   };
