@@ -7,7 +7,7 @@ export function assertSearchPages(
   paths: Set<string>
 ) {
   const missing = entries
-    .filter(({ url }) => !paths.has(decodeURI(url)))
+    .filter(({ url }) => !paths.has(decodeURI(url.split('#')[0])))
     .map(({ url }) => url);
   if (missing.length) {
     throw new Error(

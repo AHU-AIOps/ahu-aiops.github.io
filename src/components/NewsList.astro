@@ -9,6 +9,7 @@ interface Props {
 }
 const rows = await Promise.all(
   Astro.props.entries.map(async (entry) => ({
+    id: entry.id,
     date: entry.data.date,
     Content: (await render(entry)).Content,
   }))
@@ -16,8 +17,11 @@ const rows = await Promise.all(
 ---
 
 <ul class="news-list">
-  {rows.map(({ date, Content }) => (
-    <li class="grid items-baseline gap-x-4 sm:grid-cols-[7rem_1fr]">
+  {rows.map(({ id, date, Content }) => (
+    <li
+      id={`news-${id}`}
+      class="grid items-baseline gap-x-4 sm:grid-cols-[7rem_1fr]"
+    >
       <time
         datetime={date}
         class="text-sm tabular-nums text-(--global-text-color-light)"

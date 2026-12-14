@@ -25,6 +25,8 @@ Edit `AcademicService` in [about.mdx](../src/content/pages/about.mdx). Each grou
 
 Add one Markdown file per announcement in [news/](../src/content/news/). Use a quoted `date` in the frontmatter (`'YYYY'`, `'YYYY-MM'` or `'YYYY-MM-DD'`) and write the announcement in the body. Link to a publication detail page or an official award announcement using Markdown. Use the date the event occurred, at the precision known
 
+Site search links directly to announcements and individual projects. Search for a project by title, funding source or grant number.
+
 The homepage shows the five latest entries, newest first. Starting with the sixth entry, it also links to the year-grouped archive at `/news/`. Restart the development server after adding the first entry
 
 ## Research projects

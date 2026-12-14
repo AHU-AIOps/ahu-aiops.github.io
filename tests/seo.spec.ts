@@ -48,7 +48,7 @@ test('homepage canonical and social metadata identify the deployed site', async 
     expect((await request.get(url.pathname)).ok()).toBe(true);
 });
 
-test('search index has usable entries', async ({ request }) => {
+test('search index has usable entries', async ({ page, request }) => {
   const items = await searchIndex(request);
   expect(Array.isArray(items)).toBe(true);
   expect(items.length).toBeGreaterThan(0);
@@ -61,6 +61,20 @@ test('search index has usable entries', async ({ request }) => {
     const response = await request.get(item.url, { maxRedirects: 0 });
     expect(response.status(), item.url).toBe(200);
     expect(response.headers()['content-type'], item.url).toContain('text/html');
+    const fragment = new URL(item.url, rawUrl).hash;
+    if (fragment) {
+      const exists = await page.evaluate(
+        ({ html, id }) =>
+          !!new DOMParser()
+            .parseFromString(html, 'text/html')
+            .getElementById(id),
+        {
+          html: await response.text(),
+          id: decodeURIComponent(fragment.slice(1)),
+        }
+      );
+      expect(exists, item.url).toBe(true);
+    }
     await response.dispose();
   }
 });

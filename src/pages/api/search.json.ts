@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 import { parseInline } from '@utils/marked';
+import { getNews, newsUrl } from '@utils/news';
 import {
   getOptionalCollection,
   getPublishedPosts,
@@ -17,17 +18,45 @@ import {
 } from '@utils/url';
 
 export const GET: APIRoute = async () => {
-  const [posts, publications, talks, teaching, portfolio, pages] =
-    await Promise.all([
-      getPublishedPosts(),
-      getCollection('publications'),
-      getOptionalCollection('talks'),
-      getOptionalCollection('teaching'),
-      getOptionalCollection('portfolio'),
-      getCollection('pages'),
-    ]);
+  const [
+    posts,
+    publications,
+    talks,
+    teaching,
+    portfolio,
+    pages,
+    projects,
+    news,
+  ] = await Promise.all([
+    getPublishedPosts(),
+    getCollection('publications'),
+    getOptionalCollection('talks'),
+    getOptionalCollection('teaching'),
+    getOptionalCollection('portfolio'),
+    getCollection('pages'),
+    getCollection('projects'),
+    getNews(),
+  ]);
 
   const searchData = [
+    ...projects.map(({ id, data }) => ({
+      title: parseInline(data.title, { links: false }),
+      url: resolveUrl('/projects/') + '#' + encodeURIComponent(id),
+      type: 'Project',
+      description: parseInline(
+        [data.funding, data.grant].filter(Boolean).join(' · '),
+        { links: false }
+      ),
+      keywords: [data.role, data.startYear, data.endYear]
+        .filter(Boolean)
+        .join(' '),
+    })),
+    ...news.map((entry) => ({
+      title: parseInline(entry.body?.trim() || 'News', { links: false }),
+      url: newsUrl(entry.id, news.length),
+      type: 'News',
+      description: entry.data.date,
+    })),
     ...posts.map((p) => ({
       title: parseInline(p.data.title, { links: false }),
       url: getPostUrl(p),
