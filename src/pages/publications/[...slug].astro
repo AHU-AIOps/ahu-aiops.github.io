@@ -6,6 +6,7 @@ import PublicationAuthors from '@components/PublicationAuthors.astro';
 import PublicationVenue from '@components/PublicationVenue.astro';
 
 import { formatYear } from '@utils/date';
+import { parseInline } from '@utils/marked';
 import {
   assertUniqueDois,
   publicationAuthors,
@@ -86,5 +87,9 @@ const citationMetadata = {
       year={formattedYear}
     />
   </Fragment>
-  <Content />
+  {pub.body?.trim() || !pub.data.description ? (
+    <Content />
+  ) : (
+    <p set:html={parseInline(pub.data.description)} />
+  )}
 </PageLayout>

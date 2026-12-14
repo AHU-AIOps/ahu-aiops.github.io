@@ -20,5 +20,3 @@ bibtex: |
     doi = {10.1109/access.2020.2990735}
   }
 ---
-
-Hdconfigor automates the search for effective settings in log search engines with many configuration parameters.

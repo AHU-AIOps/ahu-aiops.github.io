@@ -20,5 +20,3 @@ bibtex: |
     doi = {10.1016/j.jpdc.2023.03.002}
   }
 ---
-
-TurBO tunes configuration settings for cluster-based big data frameworks while limiting the cost of tuning.

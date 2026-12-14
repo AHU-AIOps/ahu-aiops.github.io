@@ -33,7 +33,7 @@ Add one Markdown file per grant in [projects/](../src/content/projects/), with `
 
 ## Publications
 
-Add one Markdown file per paper in [publications/](../src/content/publications/). The publication list updates automatically.
+Add one Markdown file per paper in [publications/](../src/content/publications/). The publication list updates automatically. Write a short `description` for the list and search results. The detail page also displays it when the Markdown body is empty.
 
 ### Selected publications on the homepage
 

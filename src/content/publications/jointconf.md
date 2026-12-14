@@ -22,5 +22,3 @@ bibtex: |
     doi = {10.1002/smr.2495}
   }
 ---
-
-JointConf explores how to tune configuration parameters across the modules of a graph database together.
