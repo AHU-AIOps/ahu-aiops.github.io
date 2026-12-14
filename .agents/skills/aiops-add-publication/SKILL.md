@@ -26,7 +26,8 @@ Use the [publication example](../../../docs/CONTENT.md#publications) and match e
 
 - Choose a stable filename and set the required `category`. Use `venue` for the full name and set the required `venueShort` to its abbreviation without the year. Repeat the name if already short. Confirm a new category before adding it
 - Verify the date and venue. Use a quoted `YYYY-MM` when only the month is known. Do not invent a day. Omit unknown optional fields
-- Summarize the abstract in the description. Preserve author order and use the published citation when available. Include the abstract in the body when supplied
+- Follow [Summaries and abstracts](../../../docs/CONTENT.md#summaries-and-abstracts) for the short `description` and the full published abstract
+- Use the published citation when available
 - List verified names in `authors` in publication order. Omit the field when relying on BibTeX. Never substitute the site author
 - Store the bare DOI in `doi`, a distinct publisher or preprint page in `paper_url` and a direct PDF link in `pdf_url`. Include code and slides only when verified
 - Check DOI uniqueness ignoring case and resolver prefixes. Use HTTP(S) or root-relative resource links. For institutional authors, omit `authors` and protect each full organization name with braces in BibTeX

@@ -35,7 +35,13 @@ Add one Markdown file per grant in [projects/](../src/content/projects/), with `
 
 ## Publications
 
-Add one Markdown file per paper in [publications/](../src/content/publications/). The publication list updates automatically. Write a short `description` for the list and search results. The detail page also displays it when the Markdown body is empty.
+Add one Markdown file per paper in [publications/](../src/content/publications/). The publication list updates automatically
+
+### Summaries and abstracts
+
+- Write a one-sentence summary in `description` for the publication list, search results, page metadata and RSS
+- Copy the published abstract under `## Abstract` in the Markdown body. Check the title, authors and DOI against the publisher page or final PDF. Preserve the wording and correct only extraction artifacts such as broken lines, split words and ligatures
+- Set `toc: false` when the abstract is the only section. If the abstract is unavailable, leave the body empty and the detail page will display `description`
 
 ### Selected publications on the homepage
 
@@ -78,7 +84,7 @@ Use one name per author in publication order, e.g. `authors: ["Jane Doe", "Alex 
 
 ### Example
 
-This excerpt from [TurBO](../src/content/publications/turbo.md) shows the publication metadata. Follow the linked entry for the full citation and resources
+This excerpt from [TurBO](../src/content/publications/turbo.md) shows the publication metadata. Follow the linked entry for the full citation, resources and abstract
 
 ```yaml
 title: 'TurBO: A cost-efficient configuration-based auto-tuning approach for cluster-based big data frameworks'
@@ -88,6 +94,8 @@ authors: ['Hui Dou', 'Lei Zhang', 'Yiwen Zhang', 'Pengfei Chen', 'Zibin Zheng']
 venue: 'Journal of Parallel and Distributed Computing'
 venueShort: 'JPDC'
 doi: '10.1016/j.jpdc.2023.03.002'
+description: 'TurBO tunes configuration settings for cluster-based big data frameworks while limiting the cost of tuning.'
+toc: false
 ```
 
 The list and detail pages place `venueShort` before the full venue and year. Citation metadata uses the full venue and preserves the precision of quoted dates. BibTeX fields `volume`, `number` and numeric `pages` ranges supply the citation tags. The author highlight follows `author.publicationName`
