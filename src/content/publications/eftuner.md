@@ -16,6 +16,7 @@ venue: 'Proceedings of the 14th Asia-Pacific Symposium on Internetware'
 venueShort: 'Internetware'
 doi: '10.1145/3609437.3609443'
 pdf_url: https://dl.acm.org/doi/pdf/10.1145/3609437.3609443
+description: 'EFTuner predicts how configuration choices affect both processing time and energy use across different input sizes.'
 bibtex: |
   @inproceedings{eftuner2023,
     title = {{EFTuner: A Bi-Objective Configuration Parameter Auto-Tuning Method Towards Energy-Efficient Big Data Processing}},

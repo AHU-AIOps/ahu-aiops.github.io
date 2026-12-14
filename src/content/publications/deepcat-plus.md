@@ -8,6 +8,7 @@ venue: 'IEEE Transactions on Parallel and Distributed Systems'
 venueShort: 'IEEE TPDS'
 doi: '10.1109/TPDS.2024.3459889'
 code_url: https://github.com/wiluen/DeepCAT
+description: 'DeepCAT⁺ transfers tuning experience across workloads to reduce the cost of configuring big data frameworks.'
 bibtex: |
   @article{deepcat-plus2024,
     title = {{DeepCAT⁺: A Low-Cost and Transferrable Online Configuration Auto-Tuning Approach for Big Data Frameworks}},

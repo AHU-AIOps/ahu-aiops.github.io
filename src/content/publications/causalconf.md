@@ -8,6 +8,7 @@ venue: 'IEEE Transactions on Parallel and Distributed Systems'
 venueShort: 'IEEE TPDS'
 doi: '10.1109/TPDS.2025.3560304'
 code_url: https://github.com/Arich-project/CausalConf
+description: 'CausalConf learns how input size affects the relationship between configuration settings and performance in recurring big data jobs.'
 bibtex: |
   @article{causalconf2025,
     title = {{CausalConf: Datasize-Aware Configuration Auto-Tuning for Recurring Big Data Processing Jobs via Adaptive Causal Structure Learning}},

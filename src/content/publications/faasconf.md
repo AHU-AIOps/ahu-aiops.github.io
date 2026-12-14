@@ -18,6 +18,7 @@ venueShort: 'ASE'
 doi: '10.1145/3691620.3695477'
 pdf_url: https://dl.acm.org/doi/pdf/10.1145/3691620.3695477
 code_url: https://github.com/wiluen/FaaSConf
+description: 'FaaSConf coordinates resource allocation across serverless functions to meet quality of service targets as workloads change.'
 bibtex: |
   @inproceedings{faasconf2024,
     title = {{FaaSConf: QoS-aware Hybrid Resources Configuration for Serverless Workflows}},

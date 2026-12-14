@@ -8,6 +8,7 @@ venue: 'IEEE Transactions on Services Computing'
 venueShort: 'IEEE TSC'
 doi: '10.1109/TSC.2025.3620809'
 code_url: https://github.com/root326/iSafeRM
+description: 'iSafeRM identifies performance bottlenecks and adjusts microservice resources to meet service level objectives while limiting resource use.'
 bibtex: |
   @article{isaferm2025,
     title = {{iSafeRM: An Interpretable and Safety-Aware Resource Management Framework for Microservice Systems With SLO Guarantees}},

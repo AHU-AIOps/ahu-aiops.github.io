@@ -9,6 +9,7 @@ venueShort: 'ICPP'
 doi: '10.1145/3545008.3545018'
 pdf_url: https://dl.acm.org/doi/pdf/10.1145/3545008.3545018
 code_url: https://github.com/wiluen/DeepCAT
+description: 'DeepCAT uses deep reinforcement learning to reduce the time spent tuning big data frameworks online.'
 bibtex: |
   @inproceedings{deepcat2022,
     title = {{DeepCAT: A Cost-Efficient Online Configuration Auto-Tuning Approach for Big Data Frameworks}},

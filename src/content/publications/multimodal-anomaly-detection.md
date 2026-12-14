@@ -16,6 +16,7 @@ venue: 'IEEE Transactions on Services Computing'
 venueShort: 'IEEE TSC'
 doi: '10.1109/TSC.2026.3672587'
 code_url: https://github.com/slg-frank/muad
+description: 'MUAD accounts for uncertainty in metrics, logs and traces to detect microservice anomalies and uses active learning to reduce labeling effort.'
 bibtex: |
   @article{multimodal-anomaly-detection2026,
     title = {{Uncertainty-Aware Multimodal Anomaly Detection for Microservice Systems With Active Learning}},

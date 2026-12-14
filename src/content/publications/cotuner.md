@@ -16,6 +16,7 @@ authors:
 venue: '2024 IEEE 24th International Symposium on Cluster, Cloud and Internet Computing (CCGrid)'
 venueShort: 'CCGrid'
 doi: '10.1109/CCGRID59990.2024.00019'
+description: 'COTuner jointly selects cloud resources and software settings to reduce the cost of recurring stream processing jobs.'
 bibtex: |
   @inproceedings{cotuner2024,
     title = {{COTuner: Joint Optimization of Resource Configuration and Software Parameters for Recurring Streaming Jobs on the Cloud}},
