@@ -55,7 +55,12 @@ const citationMetadata = {
 <PageLayout
   canonicalUrl={canonicalUrl}
   title={pub.data.title}
-  description={pub.data.description}
+  description={
+    pub.data.description ||
+    [pub.data.title, pub.data.venue || pub.data.venueShort, formattedYear].join(
+      ' · '
+    )
+  }
   citation={pub.data.citation}
   citationMetadata={citationMetadata}
   ogType="article"
