@@ -190,7 +190,7 @@ export const siteConfig: SiteConfig = {
     // Dark: 'default' | 'github-dark' | 'one-dark' | 'catppuccin-mocha' | 'dracula' | 'tokyo-night' | 'solarized-dark' | 'nord' | 'gruvbox-dark' | 'monokai' | 'rose-pine' | 'night-owl' | 'ayu-dark' | 'kanagawa-wave' | 'everforest-dark' | 'flexoki-dark'
     dark: 'default',
     // Controls the theme preset picker in the masthead
-    picker: true,
+    picker: false,
   },
   breadcrumbs: true,
   author: {
