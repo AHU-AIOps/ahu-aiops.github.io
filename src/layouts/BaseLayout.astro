@@ -13,6 +13,8 @@ import SearchModal from '@components/SearchModal.astro';
 import { siteConfig } from '@data/siteConfig';
 import type { CitationMetadata, SchemaOrgNode } from '@utils/seo';
 
+import mathStyles from '@styles/math.css?url';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -36,6 +38,9 @@ const {
   schemaNodes,
   ogType,
 } = Astro.props;
+
+// Inspect rendered content to include formulas in titles, MDX and lists.
+const body = await Astro.slots.render('default');
 ---
 
 <!doctype html>
@@ -52,6 +57,9 @@ const {
       schemaNodes={schemaNodes}
       ogType={ogType}
     />
+    {body.includes('class="katex"') && (
+      <link rel="stylesheet" href={mathStyles} data-math-styles />
+    )}
     <ClientRouter fallback="swap" />
   </head>
   <body class="flex min-h-screen flex-col bg-(--global-bg-color) text-(--global-text-color) antialiased transition-colors duration-200">
@@ -68,7 +76,7 @@ const {
     ></div>
     <Masthead />
     <div id="main-content" tabindex="-1" class="flex-1">
-      <slot />
+      <Fragment set:html={body} />
     </div>
     <Footer />
     <BackToTop />

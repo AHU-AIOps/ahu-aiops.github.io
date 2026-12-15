@@ -1,9 +1,12 @@
 ---
 import { Icon } from 'astro-icon/components';
+
+import mathStyles from '@styles/math.css?url';
 ---
 
 <dialog
   id="search-modal"
+  data-math-styles-url={mathStyles}
   class="fixed inset-0 z-50 m-auto w-full max-w-2xl rounded-xl border border-(--global-border-color) bg-(--global-bg-color) p-0 text-(--global-text-color) shadow-2xl outline-none backdrop:bg-black/50 backdrop:backdrop-blur-xs focus:outline-none"
   aria-label="Site search"
 >
@@ -388,6 +391,19 @@ import { Icon } from 'astro-icon/components';
           `
           )
           .join('');
+        if (
+          searchList.querySelector('.katex') &&
+          !document.querySelector('link[data-math-styles]')
+        ) {
+          const href = modal.dataset.mathStylesUrl;
+          if (href) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.dataset.mathStyles = '';
+            document.head.append(link);
+          }
+        }
       }, 50);
     };
     input.addEventListener('input', search);

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { navigation } from '@data/navigation';
 import { siteConfig } from '@data/siteConfig';
+import { formatInline } from '@utils/inline';
 
 import { searchIndex, toUrl } from './fixtures/test-utils';
 
@@ -319,6 +320,24 @@ test('BibTeX can be opened, copied and downloaded', async ({
 });
 
 const mockIndex = [{ title: 'Probe title', type: 'Blog', url: toUrl('/') }];
+
+test('search loads math styles when a result contains a formula', async ({
+  page,
+}) => {
+  await page.route('**/api/search.json', (route) =>
+    route.fulfill({
+      json: [{ ...mockIndex[0], title: formatInline('Probe $x^2$') }],
+    })
+  );
+  await page.goto(toUrl('/'));
+  await page.locator('.search-trigger-btn:visible').first().click();
+  await page.locator('#search-input').fill('Probe');
+  await expect(page.locator('#search-list .katex')).toHaveCSS(
+    'font-family',
+    /KaTeX_Main/
+  );
+  await expect(page.locator('link[data-math-styles]')).toHaveCount(1);
+});
 
 test('search retries a failed index without losing the query', async ({
   page,

@@ -6,7 +6,7 @@ For everyday edits, see GitHub’s [basic Markdown syntax](https://docs.github.c
 
 ## KaTeX & Mathematical Typesetting
 
-The site provides built-in server-side mathematical typesetting via KaTeX. Math formulas are compiled into standard HTML and MathML at build time with zero client JavaScript overhead.
+The site provides built-in server-side mathematical typesetting via KaTeX. Formulas compile to HTML and MathML at build time. Pages load the stylesheet only when they contain formulas. Search results load it on demand.
 
 ### Inline Mathematics
 
