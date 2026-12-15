@@ -28,7 +28,7 @@ export default defineConfig({
   site,
   base,
   integrations: [mdx(), icon(), searchPages(base), ...canonicalSitemap(base)],
-  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: { inlineStylesheets: 'auto' },
   env: {
     schema: {
