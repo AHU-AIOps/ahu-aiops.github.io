@@ -237,6 +237,9 @@ importers:
       marked-katex-extension:
         specifier: ^5.1.13
         version: 5.1.13(katex@0.19.1)(marked@18.4.1)
+      parse5:
+        specifier: ^8.1.1
+        version: 8.1.1
       rehype-katex:
         specifier: ^7.0.1
         version: 7.0.1

@@ -5,16 +5,15 @@ import DisclosureChevron from '@components/DisclosureChevron.astro';
 import DisclosurePanel from '@components/DisclosurePanel.astro';
 
 export interface Props {
-  containerSelector?: string;
+  entries: { id: string; label: string; nested: boolean }[];
 }
 
-const { containerSelector = '.prose' } = Astro.props;
+const { entries } = Astro.props;
 ---
 
 <div
   id="toc-wrapper"
-  class="toc-container my-6 hidden rounded-lg border border-(--global-border-color) bg-(--global-footer-bg-color)/60 p-4 text-sm transition-colors duration-200"
-  data-container={containerSelector}
+  class="toc-container my-6 rounded-lg border border-(--global-border-color) bg-(--global-footer-bg-color)/60 p-4 text-sm transition-colors duration-200"
 >
   <button
     type="button"
@@ -40,7 +39,20 @@ const { containerSelector = '.prose' } = Astro.props;
       <ul
         id="toc-list"
         class="border-l border-(--global-border-color) pl-3 text-xs text-(--global-text-color-light)"
-      ></ul>
+      >
+        {entries.map(({ id, label, nested }) => (
+          <li class:list={[nested && 'pl-3']}>
+            <a
+              href={'#' + id}
+              data-target={id}
+              data-astro-reload
+              class="toc-link block py-1 transition-colors hover:text-(--global-link-color)"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   </DisclosurePanel>
 </div>
@@ -54,56 +66,16 @@ const { containerSelector = '.prose' } = Astro.props;
       activeTocObserver = null;
     }
 
-    const tocWrapper = document.getElementById('toc-wrapper');
     const tocList = document.getElementById('toc-list');
-    if (!tocWrapper || !tocList) return;
-
-    const selector = tocWrapper.getAttribute('data-container') || '.prose';
-    const container = document.querySelector(selector);
-    if (!container) return;
-
-    const headings = container.querySelectorAll<HTMLElement>('h2, h3');
-    if (headings.length < 2) {
-      tocWrapper.classList.add('hidden');
-
-      return;
-    }
-
-    tocList.innerHTML = '';
-    headings.forEach((heading, idx) => {
-      let id = heading.id;
-      if (!id) {
-        id = `heading-${idx}`;
-        heading.id = id;
-      }
-
-      const li = document.createElement('li');
-      const isH3 = heading.tagName.toLowerCase() === 'h3';
-      if (isH3) li.className = 'pl-3';
-
-      const a = document.createElement('a');
-      a.href = `#${id}`;
-      a.className =
-        'toc-link block py-1 transition-colors hover:text-(--global-link-color)';
-      a.textContent = heading.textContent?.replace(/#$/, '').trim() || '';
-      a.setAttribute('data-target', id);
-
-      // Native fragment navigation respects CSS scroll behavior and moves focus.
-      heading.tabIndex = -1;
-      a.setAttribute('data-astro-reload', '');
-
-      li.appendChild(a);
-      tocList.appendChild(li);
-    });
-
-    tocWrapper.classList.remove('hidden');
+    if (!tocList) return;
+    const links = tocList.querySelectorAll<HTMLAnchorElement>('.toc-link');
 
     activeTocObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.id;
-            tocList.querySelectorAll('.toc-link').forEach((link) => {
+            links.forEach((link) => {
               if (link.getAttribute('data-target') === id)
                 link.classList.add('font-bold', 'text-(--global-link-color)');
               else {
@@ -119,7 +91,10 @@ const { containerSelector = '.prose' } = Astro.props;
       { rootMargin: '0px 0px -70% 0px' }
     );
 
-    headings.forEach((h) => activeTocObserver!.observe(h));
+    for (const link of links) {
+      const heading = document.getElementById(link.dataset.target ?? '');
+      if (heading) activeTocObserver.observe(heading);
+    }
   }
 
   document.addEventListener('astro:before-swap', () => {

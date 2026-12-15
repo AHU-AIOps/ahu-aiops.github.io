@@ -39,6 +39,7 @@
     "katex": "^0.19.1",
     "marked": "^18.4.1",
     "marked-katex-extension": "^5.1.13",
+    "parse5": "^8.1.1",
     "rehype-katex": "^7.0.1",
     "rehype-raw": "7.0.0",
     "remark-math": "^6.0.0",
