@@ -166,96 +166,110 @@ const defaultDark =
   </FloatingPanel>
 </div>
 
-<script is:inline>
-  if (!window.__themePickerInit) {
-    window.__themePickerInit = true;
+<script>
+  const themeWindow = window as Window & {
+    __applyTheme?: (mode: string) => string;
+  };
 
-    const readStorage = (key) => {
-      try {
-        return localStorage.getItem(key);
-      } catch {
-        return null;
-      }
-    };
+  const readStorage = (key: string) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
 
-    const writeStorage = (key, value) => {
-      try {
-        localStorage.setItem(key, value);
-      } catch {
-        // ignore storage errors in restricted contexts
-      }
-    };
+  const writeStorage = (key: string, value: string) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+  };
 
-    const removeStorage = (key) => {
-      try {
-        localStorage.removeItem(key);
-      } catch {
-        // ignore storage errors in restricted contexts
-      }
-    };
+  const removeStorage = (key: string) => {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+  };
 
-    const getActivePresets = (picker) => ({
-      light:
-        readStorage('theme-light-preset') ||
-        picker.dataset.defaultLight ||
-        'default',
-      dark:
-        readStorage('theme-dark-preset') ||
-        picker.dataset.defaultDark ||
-        'default',
-    });
+  const getActivePresets = (picker: HTMLElement) => ({
+    light:
+      readStorage('theme-light-preset') ||
+      picker.dataset.defaultLight ||
+      'default',
+    dark:
+      readStorage('theme-dark-preset') ||
+      picker.dataset.defaultDark ||
+      'default',
+  });
 
-    const syncPickerState = (activeTabMode) => {
-      const currentTheme =
-        document.documentElement.getAttribute('data-theme') === 'dark'
-          ? 'dark'
-          : 'light';
-      const tabMode = activeTabMode || currentTheme;
+  const syncPickerState = (activeTabMode?: string) => {
+    const currentTheme =
+      document.documentElement.getAttribute('data-theme') === 'dark'
+        ? 'dark'
+        : 'light';
+    const tabMode = activeTabMode || currentTheme;
 
-      document.querySelectorAll('.theme-picker').forEach((picker) => {
+    document
+      .querySelectorAll<HTMLElement>('.theme-picker')
+      .forEach((picker) => {
         const { light, dark } = getActivePresets(picker);
 
-        picker.querySelectorAll('.theme-picker-tab').forEach((tab) => {
-          const isSelected = tab.dataset.tabMode === tabMode;
-          tab.tabIndex = isSelected ? 0 : -1;
-          tab.setAttribute('aria-selected', String(isSelected));
-          tab.classList.toggle('bg-(--global-bg-color)', isSelected);
-          tab.classList.toggle('text-(--global-text-color)', isSelected);
-          tab.classList.toggle('shadow-2xs', isSelected);
-          tab.classList.toggle('text-(--global-text-color-light)', !isSelected);
-        });
+        picker
+          .querySelectorAll<HTMLElement>('.theme-picker-tab')
+          .forEach((tab) => {
+            const isSelected = tab.dataset.tabMode === tabMode;
+            tab.tabIndex = isSelected ? 0 : -1;
+            tab.setAttribute('aria-selected', String(isSelected));
+            tab.classList.toggle('bg-(--global-bg-color)', isSelected);
+            tab.classList.toggle('text-(--global-text-color)', isSelected);
+            tab.classList.toggle('shadow-2xs', isSelected);
+            tab.classList.toggle(
+              'text-(--global-text-color-light)',
+              !isSelected
+            );
+          });
 
-        picker.querySelectorAll('.theme-picker-panel').forEach((panel) => {
-          const isActive = panel.dataset.panelMode === tabMode;
-          panel.classList.toggle('hidden', !isActive);
-          panel.classList.toggle('grid', isActive);
-        });
+        picker
+          .querySelectorAll<HTMLElement>('.theme-picker-panel')
+          .forEach((panel) => {
+            const isActive = panel.dataset.panelMode === tabMode;
+            panel.classList.toggle('hidden', !isActive);
+            panel.classList.toggle('grid', isActive);
+          });
 
-        picker.querySelectorAll('.theme-preset-option').forEach((opt) => {
-          const mode = opt.dataset.presetMode;
-          const name = opt.dataset.presetName;
-          const isCurrent =
-            (mode === 'light' && name === light) ||
-            (mode === 'dark' && name === dark);
-          opt.setAttribute('aria-pressed', String(isCurrent));
-          opt.classList.toggle('border-(--global-base-color)', isCurrent);
-          opt.classList.toggle('bg-(--global-footer-bg-color)', isCurrent);
-          opt.classList.toggle('border-(--global-border-color)', !isCurrent);
-        });
+        picker
+          .querySelectorAll<HTMLElement>('.theme-preset-option')
+          .forEach((opt) => {
+            const mode = opt.dataset.presetMode;
+            const name = opt.dataset.presetName;
+            const isCurrent =
+              (mode === 'light' && name === light) ||
+              (mode === 'dark' && name === dark);
+            opt.setAttribute('aria-pressed', String(isCurrent));
+            opt.classList.toggle('border-(--global-base-color)', isCurrent);
+            opt.classList.toggle('bg-(--global-footer-bg-color)', isCurrent);
+            opt.classList.toggle('border-(--global-border-color)', !isCurrent);
+          });
 
         const summary = picker.querySelector('.theme-picker-summary');
         if (summary) summary.textContent = `${light} / ${dark}`;
       });
-    };
+  };
 
-    const setupThemePicker = () => {
-      syncPickerState();
+  const setupThemePicker = () => {
+    syncPickerState();
 
-      document.querySelectorAll('.theme-picker').forEach((picker) => {
+    document
+      .querySelectorAll<HTMLElement>('.theme-picker')
+      .forEach((picker) => {
         const btn = picker.querySelector('.theme-picker-btn');
-        btn?.addEventListener('click', () => syncPickerState());
+        btn?.addEventListener('click', syncCurrentTheme);
 
-        const tabs = picker.querySelectorAll('.theme-picker-tab');
+        const tabs = picker.querySelectorAll<HTMLElement>('.theme-picker-tab');
         tabs.forEach((tab, index) => {
           tab.onclick = () => syncPickerState(tab.dataset.tabMode);
           tab.onkeydown = (event) => {
@@ -282,30 +296,35 @@ const defaultDark =
           };
         });
 
-        picker.querySelectorAll('.theme-preset-option').forEach((opt) => {
-          opt.onclick = () => {
-            const mode = opt.dataset.presetMode;
-            const name = opt.dataset.presetName;
-            if (!mode || !name) return;
-            writeStorage(`theme-${mode}-preset`, name);
-            window.__applyTheme?.(mode);
-            syncPickerState(mode);
-          };
-        });
+        picker
+          .querySelectorAll<HTMLElement>('.theme-preset-option')
+          .forEach((opt) => {
+            opt.onclick = () => {
+              const mode = opt.dataset.presetMode;
+              const name = opt.dataset.presetName;
+              if (!mode || !name) return;
+              writeStorage(`theme-${mode}-preset`, name);
+              themeWindow.__applyTheme?.(mode);
+              syncPickerState(mode);
+            };
+          });
 
-        const resetBtn = picker.querySelector('.theme-picker-reset');
+        const resetBtn = picker.querySelector<HTMLButtonElement>(
+          '.theme-picker-reset'
+        );
         if (resetBtn) {
           resetBtn.onclick = () => {
             removeStorage('theme-light-preset');
             removeStorage('theme-dark-preset');
             const current =
               document.documentElement.getAttribute('data-theme') || 'light';
-            window.__applyTheme?.(current);
+            themeWindow.__applyTheme?.(current);
             syncPickerState();
           };
         }
 
-        const copyBtn = picker.querySelector('.theme-picker-copy');
+        const copyBtn =
+          picker.querySelector<HTMLButtonElement>('.theme-picker-copy');
         if (copyBtn) {
           copyBtn.onclick = async () => {
             const { light, dark } = getActivePresets(picker);
@@ -323,9 +342,11 @@ const defaultDark =
           };
         }
       });
-    };
+  };
 
-    document.addEventListener('theme-change', () => syncPickerState());
-    document.addEventListener('astro:page-load', setupThemePicker);
+  function syncCurrentTheme() {
+    syncPickerState();
   }
+  document.addEventListener('theme-change', syncCurrentTheme);
+  document.addEventListener('astro:page-load', setupThemePicker);
 </script>
